@@ -3,6 +3,26 @@
  * statements (Definition, Theorem, Corollary, …) in LaTeX style.
  */
 
+/**
+ * The page column with the notebook's red margin line on its left (on wide
+ * screens). Stacked columns join into one continuous line.
+ */
+export function NotebookColumn({
+  className = "",
+  children,
+}: {
+  className?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="mx-auto max-w-[50rem] md:pl-24">
+      <div className={`md:border-l md:border-margin/50 md:pl-10 ${className}`}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
 type PaperSectionProps = {
   id: string;
   number: number;
@@ -22,20 +42,23 @@ export function PaperSection({
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className="scroll-mt-20 px-6 py-20 sm:py-28"
+      className="scroll-mt-16 px-6"
     >
-      <div className={`mx-auto ${wide ? "max-w-5xl" : "max-w-3xl"}`}>
+      <NotebookColumn className="py-16 sm:py-24">
         <h2
           id={`${id}-title`}
-          className="serif mb-10 flex items-baseline gap-4 text-3xl text-ink sm:text-4xl"
+          className="relative mb-8 text-[1.875rem] leading-tight sm:text-[2.875rem]"
         >
-          <span className="text-trace">§{number}</span>
-          <span>{title}</span>
+          {/* On wide screens the number hangs left of the margin line. */}
+          <span className="mr-3 text-graphite md:absolute md:right-full md:mr-14">
+            §{number}
+          </span>
+          {title}
         </h2>
-        <div className="serif space-y-8 text-lg leading-relaxed text-ink/90">
+        <div className={`space-y-7 ${wide ? "" : "max-w-[38rem]"}`}>
           {children}
         </div>
-      </div>
+      </NotebookColumn>
     </section>
   );
 }
@@ -71,7 +94,7 @@ export function Statement({
 /** The end-of-proof square. */
 export function Qed() {
   return (
-    <span aria-label="end of proof" className="float-right text-ink">
+    <span role="img" aria-label="end of proof" className="text-ink">
       ∎
     </span>
   );

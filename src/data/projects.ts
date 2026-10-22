@@ -59,7 +59,7 @@ export const projects: Project[] = [
   {
     slug: "eventflow",
     title: "Eventflow",
-    category: "Individual project · Fontys Semester 2",
+    category: "Individual project in my second semester at Fontys",
     period: "2025",
     theorem: "Structure first, features second.",
     proof: [
@@ -81,7 +81,7 @@ export const projects: Project[] = [
   {
     slug: "careerpath",
     title: "CareerPath",
-    category: "Solo project · Full-stack job platform",
+    category: "Solo project",
     period: "Sep 2025 – Jan 2026",
     theorem: "A solo project can run like a team’s.",
     proof: [
@@ -114,7 +114,7 @@ export const projects: Project[] = [
   {
     slug: "sofft-dashboard",
     title: "SOFFT Dashboard",
-    category: "Team project · Client: BAS World",
+    category: "Team project for the client BAS World",
     period: "Sep 2025 – Jan 2026",
     theorem: "Six people, one dashboard.",
     proof: [
@@ -156,7 +156,7 @@ export const projects: Project[] = [
   {
     slug: "runway",
     title: "Runway AI Stylist",
-    category: "Machine learning project · Live",
+    category: "Machine learning project, live online",
     period: "Apr – Jun 2026",
     theorem: "Real-world data beats a clean test score.",
     proof: [
@@ -197,7 +197,7 @@ export const projects: Project[] = [
   {
     slug: "nanko",
     title: "Nanko",
-    category: "Freelance · Early-stage startup",
+    category: "Freelance work for an early-stage startup",
     period: "Jun – Aug 2026",
     theorem: "Security belongs on the server.",
     proof: [
@@ -216,7 +216,7 @@ export const projects: Project[] = [
   {
     slug: "keenfinity",
     title: "AI log diagnostics",
-    category: "Internship · Keenfinity Group (Inspiring Audio)",
+    category: "Internship at Keenfinity Group (Inspiring Audio)",
     period: "Sep 2026 – Feb 2027",
     theorem: "Measure before you trust.",
     proof: [

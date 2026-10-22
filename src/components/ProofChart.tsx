@@ -46,14 +46,9 @@ export default function ProofChart({ chart }: { chart: ProjectChart }) {
   const gridValues = [0.4, 0.6, 0.8, 1];
 
   return (
-    <figure className="my-6 rounded-xl border border-rule bg-surface p-4 font-sans sm:p-6">
-      <figcaption>
-        <p className="font-medium text-ink">{chart.title}</p>
-        <p className="mt-1 text-sm text-muted">{chart.caption}</p>
-      </figcaption>
-
+    <figure className="my-8">
       {/* Legend */}
-      <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink">
+      <ul className="flex flex-wrap gap-x-6 gap-y-1 text-[0.9375rem] text-ink">
         {chart.series.map((s, i) => (
           <li key={s.name} className="flex items-center gap-2">
             <svg width="28" height="10" aria-hidden>
@@ -75,7 +70,7 @@ export default function ProofChart({ chart }: { chart: ProjectChart }) {
       <div ref={boxRef} className="mt-2 w-full">
         <svg
           viewBox={`0 0 ${W} ${H}`}
-          className="block w-full"
+          className="tabular block w-full"
           role="img"
           aria-label={`${chart.title}. ${chart.series
             .map(
@@ -103,7 +98,7 @@ export default function ProofChart({ chart }: { chart: ProjectChart }) {
                 y={y(v) + 4}
                 textAnchor="end"
                 fontSize={12}
-                fill="var(--muted)"
+                fill="var(--graphite)"
               >
                 {v * 100}%
               </text>
@@ -118,7 +113,7 @@ export default function ProofChart({ chart }: { chart: ProjectChart }) {
               y={H - BOTTOM + 24 + (compact && i % 2 ? 16 : 0)}
               textAnchor={i === 0 ? "start" : i === n - 1 ? "end" : "middle"}
               fontSize={12}
-              fill="var(--muted)"
+              fill="var(--graphite)"
             >
               {step}
             </text>
@@ -131,7 +126,7 @@ export default function ProofChart({ chart }: { chart: ProjectChart }) {
               x2={x(active)}
               y1={TOP}
               y2={TOP + PH}
-              stroke="var(--muted)"
+              stroke="var(--graphite)"
               strokeWidth={1}
             />
           )}
@@ -154,7 +149,7 @@ export default function ProofChart({ chart }: { chart: ProjectChart }) {
                   cy={y(v)}
                   r={active === i ? 6 : 4.5}
                   fill={styles[si].color}
-                  stroke="var(--surface)"
+                  stroke="var(--paper)"
                   strokeWidth={2}
                 />
               ))}
@@ -225,14 +220,17 @@ export default function ProofChart({ chart }: { chart: ProjectChart }) {
         </svg>
       </div>
 
-      <p className="mt-3 text-sm text-ink/90">{chart.takeaway}</p>
+      <figcaption className="mt-3 text-[0.9375rem]">
+        <span className="font-bold">Figure 2.</span> {chart.title}.{" "}
+        <span className="text-graphite">{chart.caption}</span> {chart.takeaway}
+      </figcaption>
 
-      <details className="mt-3 text-sm">
-        <summary className="cursor-pointer text-muted hover:text-ink">
+      <details className="mt-2 text-[0.9375rem]">
+        <summary className="cursor-pointer text-graphite hover:text-ink">
           Show the numbers
         </summary>
-        <table className="mt-3 w-full text-left tabular-nums">
-          <thead className="text-muted">
+        <table className="tabular mt-3 w-full text-left">
+          <thead className="text-graphite">
             <tr>
               <th className="py-1 pr-4 font-normal">Step</th>
               {chart.series.map((s) => (

@@ -3,66 +3,59 @@
 @source "../";
 
 /*
- * Design tokens. Every colour pair used for text was checked for
- * WCAG AA contrast (>= 4.5:1) against both --paper and --surface.
+ * Design tokens (see docs/design-plan.md). Light is a school math notebook,
+ * dark is a classroom blackboard. Every text colour passes WCAG AA (>= 4.5:1)
+ * on --paper; the chart pair passes the dataviz palette validator per mode.
  */
 :root {
-  --paper: #faf8f3;
-  --surface: #ffffff;
-  --ink: #1d1c1a;
-  --muted: #5c5a54;
-  --trace: #b8451c;
-  --leaf: #2f5130;
-  --rule: rgb(29 28 26 / 0.14);
-  --grid: rgb(29 28 26 / 0.06);
-  /* Chart series, checked with the dataviz palette validator per mode. */
-  --chart-1: #3a6ea5;
-  --chart-2: #b8451c;
-
+  --paper: #fbfbf8;
+  --ink: #1a2238;
+  --graphite: #5d6472;
+  --pen: #2a4bb0;
+  --margin: #c73a3a;
+  --rule: rgb(26 34 56 / 0.14);
+  --grid: rgb(42 75 176 / 0.1);
+  --chart-1: #c73a3a;
+  --chart-2: #2a4bb0;
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #161513;
-    --surface: #1f1e1b;
-    --ink: #f2efe7;
-    --muted: #a7a398;
-    --trace: #f0875a;
-    --leaf: #8fbf86;
-    --rule: rgb(242 239 231 / 0.16);
-    --grid: rgb(242 239 231 / 0.06);
-    --chart-1: #5e93d6;
-    --chart-2: #d9692f;
+    --paper: #1f2725;
+    --ink: #ecefe9;
+    --graphite: #a9b3ad;
+    --pen: #8fb4ff;
+    --margin: #ff8a80;
+    --rule: rgb(236 239 233 / 0.16);
+    --grid: rgb(236 239 233 / 0.06);
+    --chart-1: #e0645c;
+    --chart-2: #5f8ae6;
     color-scheme: dark;
   }
 }
 
 :root[data-theme="dark"] {
-  --paper: #161513;
-  --surface: #1f1e1b;
-  --ink: #f2efe7;
-  --muted: #a7a398;
-  --trace: #f0875a;
-  --leaf: #8fbf86;
-  --rule: rgb(242 239 231 / 0.16);
-  --grid: rgb(242 239 231 / 0.06);
-  --chart-1: #5e93d6;
-  --chart-2: #d9692f;
+  --paper: #1f2725;
+  --ink: #ecefe9;
+  --graphite: #a9b3ad;
+  --pen: #8fb4ff;
+  --margin: #ff8a80;
+  --rule: rgb(236 239 233 / 0.16);
+  --grid: rgb(236 239 233 / 0.06);
+  --chart-1: #e0645c;
+  --chart-2: #5f8ae6;
   color-scheme: dark;
 }
 
 @theme inline {
   --color-paper: var(--paper);
-  --color-surface: var(--surface);
   --color-ink: var(--ink);
-  --color-muted: var(--muted);
-  --color-trace: var(--trace);
-  --color-leaf: var(--leaf);
+  --color-graphite: var(--graphite);
+  --color-pen: var(--pen);
+  --color-margin: var(--margin);
   --color-rule: var(--rule);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-serif: var(--font-stix);
+  --font-serif: var(--font-stix), "Times New Roman", serif;
 }
 
 html {
@@ -78,20 +71,34 @@ html {
 body {
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-family: var(--font-stix), "Times New Roman", serif;
+  font-size: 1.1875rem; /* 19px body, the scale's base step */
+  line-height: 1.6;
+  font-variant-numeric: oldstyle-nums proportional-nums;
   transition:
     background-color 200ms ease,
     color 200ms ease;
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--trace) 25%, transparent);
+  background: color-mix(in srgb, var(--pen) 22%, transparent);
 }
 
 :focus-visible {
-  outline: 2px solid var(--trace);
+  outline: 2px solid var(--margin);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 2px;
+}
+
+/* Labels in small caps, as LaTeX's \textsc, instead of tracked ALL CAPS. */
+.smallcaps {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.04em;
+}
+
+/* Figures inside tables and charts line up. */
+.tabular {
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 /*
@@ -133,8 +140,7 @@ html:not([data-intro]) .hero-skip {
 }
 
 .theorem-card:target {
-  background: color-mix(in srgb, var(--trace) 8%, transparent);
-  box-shadow: inset 3px 0 0 var(--trace);
+  background: color-mix(in srgb, var(--pen) 7%, transparent);
 }
 
 .graph-point {
@@ -155,18 +161,14 @@ html:not([data-intro]) .hero-skip {
 }
 
 .graph-point:focus-visible rect {
-  stroke: var(--trace);
+  stroke: var(--margin);
   stroke-dasharray: 3 3;
 }
 
-/* Faint graph paper, used as a background accent. */
+/* Squared notebook paper: 5 mm squares are about 20 px. */
 .graph-paper {
   background-image:
     linear-gradient(var(--grid) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-.serif {
-  font-family: var(--font-stix), "Times New Roman", Times, serif;
+  background-size: 20px 20px;
 }

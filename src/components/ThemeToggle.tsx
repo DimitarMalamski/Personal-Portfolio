@@ -12,7 +12,7 @@ export default function ThemeToggle() {
       type="button"
       onClick={() => setTheme(next)}
       aria-label={`Switch to ${next} mode`}
-      className="inline-flex h-9 w-9 items-center justify-center rounded-full text-muted transition-colors hover:text-ink"
+      className="inline-flex h-9 w-9 items-center justify-center rounded-full text-graphite transition-colors hover:text-ink"
     >
       {theme === "dark" ? (
         <Sun className="h-4 w-4" aria-hidden />

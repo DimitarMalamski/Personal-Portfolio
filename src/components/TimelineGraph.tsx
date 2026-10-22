@@ -42,10 +42,10 @@ export default function TimelineGraph({
   projects: NumberedProject[];
 }) {
   return (
-    <figure className="hidden md:block">
+    <figure className="hidden md:block lg:-mr-16 xl:-mr-40">
       <svg
         viewBox={`0 0 ${W} ${H}`}
-        className="w-full font-sans"
+        className="tabular w-full"
         role="group"
         aria-label="Projects on a timeline, from solo work at the bottom to team work at the top"
       >
@@ -77,27 +77,27 @@ export default function TimelineGraph({
           x2={LEFT + PW * LATE.x1}
           y1={AXIS_Y}
           y2={AXIS_Y}
-          stroke="var(--muted)"
+          stroke="var(--graphite)"
         />
         <line
           x1={LEFT + PW * LATE.x1}
           x2={W - RIGHT}
           y1={AXIS_Y}
           y2={AXIS_Y}
-          stroke="var(--muted)"
+          stroke="var(--graphite)"
           strokeDasharray="4 4"
         />
         <path
           d={`M${W - RIGHT - 8} ${AXIS_Y - 5} L${W - RIGHT} ${AXIS_Y} L${W - RIGHT - 8} ${AXIS_Y + 5}`}
           fill="none"
-          stroke="var(--muted)"
+          stroke="var(--graphite)"
         />
         <line
           x1={LEFT}
           x2={LEFT}
           y1={TOP}
           y2={AXIS_Y}
-          stroke="var(--muted)"
+          stroke="var(--graphite)"
         />
         {/* Axis break */}
         <rect
@@ -114,12 +114,12 @@ export default function TimelineGraph({
             x2={BREAK_X + dx + 4}
             y1={AXIS_Y + 7}
             y2={AXIS_Y - 7}
-            stroke="var(--muted)"
+            stroke="var(--graphite)"
           />
         ))}
 
         {/* Axis labels */}
-        <g fontSize={14} fill="var(--muted)">
+        <g fontSize={14} fill="var(--graphite)">
           {ticks.map((year) => (
             <g key={year}>
               <line
@@ -127,7 +127,7 @@ export default function TimelineGraph({
                 x2={xOf(year)}
                 y1={AXIS_Y}
                 y2={AXIS_Y + 5}
-                stroke="var(--muted)"
+                stroke="var(--graphite)"
               />
               <text x={xOf(year)} y={AXIS_Y + 22} textAnchor="middle">
                 {year}
@@ -138,7 +138,6 @@ export default function TimelineGraph({
             x={W - RIGHT}
             y={AXIS_Y + 22}
             textAnchor="end"
-            className="serif"
             fontStyle="italic"
           >
             t → §3
@@ -152,7 +151,7 @@ export default function TimelineGraph({
         </g>
 
         {/* Milestones on the time axis */}
-        <g fontSize={13} fill="var(--muted)">
+        <g fontSize={13} fill="var(--graphite)">
           {milestones.map((m, i) => (
             <g key={m.label}>
               <title>{`${m.label}: ${m.detail}`}</title>
@@ -161,13 +160,12 @@ export default function TimelineGraph({
                 cy={AXIS_Y}
                 r={4.5}
                 fill="var(--paper)"
-                stroke="var(--muted)"
+                stroke="var(--graphite)"
                 strokeWidth={1.5}
               />
               <text
                 x={xOf(m.year) + 2}
                 y={AXIS_Y - (i % 2 ? 30 : 12)}
-                className="serif"
                 fontStyle="italic"
               >
                 {m.label}
@@ -202,7 +200,7 @@ export default function TimelineGraph({
               <path
                 d={rosePath(p.slug, mid, y, p.lowKey ? 11 : 15)}
                 fill="none"
-                stroke="var(--trace)"
+                stroke="var(--pen)"
                 strokeWidth={0.8}
                 opacity={0.55}
                 className="graph-rose"
@@ -212,7 +210,7 @@ export default function TimelineGraph({
                 x2={x1}
                 y1={y}
                 y2={y}
-                stroke="var(--trace)"
+                stroke="var(--pen)"
                 strokeWidth={3}
                 strokeLinecap="round"
               />
@@ -220,7 +218,7 @@ export default function TimelineGraph({
                 cx={mid}
                 cy={y}
                 r={p.lowKey ? 4 : 5.5}
-                fill="var(--trace)"
+                fill="var(--pen)"
                 stroke="var(--paper)"
                 strokeWidth={2}
               />
@@ -232,15 +230,15 @@ export default function TimelineGraph({
                 fill="var(--ink)"
                 opacity={p.lowKey ? 0.75 : 1}
               >
-                <tspan fill="var(--muted)">{p.number} </tspan>
+                <tspan fill="var(--graphite)">{p.number} </tspan>
                 {p.title}
               </text>
             </a>
           );
         })}
       </svg>
-      <figcaption className="mt-3 text-center font-sans text-sm text-muted">
-        Figure 1. Each line is a project, from start to end. Click one to jump
+      <figcaption className="mt-3 max-w-[38rem] text-[0.9375rem]">
+        <span className="font-bold">Figure 1.</span> Each line is a project, from start to end. Click one to jump
         to its proof.
       </figcaption>
     </figure>

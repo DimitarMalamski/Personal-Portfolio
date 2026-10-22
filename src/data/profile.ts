@@ -79,7 +79,7 @@ export const references = [
   },
   {
     label: "Curriculum vitae",
-    text: "PDF",
+    text: "Open the PDF",
     href: "/Dimitar_Malamski_CV.pdf",
   },
 ];

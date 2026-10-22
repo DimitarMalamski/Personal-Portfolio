@@ -1,33 +1,23 @@
 import type { Metadata, Viewport } from "next";
 import Navbar from "@/components/Navbar";
-import { Geist, Geist_Mono, STIX_Two_Text } from "next/font/google";
+import { STIX_Two_Text } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-// Serif with a LaTeX feel, used for the "math paper" parts of the site.
+// The one typeface: a serif with a LaTeX feel (see docs/design-plan.md).
 const stix = STIX_Two_Text({
   variable: "--font-stix",
   subsets: ["latin"],
   style: ["normal", "italic"],
 });
 
-const title = "Dimitar Malamski · Software engineering student";
+const title = "Dimitar Malamski, software engineering student";
 const description =
   "Software engineering student in Eindhoven who builds software where art meets math. Currently a Software Engineering Intern at Keenfinity.";
 
 export const metadata: Metadata = {
   title: {
     default: title,
-    template: "%s · Dimitar Malamski",
+    template: "%s, Dimitar Malamski",
   },
   description,
   authors: [{ name: "Dimitar Malamski" }],
@@ -50,8 +40,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#faf8f3" },
-    { media: "(prefers-color-scheme: dark)", color: "#161513" },
+    { media: "(prefers-color-scheme: light)", color: "#fbfbf8" },
+    { media: "(prefers-color-scheme: dark)", color: "#1f2725" },
   ],
 };
 
@@ -71,7 +61,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${stix.variable} antialiased`}
+        className={`${stix.variable} antialiased`}
       >
         <Navbar />
         {children}

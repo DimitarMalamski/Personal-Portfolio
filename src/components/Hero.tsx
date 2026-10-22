@@ -106,9 +106,9 @@ export default function Hero() {
       const cx = w / 2;
       const cy = h / 2;
       const css = getComputedStyle(root);
-      const trace = css.getPropertyValue("--trace");
+      const pen = css.getPropertyValue("--pen");
       const rule = css.getPropertyValue("--rule");
-      const muted = css.getPropertyValue("--muted");
+      const graphite = css.getPropertyValue("--graphite");
 
       ctx.clearRect(0, 0, w, h);
 
@@ -128,7 +128,7 @@ export default function Hero() {
         ctx.beginPath();
         ctx.arc(cx + px * scale, cy + py * scale, c.amp * scale, 0, 2 * Math.PI);
         ctx.stroke();
-        ctx.strokeStyle = muted;
+        ctx.strokeStyle = graphite;
         ctx.beginPath();
         ctx.moveTo(cx + px * scale, cy + py * scale);
         ctx.lineTo(cx + x * scale, cy + y * scale);
@@ -137,7 +137,7 @@ export default function Hero() {
 
       // The line drawn so far.
       const upTo = Math.floor((t / (2 * Math.PI)) * SAMPLES);
-      ctx.strokeStyle = trace;
+      ctx.strokeStyle = pen;
       ctx.lineWidth = 2.2;
       ctx.lineJoin = "round";
       ctx.lineCap = "round";
@@ -214,7 +214,7 @@ export default function Hero() {
             <path
               d={finalPath}
               fill="none"
-              stroke="var(--trace)"
+              stroke="var(--pen)"
               strokeWidth={2.2}
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -229,41 +229,41 @@ export default function Hero() {
           <button
             type="button"
             onClick={() => finishRef.current()}
-            className="hero-skip absolute bottom-0 right-0 rounded-full border border-rule bg-paper/80 px-3 py-1 text-xs text-muted transition-colors hover:text-ink"
+            className="hero-skip absolute bottom-0 right-0 rounded-full border border-rule bg-paper/80 px-3 py-1 text-xs text-graphite transition-colors hover:text-ink"
           >
             Skip animation
           </button>
         </div>
 
         <div className="hero-text mt-8 text-center">
-          <h1 className="serif text-5xl font-medium tracking-tight text-ink sm:text-6xl">
+          <h1 className="text-5xl font-medium tracking-tight text-ink sm:text-6xl">
             {profile.name}
           </h1>
-          <p className="serif mt-4 text-xl italic text-ink/80 sm:text-2xl">
+          <p className="mt-4 text-xl italic text-ink/80 sm:text-2xl">
             {profile.tagline}
           </p>
-          <p className="mt-3 text-sm text-muted">{profile.role}</p>
+          <p className="mt-3 text-sm text-graphite">{profile.role}</p>
 
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <a
               href="#projects"
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-ink px-6 py-3 font-medium text-paper transition-transform hover:-translate-y-px"
+              className="inline-flex items-center justify-center rounded-sm bg-ink px-6 py-2.5 text-paper transition-opacity hover:opacity-85"
             >
-              View projects <span aria-hidden>↓</span>
+              View projects
             </a>
             <a
               href={profile.cv}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-lg border border-ink/30 px-6 py-3 font-medium text-ink transition-colors hover:border-ink"
+              className="inline-flex items-center justify-center rounded-sm border border-ink/40 px-6 py-2.5 text-ink transition-colors hover:border-ink"
             >
               CV
             </a>
           </div>
 
-          <details className="group mx-auto mt-10 max-w-md text-sm text-muted">
+          <details className="group mx-auto mt-10 max-w-md text-sm text-graphite">
             <summary className="cursor-pointer list-none transition-colors hover:text-ink [&::-webkit-details-marker]:hidden">
-              <span className="serif italic">How is this drawn?</span>
+              <span className="italic">How is this drawn?</span>
             </summary>
             <div className="mt-3 space-y-3">
               <p>
@@ -282,7 +282,7 @@ export default function Hero() {
                     countRef.current = Number(e.target.value);
                     setCount(countRef.current);
                   }}
-                  className="w-40 accent-[var(--trace)]"
+                  className="w-40 accent-[var(--pen)]"
                 />
                 <span className="w-8 tabular-nums">{count}</span>
               </label>

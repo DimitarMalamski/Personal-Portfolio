@@ -32,7 +32,7 @@ export default function Navbar() {
 
   const linkClass = (id: string) =>
     `transition-colors ${
-      activeSection === id ? "text-ink" : "text-muted hover:text-ink"
+      activeSection === id ? "text-ink" : "text-graphite hover:text-ink"
     }`;
 
   const navLinks = links.map((link) => (
@@ -43,7 +43,7 @@ export default function Navbar() {
       aria-current={activeSection === link.id ? "true" : undefined}
       className={linkClass(link.id)}
     >
-      <span className="serif text-trace">§{link.number}</span> {link.label}
+      <span className="text-graphite">§{link.number}</span> {link.label}
     </Link>
   ));
 
@@ -55,7 +55,7 @@ export default function Navbar() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
         <Link
           href="/#top"
-          className="serif text-lg text-ink transition-opacity hover:opacity-70"
+          className="text-lg text-ink transition-opacity hover:opacity-70"
           aria-label="Back to top"
         >
           DM
@@ -91,7 +91,7 @@ export default function Navbar() {
       {/* Scroll progress indicator */}
       <div className="absolute bottom-0 left-0 right-0 h-px" aria-hidden>
         <div
-          className="h-full origin-left bg-trace"
+          className="h-full origin-left bg-pen"
           style={{
             transform: `scaleX(${scrollProgress})`,
             transition: reducedMotion ? "none" : "transform 120ms linear",

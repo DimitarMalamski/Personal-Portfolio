@@ -48,7 +48,7 @@ export default function RoseCurve({
       <path
         d={rosePath(name, 0, 0, 0.92)}
         fill="none"
-        stroke="var(--trace)"
+        stroke="var(--pen)"
         strokeWidth={1.2}
         vectorEffect="non-scaling-stroke"
       />

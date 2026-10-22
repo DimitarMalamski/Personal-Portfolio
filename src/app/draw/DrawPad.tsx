@@ -94,8 +94,8 @@ export default function DrawPad() {
 
   return (
     <main className="mx-auto max-w-6xl px-6 pb-24 pt-28">
-      <h1 className="serif text-4xl text-ink">Draw the hero</h1>
-      <p className="mt-3 max-w-2xl text-muted">
+      <h1 className="text-4xl text-ink">Draw the hero</h1>
+      <p className="mt-3 max-w-2xl text-graphite">
         Draw with your mouse, pen or finger. One continuous line works best;
         separate strokes are joined in the order you drew them. To trace your
         signature or a drawing, add a photo underneath first. This page only
@@ -104,10 +104,10 @@ export default function DrawPad() {
 
       <div className="mt-8 grid gap-8 lg:grid-cols-2">
         <section aria-labelledby="pad-title">
-          <h2 id="pad-title" className="mb-3 text-sm text-muted">
+          <h2 id="pad-title" className="mb-3 text-sm text-graphite">
             Your drawing
           </h2>
-          <div className="relative overflow-hidden rounded-xl border border-rule bg-surface">
+          <div className="relative overflow-hidden rounded-xl border border-rule bg-paper">
             {photo && (
               // eslint-disable-next-line @next/next/no-img-element -- local preview of a file the user picked
               <img
@@ -182,7 +182,7 @@ export default function DrawPad() {
               />
             </label>
             {photo && (
-              <label className="flex items-center gap-2 text-sm text-muted">
+              <label className="flex items-center gap-2 text-sm text-graphite">
                 Photo
                 <input
                   type="range"
@@ -191,7 +191,7 @@ export default function DrawPad() {
                   step={0.05}
                   value={photoOpacity}
                   onChange={(e) => setPhotoOpacity(Number(e.target.value))}
-                  className="w-24 accent-[var(--trace)]"
+                  className="w-24 accent-[var(--pen)]"
                 />
               </label>
             )}
@@ -199,10 +199,10 @@ export default function DrawPad() {
         </section>
 
         <section aria-labelledby="preview-title">
-          <h2 id="preview-title" className="mb-3 text-sm text-muted">
+          <h2 id="preview-title" className="mb-3 text-sm text-graphite">
             Redrawn by {cycles ? Math.min(circles, cycles.length) : 0} circles
           </h2>
-          <div className="rounded-xl border border-rule bg-surface">
+          <div className="rounded-xl border border-rule bg-paper">
             <svg
               viewBox={`${-VIEW} ${-VIEW} ${2 * VIEW} ${2 * VIEW}`}
               className="block aspect-[4/3] w-full"
@@ -213,7 +213,7 @@ export default function DrawPad() {
                 <path
                   d={toPath(preview)}
                   fill="none"
-                  stroke="var(--trace)"
+                  stroke="var(--pen)"
                   strokeWidth={2.2}
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -223,7 +223,7 @@ export default function DrawPad() {
             </svg>
           </div>
 
-          <label className="mt-4 flex items-center gap-3 text-sm text-muted">
+          <label className="mt-4 flex items-center gap-3 text-sm text-graphite">
             Circles
             <input
               type="range"
@@ -231,7 +231,7 @@ export default function DrawPad() {
               max={SAVED_POINTS}
               value={circles}
               onChange={(e) => setCircles(Number(e.target.value))}
-              className="w-48 accent-[var(--trace)]"
+              className="w-48 accent-[var(--pen)]"
             />
             <span className="tabular-nums">{circles}</span>
           </label>
@@ -245,12 +245,12 @@ export default function DrawPad() {
             >
               Use this drawing
             </button>
-            <p className="text-sm text-muted" role="status">
+            <p className="text-sm text-graphite" role="status">
               {status.kind === "saving" && "Saving…"}
               {status.kind === "saved" && (
                 <>
                   Saved to <code>src/data/drawing.ts</code>.{" "}
-                  <Link href="/" className="text-trace underline">
+                  <Link href="/" className="text-pen underline">
                     See it on the home page
                   </Link>
                 </>

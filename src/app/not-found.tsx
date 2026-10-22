@@ -17,10 +17,10 @@ const right = Array.from({ length: 41 }, (_, i) => {
 export default function NotFound() {
   return (
     <main className="graph-paper flex min-h-svh flex-col items-center justify-center px-6 pt-16 text-center">
-      <p className="serif flex items-center gap-3 text-3xl text-ink sm:text-4xl">
+      <p className="flex items-center gap-3 text-3xl text-ink sm:text-4xl">
         <span className="inline-flex flex-col items-center leading-none">
           <span>lim</span>
-          <span className="mt-1 text-sm italic text-muted">
+          <span className="mt-1 text-sm italic text-graphite">
             x → this page
           </span>
         </span>
@@ -35,7 +35,7 @@ export default function NotFound() {
         role="img"
         aria-label="A graph that jumps at one point, so the limit there does not exist"
       >
-        <line x1="10" y1="165" x2="390" y2="165" stroke="var(--muted)" />
+        <line x1="10" y1="165" x2="390" y2="165" stroke="var(--graphite)" />
         <line
           x1="200"
           y1="20"
@@ -44,22 +44,22 @@ export default function NotFound() {
           stroke="var(--rule)"
           strokeDasharray="4 4"
         />
-        <text x="200" y="180" textAnchor="middle" fontSize="13" fill="var(--muted)" className="serif" fontStyle="italic">
+        <text x="200" y="180" textAnchor="middle" fontSize="13" fill="var(--graphite)" fontStyle="italic">
           a
         </text>
-        <path d={left} fill="none" stroke="var(--trace)" strokeWidth="2.5" />
-        <path d={right} fill="none" stroke="var(--trace)" strokeWidth="2.5" />
-        <circle cx="200" cy="70" r="5" fill="var(--paper)" stroke="var(--trace)" strokeWidth="2" />
-        <circle cx="200" cy="150" r="5" fill="var(--paper)" stroke="var(--trace)" strokeWidth="2" />
+        <path d={left} fill="none" stroke="var(--pen)" strokeWidth="2.5" />
+        <path d={right} fill="none" stroke="var(--pen)" strokeWidth="2.5" />
+        <circle cx="200" cy="70" r="5" fill="var(--paper)" stroke="var(--pen)" strokeWidth="2" />
+        <circle cx="200" cy="150" r="5" fill="var(--paper)" stroke="var(--pen)" strokeWidth="2" />
       </svg>
 
-      <h1 className="serif text-2xl italic text-ink">This limit does not exist.</h1>
-      <p className="mt-3 text-muted">
+      <h1 className="text-2xl italic text-ink">This limit does not exist.</h1>
+      <p className="mt-3 text-graphite">
         Error 404: the page you were looking for isn’t here.
       </p>
       <Link
         href="/"
-        className="mt-8 rounded-lg bg-ink px-6 py-3 font-medium text-paper transition-transform hover:-translate-y-px"
+        className="mt-8 rounded-sm bg-ink px-6 py-2.5 text-paper transition-opacity hover:opacity-85"
       >
         Back to the start
       </Link>
