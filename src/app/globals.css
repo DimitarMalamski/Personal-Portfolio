@@ -149,6 +149,12 @@ html:not([data-intro]) .hero-skip {
   }
 }
 
+@media (min-width: 1280px) {
+  .wide-figure {
+    --figure-w: min(100vw - 3rem, 76rem);
+  }
+}
+
 /* §2 lemma graph: hovering a result dims everything it doesn't build on. */
 .lemma-node,
 .lemma-edge {

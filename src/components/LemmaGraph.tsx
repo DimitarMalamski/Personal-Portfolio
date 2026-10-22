@@ -103,11 +103,12 @@ type Layout = {
 
 const WIDE: Layout = {
   name: "wide",
-  width: 1072,
-  height: 300,
-  nodeW: 172,
-  nodeH: 50,
-  place: (depth, lane) => ({ x: 6 + depth * 178, y: 16 + lane * 72 }),
+  // 60px between columns and 36px between rows, so arrows have room.
+  width: 1320,
+  height: 348,
+  nodeW: 168,
+  nodeH: 52,
+  place: (depth, lane) => ({ x: 6 + depth * 228, y: 16 + lane * 88 }),
   edge: (a, b) => {
     const x1 = a.x + WIDE.nodeW;
     const y1 = a.y + WIDE.nodeH / 2;
