@@ -28,3 +28,21 @@ export function rosePath(name: string, cx: number, cy: number, r: number) {
   }
   return path;
 }
+
+/**
+ * r = cos(k·θ) for odd k: a k-petal rose with one petal pointing up, as on
+ * the favicon (src/app/icon.svg is the same curve with k = 3).
+ */
+export function oddRosePath(k: number, cx: number, cy: number, r: number) {
+  const steps = 90;
+  let path = "";
+  for (let i = 0; i <= steps; i++) {
+    const theta = (i / steps) * Math.PI;
+    const rr = r * Math.cos(k * theta);
+    // Rotate by -90° so the first petal points up.
+    const x = cx + rr * Math.sin(theta);
+    const y = cy - rr * Math.cos(theta);
+    path += `${i ? "L" : "M"}${x.toFixed(2)} ${y.toFixed(2)}`;
+  }
+  return `${path}Z`;
+}

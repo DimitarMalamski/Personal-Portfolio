@@ -189,3 +189,92 @@ html:not([data-intro]) .hero-skip {
     linear-gradient(90deg, var(--grid) 1px, transparent 1px);
   background-size: 20px 20px;
 }
+
+/*
+ * Printing (or "Save as PDF") gives a clean paper: light colours whatever
+ * the screen theme, no navigation or animation controls, link addresses
+ * written out, and no theorem split across two pages.
+ */
+@media print {
+  :root,
+  :root[data-theme="dark"],
+  :root:not([data-theme="light"]) {
+    --paper: #ffffff;
+    --ink: #1a2238;
+    --graphite: #5d6472;
+    --pen: #2a4bb0;
+    --margin: #c73a3a;
+    --rule: rgb(26 34 56 / 0.2);
+    --grid: transparent;
+    --chart-1: #c73a3a;
+    --chart-2: #2a4bb0;
+    color-scheme: light;
+  }
+
+  @page {
+    margin: 16mm 18mm;
+  }
+
+  body {
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+
+  nav,
+  a[href="#main"],
+  .hero-canvas,
+  .hero-skip,
+  #top a,
+  #top details {
+    display: none !important;
+  }
+
+  #top {
+    min-height: auto !important;
+    padding: 0 0 1rem !important;
+  }
+
+  .hero-final {
+    opacity: 1 !important;
+  }
+
+  .notebook-col {
+    padding-top: 1.25rem !important;
+    padding-bottom: 1.25rem !important;
+  }
+
+  /* The paper is narrower than a laptop: use the left-to-right graph anyway. */
+  .lemma-graph-wide {
+    display: block !important;
+  }
+
+  .lemma-graph-narrow {
+    display: none !important;
+  }
+
+  .theorem-card,
+  figure,
+  #references ol {
+    break-inside: avoid;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  main a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    color: var(--graphite);
+    word-break: break-all;
+  }
+
+  /* Cross-references ("Builds on Theorem 2.2") stay short, like in a paper. */
+  main a[href^="/proofs/"]:not(.cite)::after,
+  main a[href$=".pdf"]::after {
+    content: " (dimitarmalamski.com" attr(href) ")";
+    font-size: 0.85em;
+    color: var(--graphite);
+  }
+}

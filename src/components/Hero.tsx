@@ -2,41 +2,19 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { profile } from "@/data/profile";
-import { heroDrawing } from "@/data/drawing";
 import {
-  catmullRom,
-  dft,
-  normalise,
-  resample,
-  tipAt,
-  type Epicycle,
-} from "@/lib/fourier";
+  heroCycles as cycles,
+  heroPathD,
+  POINTS,
+  sampleHeroPath as samplePath,
+} from "@/lib/heroPath";
 
 /** One full turn of the circles, in milliseconds. */
 const DURATION = 4500;
-/** How many points the drawing is resampled to (= max number of circles). */
-const POINTS = 320;
-/** Resolution of the finished line. */
+/** Resolution of the line drawn during the animation. */
 const SAMPLES = 900;
 /** The drawing fits in [-1, 1]; this leaves a small margin around it. */
 const VIEW = 1.12;
-
-const cycles: Epicycle[] = dft(
-  resample(
-    normalise(
-      heroDrawing.smooth
-        ? catmullRom(heroDrawing.points, 16)
-        : heroDrawing.points,
-    ),
-    POINTS,
-  ),
-);
-
-function samplePath(count: number) {
-  return Array.from({ length: SAMPLES + 1 }, (_, i) =>
-    tipAt(cycles, (i / SAMPLES) * 2 * Math.PI, count),
-  );
-}
 
 type Mode = "play" | "replay";
 
@@ -67,13 +45,7 @@ export default function Hero() {
     setRun((r) => r + 1);
   };
 
-  const finalPath = useMemo(
-    () =>
-      samplePath(count)
-        .map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(4)} ${y.toFixed(4)}`)
-        .join(""),
-    [count],
-  );
+  const finalPath = useMemo(() => heroPathD(count), [count]);
 
   useEffect(() => {
     const root = document.documentElement;

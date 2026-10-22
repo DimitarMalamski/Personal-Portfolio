@@ -17,7 +17,9 @@ export function NotebookColumn({
 }) {
   return (
     <div className="mx-auto max-w-[50rem] md:pl-24 lg:max-w-[60rem] lg:pl-48">
-      <div className={`md:border-l md:border-margin/50 md:pl-10 ${className}`}>
+      <div
+        className={`notebook-col md:border-l md:border-margin/50 md:pl-10 ${className}`}
+      >
         {children}
       </div>
     </div>

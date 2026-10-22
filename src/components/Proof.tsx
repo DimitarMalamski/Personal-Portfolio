@@ -45,7 +45,7 @@ function CitationList({ lead, items }: { lead: string; items: Citation[] }) {
           {i > 0 && (i === items.length - 1 ? " and " : ", ")}
           <Link
             href={item.href}
-            className="underline decoration-rule underline-offset-4 hover:text-ink hover:decoration-ink"
+            className="cite underline decoration-rule underline-offset-4 hover:text-ink hover:decoration-ink"
           >
             {item.label}
           </Link>{" "}
