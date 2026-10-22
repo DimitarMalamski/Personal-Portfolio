@@ -28,12 +28,8 @@ export default function Definition() {
         Fontys in Eindhoven, with graduation expected in June 2028.
       </Statement>
 
-      <div role="group" aria-labelledby="now-title">
-        <p id="now-title">
-          <span className="font-bold">Note 1.3</span> (now)
-          <span className="font-bold">.</span>
-        </p>
-        <dl className="mt-2 grid gap-x-6 gap-y-1 sm:grid-cols-[6.5rem_1fr]">
+      <Statement kind="Note" number="1.3" name="now" block>
+        <dl className="grid gap-x-6 gap-y-1 sm:grid-cols-[6.5rem_1fr]">
           {now.map((item) => (
             <div key={item.label} className="contents">
               <dt className="smallcaps mt-2 text-graphite sm:mt-0">
@@ -43,14 +39,10 @@ export default function Definition() {
             </div>
           ))}
         </dl>
-      </div>
+      </Statement>
 
-      <div role="group" aria-labelledby="tools-title">
-        <p id="tools-title">
-          <span className="font-bold">Notation 1.4</span> (tools)
-          <span className="font-bold">.</span>
-        </p>
-        <dl className="mt-2 grid gap-x-6 gap-y-1 sm:grid-cols-[6.5rem_1fr]">
+      <Statement kind="Notation" number="1.4" name="tools" block>
+        <dl className="grid gap-x-6 gap-y-1 sm:grid-cols-[6.5rem_1fr]">
           {Object.entries(skills).map(([group, items]) => (
             <div key={group} className="contents">
               <dt className="smallcaps mt-2 text-graphite sm:mt-0">{group}</dt>
@@ -58,7 +50,7 @@ export default function Definition() {
             </div>
           ))}
         </dl>
-      </div>
+      </Statement>
 
       <Statement kind="Remark" number="1.5" name="outside code">
         {personal.join(", ")}. Fashion is where the Runway project came from.

@@ -5,7 +5,8 @@
 
 /**
  * The page column with the notebook's red margin line on its left (on wide
- * screens). Stacked columns join into one continuous line.
+ * screens). Stacked columns join into one continuous line. On large screens
+ * the margin widens to hold section numbers and statement labels.
  */
 export function NotebookColumn({
   className = "",
@@ -15,7 +16,7 @@ export function NotebookColumn({
   children: React.ReactNode;
 }) {
   return (
-    <div className="mx-auto max-w-[50rem] md:pl-24">
+    <div className="mx-auto max-w-[50rem] md:pl-24 lg:max-w-[60rem] lg:pl-48">
       <div className={`md:border-l md:border-margin/50 md:pl-10 ${className}`}>
         {children}
       </div>
@@ -63,30 +64,69 @@ export function PaperSection({
   );
 }
 
-type StatementProps = {
+type LabelProps = {
   kind: string;
   number: string;
   name?: string;
+  /** Extra right margin when the parent has its own left padding. */
+  offsetClass?: string;
+};
+
+/**
+ * "Definition 1.1 (name)." On large screens it hangs in the margin left of
+ * the red line; below that it runs inline at the start of the text. Only one
+ * of the two is ever displayed, so screen readers hear it once.
+ */
+export function StatementLabel({
+  kind,
+  number,
+  name,
+  offsetClass = "lg:mr-14",
+}: LabelProps) {
+  return (
+    <>
+      <span
+        className={`absolute right-full top-0 hidden w-40 text-right lg:block ${offsetClass}`}
+      >
+        <span className="font-bold">
+          {kind} {number}
+        </span>
+        {name && (
+          <span className="block text-[0.9375rem] italic leading-snug text-graphite">
+            {name}
+          </span>
+        )}
+      </span>
+      <span className="lg:hidden">
+        <span className="font-bold">
+          {kind} {number}
+        </span>
+        {name && <span> ({name})</span>}
+        <span className="font-bold">.</span>{" "}
+      </span>
+    </>
+  );
+}
+
+type StatementProps = LabelProps & {
   /** Theorems and corollaries are set in italics, as in LaTeX. */
   italic?: boolean;
+  /** Put block content (lists) below the label instead of inline. */
+  block?: boolean;
   children: React.ReactNode;
 };
 
 export function Statement({
-  kind,
-  number,
-  name,
   italic,
+  block,
   children,
+  ...label
 }: StatementProps) {
+  const Body = block ? "div" : "span";
   return (
-    <div>
-      <span className="font-bold">
-        {kind} {number}
-      </span>
-      {name && <span> ({name})</span>}
-      <span className="font-bold">.</span>{" "}
-      <span className={italic ? "italic" : undefined}>{children}</span>
+    <div className="relative">
+      <StatementLabel {...label} />
+      <Body className={italic ? "italic" : undefined}>{children}</Body>
     </div>
   );
 }
