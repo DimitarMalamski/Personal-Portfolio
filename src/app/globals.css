@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Scan all of src explicitly; automatic detection skipped new folders. */
+@source "../";
 
 /*
  * Design tokens. Every colour pair used for text was checked for
