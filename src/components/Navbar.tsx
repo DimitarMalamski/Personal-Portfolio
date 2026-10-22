@@ -1,17 +1,17 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
-import { scrollToSection } from "@/utils/scroll";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { useScrollProgress } from "@/hooks/useScrollProgress";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import ThemeToggle from "@/components/ThemeToggle";
 
 const links = [
-  { id: "projects", label: "Projects" },
-  { id: "journey", label: "Journey" },
-  { id: "about", label: "About" },
-  { id: "contact", label: "Contact" },
+  { id: "definition", number: 1, label: "Definition" },
+  { id: "projects", number: 2, label: "Theorems" },
+  { id: "corollary", number: 3, label: "Corollary" },
+  { id: "references", number: 4, label: "References" },
 ];
 
 export default function Navbar() {
@@ -31,39 +31,38 @@ export default function Navbar() {
   }, []);
 
   const linkClass = (id: string) =>
-    `relative transition-colors ${
+    `transition-colors ${
       activeSection === id ? "text-ink" : "text-muted hover:text-ink"
     }`;
 
-  const go = (id: string) => {
-    scrollToSection(id);
-    setMenuOpen(false);
-  };
+  const navLinks = links.map((link) => (
+    <Link
+      key={link.id}
+      href={`/#${link.id}`}
+      onClick={() => setMenuOpen(false)}
+      aria-current={activeSection === link.id ? "true" : undefined}
+      className={linkClass(link.id)}
+    >
+      <span className="serif text-trace">§{link.number}</span> {link.label}
+    </Link>
+  ));
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 border-b border-rule bg-paper/80 backdrop-blur-md">
+    <nav
+      aria-label="Main"
+      className="fixed top-0 left-0 right-0 z-50 border-b border-rule bg-paper/80 backdrop-blur-md"
+    >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-        <button
-          onClick={() => go("top")}
+        <Link
+          href="/#top"
           className="serif text-lg text-ink transition-opacity hover:opacity-70"
           aria-label="Back to top"
         >
           DM
-        </button>
+        </Link>
 
         <div className="flex items-center gap-2">
-          <div className="hidden gap-6 text-sm md:flex">
-            {links.map((link) => (
-              <button
-                key={link.id}
-                onClick={() => go(link.id)}
-                aria-current={activeSection === link.id ? "true" : undefined}
-                className={linkClass(link.id)}
-              >
-                {link.label}
-              </button>
-            ))}
-          </div>
+          <div className="hidden gap-6 text-sm md:flex">{navLinks}</div>
 
           <span className="ml-4 hidden h-4 w-px bg-rule md:block" aria-hidden />
           <ThemeToggle />
@@ -85,18 +84,7 @@ export default function Navbar() {
           id="mobile-menu"
           className="border-t border-rule bg-paper/95 backdrop-blur-md md:hidden"
         >
-          <div className="flex flex-col gap-4 px-6 py-4 text-sm">
-            {links.map((link) => (
-              <button
-                key={link.id}
-                onClick={() => go(link.id)}
-                aria-current={activeSection === link.id ? "true" : undefined}
-                className={`text-left ${linkClass(link.id)}`}
-              >
-                {link.label}
-              </button>
-            ))}
-          </div>
+          <div className="flex flex-col gap-4 px-6 py-4 text-sm">{navLinks}</div>
         </div>
       )}
 

@@ -1,19 +1,21 @@
 import Hero from "@/components/Hero";
+import Footer from "@/components/Footer";
 import Definition from "@/sections/Definition";
 import Theorems from "@/sections/Theorems";
-import About from "@/sections/About";
-import Journey from "@/sections/Journey";
-import Contact from "@/sections/Contact";
+import Corollary from "@/sections/Corollary";
+import References from "@/sections/References";
 
 export default function Home() {
   return (
-    <main>
-      <Hero />
-      <Definition />
-      <Theorems />
-      <Journey />
-      <About />
-      <Contact />
-    </main>
+    <>
+      <main>
+        <Hero />
+        <Definition />
+        <Theorems />
+        <Corollary />
+        <References />
+      </main>
+      <Footer />
+    </>
   );
 }

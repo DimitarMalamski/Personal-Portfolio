@@ -42,7 +42,7 @@ export const milestones = [
 
 export const corollary = {
   graduation: "Bachelor of ICT at Fontys, expected June 2028",
-  next: "A master’s at TU Delft in embedded systems or computer science",
+  next: "a master’s at TU Delft in embedded systems or computer science",
 };
 
 export const skills = {

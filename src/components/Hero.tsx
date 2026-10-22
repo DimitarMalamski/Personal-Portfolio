@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { scrollToSection } from "@/utils/scroll";
 import { profile } from "@/data/profile";
 import { heroDrawing } from "@/data/drawing";
 import {
@@ -246,13 +245,12 @@ export default function Hero() {
           <p className="mt-3 text-sm text-muted">{profile.role}</p>
 
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <button
-              type="button"
-              onClick={() => scrollToSection("projects")}
+            <a
+              href="#projects"
               className="inline-flex items-center justify-center gap-2 rounded-lg bg-ink px-6 py-3 font-medium text-paper transition-transform hover:-translate-y-px"
             >
               View projects <span aria-hidden>↓</span>
-            </button>
+            </a>
             <a
               href={profile.cv}
               target="_blank"
