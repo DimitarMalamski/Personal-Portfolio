@@ -20,22 +20,31 @@ export const now = [
   { label: "Studying", text: "Calculus, for the TU Delft bridging programme" },
 ];
 
-/** Milestones plotted on the time axis next to the projects. */
-export const milestones = [
+/**
+ * The starting points the projects build on, shown as axioms in the §2
+ * figure. Their ids are what projects list in `uses`.
+ */
+export const axioms = [
   {
-    year: 2019,
+    id: "math-school",
+    number: "A.1",
     label: "Mathematics high school",
+    short: "Math school",
     detail: "“Academic Sergey Pavlovich Korolyov”, Blagoevgrad, 2019 – 2024",
   },
   {
-    year: 2021,
+    id: "softuni",
+    number: "A.2",
     label: "SoftUni",
+    short: "SoftUni",
     detail:
-      "Started alongside high school. Two diplomas, both Excellent 6.00 / 6.00.",
+      "Started alongside high school in 2021. Excellent 6.00 / 6.00.",
   },
   {
-    year: 2024.67,
+    id: "fontys",
+    number: "A.3",
     label: "Fontys ICT",
+    short: "Fontys",
     detail: "Bachelor of ICT in Eindhoven since September 2024.",
   },
 ];

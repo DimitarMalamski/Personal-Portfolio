@@ -123,26 +123,37 @@ html:not([data-intro]) .hero-skip {
   background: color-mix(in srgb, var(--pen) 7%, transparent);
 }
 
-.graph-point {
-  cursor: pointer;
-}
-
-.graph-point .graph-rose {
+/* §2 lemma graph: hovering a result dims everything it doesn't build on. */
+.lemma-node,
+.lemma-edge {
   transition: opacity 200ms ease;
 }
 
-.graph-point:hover .graph-rose,
-.graph-point:focus-visible .graph-rose {
-  opacity: 1;
+[data-active] .lemma-node:not(.is-on),
+[data-active] .lemma-edge:not(.is-on) {
+  opacity: 0.2;
 }
 
-.graph-point:focus-visible {
+.lemma-edge.is-on {
+  stroke: var(--pen);
+  stroke-width: 2;
+}
+
+.lemma-graph-wide .lemma-edge.is-on {
+  marker-end: url(#lemma-arrow-wide-on);
+}
+
+.lemma-graph-narrow .lemma-edge.is-on {
+  marker-end: url(#lemma-arrow-narrow-on);
+}
+
+.lemma-node:focus-visible {
   outline: none;
 }
 
-.graph-point:focus-visible rect {
+.lemma-node:focus-visible rect {
   stroke: var(--margin);
-  stroke-dasharray: 3 3;
+  stroke-width: 2;
 }
 
 /* Squared notebook paper: 5 mm squares are about 20 px. */

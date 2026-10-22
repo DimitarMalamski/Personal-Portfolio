@@ -4,7 +4,9 @@
  * project's own development_summary.md. Eventflow is the exception: its text
  * is carried over from the previous version of this site.
  *
- * Theorem lines are drafts for Dimitar to edit.
+ * Theorem lines are drafts for Dimitar to edit. So are the `uses` links
+ * (what each project builds on): they are Claude's reading of the verified
+ * facts and need Dimitar's confirmation before going live.
  */
 
 export type ProjectLink = {
@@ -41,23 +43,22 @@ export type Project = {
   tech: string[];
   links: ProjectLink[];
   featured: boolean;
-  /** Low-key projects are plotted smaller and listed last. */
+  /** Low-key projects are shown smaller and listed last, as lemmas. */
   lowKey?: boolean;
-  plot: {
-    /** Start and end as decimal years, e.g. 2025.67 = September 2025. */
-    start: number;
-    end: number;
-    /** 0 = solo, 1 = team. Values marked GUESS in comments need Dimitar's input. */
-    team: number;
-    /** Which side of the interval the label goes on in the graph. */
-    label?: "left" | "right";
-  };
+  /** Short name for small screens. */
+  short: string;
+  /** What this result builds on: project slugs or axiom ids (DRAFT). */
+  uses: string[];
+  /** Start as a decimal year (2025.67 = September 2025), for ordering. */
+  start: number;
   chart?: ProjectChart;
 };
 
 export const projects: Project[] = [
   {
     slug: "eventflow",
+    short: "Eventflow",
+    uses: ["softuni", "fontys"],
     title: "Eventflow",
     category: "Individual project in my second semester at Fontys",
     period: "2025",
@@ -76,10 +77,12 @@ export const projects: Project[] = [
     featured: true,
     lowKey: true,
     // Semester 2 at Fontys: February to June 2025.
-    plot: { start: 2025.08, end: 2025.45, team: 0.08, label: "left" },
+    start: 2025.08,
   },
   {
     slug: "careerpath",
+    short: "CareerPath",
+    uses: ["eventflow"],
     title: "CareerPath",
     category: "Solo project",
     period: "Sep 2025 – Jan 2026",
@@ -109,10 +112,12 @@ export const projects: Project[] = [
       { label: "github", url: "https://github.com/DimitarMalamski/CareerPath" },
     ],
     featured: true,
-    plot: { start: 2025.67, end: 2026.04, team: 0.06 },
+    start: 2025.67,
   },
   {
     slug: "sofft-dashboard",
+    short: "SOFFT",
+    uses: ["fontys"],
     title: "SOFFT Dashboard",
     category: "Team project for the client BAS World",
     period: "Sep 2025 – Jan 2026",
@@ -132,10 +137,12 @@ export const projects: Project[] = [
       },
     ],
     featured: true,
-    plot: { start: 2025.67, end: 2026.04, team: 0.92 },
+    start: 2025.67,
   },
   {
     slug: "dropout-predictor",
+    short: "Dropout",
+    uses: ["math-school"],
     title: "Student Dropout Predictor",
     category: "Machine learning project",
     period: "Feb – Apr 2026",
@@ -151,10 +158,12 @@ export const projects: Project[] = [
     links: [],
     featured: true,
     lowKey: true,
-    plot: { start: 2026.08, end: 2026.29, team: 0.38 }, // team: GUESS
+    start: 2026.08,
   },
   {
     slug: "runway",
+    short: "Runway",
+    uses: ["dropout-predictor"],
     title: "Runway AI Stylist",
     category: "Machine learning project, live online",
     period: "Apr – Jun 2026",
@@ -180,7 +189,7 @@ export const projects: Project[] = [
       },
     ],
     featured: true,
-    plot: { start: 2026.25, end: 2026.46, team: 0.14 }, // team: GUESS
+    start: 2026.25,
     chart: {
       title: "Style accuracy: clean test set vs real photos",
       caption:
@@ -196,6 +205,8 @@ export const projects: Project[] = [
   },
   {
     slug: "nanko",
+    short: "Nanko",
+    uses: ["careerpath", "sofft-dashboard"],
     title: "Nanko",
     category: "Freelance work for an early-stage startup",
     period: "Jun – Aug 2026",
@@ -211,10 +222,12 @@ export const projects: Project[] = [
     links: [],
     featured: true,
     lowKey: true,
-    plot: { start: 2026.42, end: 2026.63, team: 0.26 },
+    start: 2026.42,
   },
   {
     slug: "keenfinity",
+    short: "Keenfinity",
+    uses: ["runway", "nanko"],
     title: "AI log diagnostics",
     category: "Internship at Keenfinity Group (Inspiring Audio)",
     period: "Sep 2026 – Feb 2027",
@@ -230,7 +243,7 @@ export const projects: Project[] = [
     tech: [],
     links: [],
     featured: true,
-    plot: { start: 2026.67, end: 2027.12, team: 0.7, label: "left" }, // team: GUESS
+    start: 2026.67,
   },
 ];
 
@@ -251,7 +264,7 @@ export const numberedProjects: NumberedProject[] = [
   .sort(
     (a, b) =>
       Number(!!a.p.lowKey) - Number(!!b.p.lowKey) ||
-      b.p.plot.start - a.p.plot.start ||
+      b.p.start - a.p.start ||
       a.i - b.i,
   )
   .map(({ p }, i) => ({

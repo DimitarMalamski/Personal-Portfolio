@@ -1,5 +1,6 @@
 /*
- * A rose curve r = cos(k/d · θ) used as each project's fingerprint.
+ * A rose curve r = cos(k/d · θ) used as each project's fingerprint
+ * in the §2 graph.
  * k and d come from a small hash of the project name, so every project
  * always gets the same flower.
  */
@@ -26,32 +27,4 @@ export function rosePath(name: string, cx: number, cy: number, r: number) {
     path += `${i ? "L" : "M"}${x.toFixed(2)} ${y.toFixed(2)}`;
   }
   return path;
-}
-
-export default function RoseCurve({
-  name,
-  size = 28,
-  className,
-}: {
-  name: string;
-  size?: number;
-  className?: string;
-}) {
-  return (
-    <svg
-      viewBox="-1 -1 2 2"
-      width={size}
-      height={size}
-      aria-hidden
-      className={className}
-    >
-      <path
-        d={rosePath(name, 0, 0, 0.92)}
-        fill="none"
-        stroke="var(--pen)"
-        strokeWidth={1.2}
-        vectorEffect="non-scaling-stroke"
-      />
-    </svg>
-  );
 }
