@@ -31,8 +31,13 @@ dark `#e0645c / #5f8ae6` on `#1f2725`.
 
 ## Type
 
-- **One family: STIX Two Text** (the brief asks for LaTeX-like type), in
-  regular, italic and bold. No sans, no mono.
+- **One family for everything typeset: STIX Two Text** (the brief asks for
+  LaTeX-like type), in regular, italic and bold. No sans, no mono.
+- **Caveat, a handwriting face, only for notes scribbled in the margin**
+  (added later): a clearly separate role, the owner's hand in the notebook.
+- **Notebook ink** (added later): a yellow highlighter `--marker` on key
+  results, margin notes with drawn arrows, and Fourier-series section
+  dividers. Each appears once as it scrolls in; never under reduced motion.
 - Labels use **small caps** (`font-variant-caps: all-small-caps`), as
   LaTeX's `\textsc` does, never tracked-out ALL CAPS.
 - Scale (Bringhurst's classical scale): 13 · 15 · 19 (body) · 23 · 30 · 46 · 60.
