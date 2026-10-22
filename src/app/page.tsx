@@ -1,6 +1,5 @@
 import Hero from "@/components/Hero";
 import Footer from "@/components/Footer";
-import FourierDivider from "@/components/FourierDivider";
 import Definition from "@/sections/Definition";
 import Theorems from "@/sections/Theorems";
 import Corollary from "@/sections/Corollary";
@@ -45,14 +44,9 @@ export default function Home() {
       />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
-        {/* One more Fourier term per section: a square wave by §4. */}
-        <FourierDivider terms={1} />
         <Definition />
-        <FourierDivider terms={2} />
         <Theorems />
-        <FourierDivider terms={4} />
         <Corollary />
-        <FourierDivider terms={8} />
         <References />
       </main>
       <Footer />

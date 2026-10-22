@@ -35,9 +35,13 @@ dark `#e0645c / #5f8ae6` on `#1f2725`.
   LaTeX-like type), in regular, italic and bold. No sans, no mono.
 - **Caveat, a handwriting face, only for notes scribbled in the margin**
   (added later): a clearly separate role, the owner's hand in the notebook.
-- **Notebook ink** (added later): a yellow highlighter `--marker` on key
-  results, margin notes with drawn arrows, and Fourier-series section
-  dividers. Each appears once as it scrolls in; never under reduced motion.
+- **Notebook ink** (added later): mixed pen marks on key results
+  (highlighter, red circle, red strike-through for something replaced, wavy
+  underline), handwritten notes in the right margin, pen doodles in the left
+  margin (art ∩ math Venn in §1, a curve heading to TU Delft in §3), and
+  paper objects (a taped polaroid, a sticky note). Each draws itself once
+  as it scrolls in; never under reduced motion. Fourier-series section
+  dividers were tried and dropped as too repetitive.
 - Labels use **small caps** (`font-variant-caps: all-small-caps`), as
   LaTeX's `\textsc` does, never tracked-out ALL CAPS.
 - Scale (Bringhurst's classical scale): 13 · 15 · 19 (body) · 23 · 30 · 46 · 60.

@@ -62,7 +62,7 @@ export default function MarginNote({
     <span
       aria-hidden
       data-ink
-      className={`margin-note pointer-events-none absolute left-[calc(100%+1.25rem)] hidden w-44 xl:flex ${
+      className={`margin-note ink-draw pointer-events-none absolute left-[calc(100%+1.25rem)] hidden w-44 xl:flex ${
         arrow === "left" ? "items-start gap-1" : "flex-col"
       } ${className}`}
     >

@@ -4,7 +4,8 @@
  * project's own development_summary.md. Eventflow is the exception: its text
  * is carried over from the previous version of this site.
  *
- * Text between ==double equals== is shown with a highlighter mark.
+ * Hand marks in the text (see components/Marked.tsx): ==highlight==,
+ * ((circle)), ~~strike-through~~ and __underline__.
  *
  * Theorem lines are drafts for Dimitar to edit. So are the `uses` links
  * (what each project builds on): they are Claude's reading of the verified
@@ -96,7 +97,7 @@ export const projects: Project[] = [
       "In October 2026 I cleaned hardcoded secrets out of the repository.",
     ],
     summary:
-      "A solo full-stack job platform with hexagonal architecture, AI job matching, ==80%+ test coverage== and a CI pipeline with quality and security scans.",
+      "A solo full-stack job platform with hexagonal architecture, AI job matching, __80%+ test coverage__ and a CI pipeline with quality and security scans.",
     tech: [
       "Java",
       "Spring Boot",
@@ -130,7 +131,7 @@ export const projects: Project[] = [
       "I built the Sales and Offers pages, the Overview filters and the GEO heatmap.",
     ],
     summary:
-      "A sales analytics dashboard for BAS World. ==Scrum Master== in a team of six; built the Sales and Offers pages, Overview filters and GEO heatmap.",
+      "A sales analytics dashboard for BAS World. __Scrum Master__ in a team of six; built the Sales and Offers pages, Overview filters and GEO heatmap.",
     tech: [],
     links: [
       {
@@ -155,7 +156,7 @@ export const projects: Project[] = [
       "Lowering the decision threshold to 0.3 caught ==91% of at-risk students==.",
     ],
     summary:
-      "Predicts students at risk of dropping out. Without sensitive features it still reached ==89.7% accuracy==; a 0.3 threshold caught ==91% of at-risk students==.",
+      "Predicts students at risk of dropping out. Without sensitive features it still reached ((89.7% accuracy)); a 0.3 threshold caught ==91% of at-risk students==.",
     tech: [],
     links: [],
     featured: true,
@@ -173,11 +174,11 @@ export const projects: Project[] = [
     proof: [
       "Upload a garment and get outfit suggestions. 19 documented experiments.",
       "90 targeted training images raised real-world garment-type accuracy from ==75.0% to 88.75%== (80-image test set).",
-      "MobileNetV3 gave the best real-world style accuracy at about a fifth of ResNet34’s size.",
+      "MobileNetV3 replaced ~~ResNet34~~ as the style model: the best real-world style accuracy at about a fifth of the size.",
       "CLIP ranking cut bad recommendations from ==6 to 1 out of 32==.",
     ],
     summary:
-      "Upload a garment, get outfit suggestions. 19 experiments; targeted data raised real-world garment-type accuracy from ==75.0% to 88.75%==.",
+      "Upload a garment, get outfit suggestions. 19 experiments; targeted data raised real-world garment-type accuracy from ((75.0% to 88.75%)).",
     tech: ["MobileNetV3", "ResNet34", "CLIP", "Hugging Face Spaces"],
     links: [
       {
@@ -236,7 +237,7 @@ export const projects: Project[] = [
     theorem: "Measure before you trust.",
     proof: [
       "An internal tool that turns large conference-system log files into plain-English root-cause reports for support engineers. Every claim is checked in code against a cited log line.",
-      "I measured the document search on real historical logs: it was ==right about 1 in 3 times==. I added ranking by product line, document type and software version.",
+      "I measured the document search on real historical logs: it was ((right about 1 in 3 times)). I added ranking by product line, document type and software version.",
       "I found and fixed a ==silent bug== that switched off 2 features on every multi-file upload.",
       "Identifiers are masked before any call to an external LLM.",
     ],

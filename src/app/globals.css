@@ -138,33 +138,160 @@ body {
   z-index: 10;
 }
 
-.margin-note path {
+/* Anything drawn in pen (note arrows, margin doodles) draws itself on. */
+.ink-draw path {
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
-  transition: stroke-dashoffset 800ms ease 200ms;
+  transition: stroke-dashoffset 900ms ease 150ms;
 }
 
-.margin-note.ink-wait path {
+.ink-draw.ink-wait path {
   stroke-dashoffset: 1;
 }
 
-.margin-note .note-text {
-  transition: opacity 400ms ease;
+.ink-draw .note-text,
+.ink-draw text {
+  transition: opacity 400ms ease 300ms;
 }
 
-.margin-note.ink-wait .note-text {
+.ink-draw.ink-wait .note-text,
+.ink-draw.ink-wait text {
   opacity: 0;
 }
 
-/* Fourier dividers draw left to right as they scroll in. */
-.ink-line path {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-  transition: stroke-dashoffset 1400ms ease;
+/* ((circled)): a red pen loop around a short phrase. */
+.ink-circle {
+  position: relative;
+  white-space: nowrap;
 }
 
-.ink-line.ink-wait path {
+.ink-circle svg {
+  position: absolute;
+  left: -0.4em;
+  top: -0.3em;
+  width: calc(100% + 0.8em);
+  height: calc(100% + 0.6em);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.ink-circle path {
+  fill: none;
+  stroke: var(--margin);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 800ms ease;
+}
+
+.ink-circle.ink-wait path {
   stroke-dashoffset: 1;
+}
+
+/* ~~struck~~: something replaced, crossed out in red pen. */
+.ink-strike {
+  position: relative;
+  text-decoration: none;
+  color: var(--graphite);
+}
+
+.ink-strike::after {
+  content: "";
+  position: absolute;
+  left: -0.12em;
+  right: -0.12em;
+  top: 55%;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--margin);
+  transform: rotate(-4deg) scaleX(1);
+  transform-origin: left center;
+  transition: transform 500ms ease 150ms;
+}
+
+.ink-strike.ink-wait::after {
+  transform: rotate(-4deg) scaleX(0);
+}
+
+/* __underlined__: a wavy pen line under the words. */
+.ink-underline {
+  position: relative;
+  white-space: nowrap;
+}
+
+.ink-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.32em;
+  height: 0.42em;
+  background: var(--pen);
+  --wave: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='8'><path d='M0 4 Q 5 0.5 10 4 T 20 4' fill='none' stroke='black' stroke-width='1.6'/></svg>");
+  -webkit-mask: var(--wave) repeat-x left center / 20px 100%;
+  mask: var(--wave) repeat-x left center / 20px 100%;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 700ms ease 100ms;
+}
+
+.ink-underline.ink-wait::after {
+  clip-path: inset(0 100% 0 0);
+}
+
+/* Notebook objects: a taped polaroid and a sticky note. Like real paper,
+   they keep their own colours in dark mode. */
+.polaroid {
+  position: relative;
+  background: #fbfbf8;
+  padding: 7px 7px 0;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.18),
+    0 8px 18px -10px rgb(0 0 0 / 0.35);
+  transform: rotate(2.5deg);
+}
+
+.polaroid figcaption {
+  font-family: var(--font-hand), cursive;
+  font-size: 1.35rem;
+  line-height: 1;
+  color: #2a4bb0;
+  text-align: center;
+  padding: 7px 0 9px;
+}
+
+.tape {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 62px;
+  height: 20px;
+  background: rgb(232 214 160 / 0.75);
+  transform: translateX(-50%) rotate(-4deg);
+}
+
+.sticky-note {
+  background: #fde68a;
+  color: #3b2f0a;
+  padding: 0.9rem 1.2rem 1.1rem;
+  max-width: 30rem;
+  transform: rotate(-1deg);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.15),
+    0 10px 18px -12px rgb(0 0 0 / 0.4);
+}
+
+.sticky-note .sticky-title {
+  font-family: var(--font-hand), cursive;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: #2a4bb0;
+  margin-bottom: 0.4rem;
+}
+
+.sticky-note dt {
+  color: #6b5418;
 }
 
 /* Figures inside tables and charts line up. */

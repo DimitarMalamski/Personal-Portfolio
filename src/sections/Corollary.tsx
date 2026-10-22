@@ -1,3 +1,4 @@
+import MarginDoodle from "@/components/MarginDoodle";
 import MarginNote from "@/components/MarginNote";
 import { PaperSection, Statement } from "@/components/Paper";
 import { corollary } from "@/data/profile";
@@ -10,7 +11,8 @@ export default function Corollary() {
         Next: {corollary.next},
         where the circles get closer to the hardware.
       </Statement>
-      <p>
+      <p className="relative">
+        <MarginDoodle kind="curve" className="-top-2" />
         <i>Proof sketch.</i> {corollary.graduation}. In the meantime I am
         self-studying calculus for the TU Delft bridging programme and learning
         Dutch.
