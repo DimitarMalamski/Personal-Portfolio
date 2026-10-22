@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { PaperSection, StatementLabel } from "@/components/Paper";
 import LemmaGraph from "@/components/LemmaGraph";
+import MarginNote from "@/components/MarginNote";
+import Marked from "@/components/Marked";
 import { BuildsOn, ProjectLinks, ProofBody } from "@/components/Proof";
 import { numberedProjects, type NumberedProject } from "@/data/projects";
 
@@ -21,15 +23,25 @@ function StatementHeader({ project: p }: { project: NumberedProject }) {
 }
 
 /** A theorem on the home page: the statement, a summary and a link to its proof. */
+/** Scribbles in the margin next to some theorems (wide screens only). */
+const notes: Record<string, { text: string; className: string }> = {
+  keenfinity: { text: "what I’m working on right now", className: "top-7" },
+  runway: { text: "it’s live, try it!", className: "bottom-10" },
+};
+
 function TheoremCard({ project: p }: { project: NumberedProject }) {
+  const note = notes[p.slug];
   return (
     <article
       id={`theorem-${p.slug}`}
       aria-labelledby={`theorem-${p.slug}-title`}
       className="theorem-card relative -mx-3 scroll-mt-20 px-3 py-7"
     >
+      {note && <MarginNote className={note.className}>{note.text}</MarginNote>}
       <StatementHeader project={p} />
-      <p className="mt-3">{p.summary}</p>
+      <p className="mt-3">
+        <Marked text={p.summary} />
+      </p>
       <div className="mt-3 flex flex-wrap items-baseline gap-x-5 gap-y-1">
         <Link
           href={`/proofs/${p.slug}`}
@@ -65,7 +77,10 @@ export default function Theorems() {
 
   return (
     <PaperSection id="projects" number={2} title="Theorems" wide>
-      <p className="max-w-[38rem]">
+      <p className="relative max-w-[38rem]">
+        <MarginNote arrow="down-left" className="top-2">
+          point at a box: it lights up everything it builds on
+        </MarginNote>
         Each project is a theorem: a one-line lesson, with its full proof in
         the appendix. Smaller results are lemmas, proved right here.
       </p>

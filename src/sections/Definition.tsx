@@ -1,11 +1,13 @@
 import Image from "next/image";
+import MarginNote from "@/components/MarginNote";
 import { PaperSection, Statement } from "@/components/Paper";
 import { now, personal, profile, skills } from "@/data/profile";
 
 export default function Definition() {
   return (
     <PaperSection id="definition" number={1} title="Definition">
-      <div className="flex flex-col-reverse gap-6 sm:flex-row sm:items-start">
+      <div className="relative flex flex-col-reverse gap-6 sm:flex-row sm:items-start">
+        <MarginNote className="top-10">that&apos;s me!</MarginNote>
         <Statement kind="Definition" number="1.1">
           <i>{profile.name}</i> is a software engineering student in
           Eindhoven: drawing lessons as a kid, a mathematics high school, and
@@ -23,8 +25,11 @@ export default function Definition() {
       <Statement kind="Remark" number="1.2" name="how I got here">
         I went to the mathematics high school “Academic Sergey Pavlovich
         Korolyov” in Blagoevgrad, Bulgaria (2019 – 2024). In 2021 I started
-        SoftUni alongside high school; both gave me a diploma, each Excellent
-        6.00 / 6.00. Since September 2024 I study for a Bachelor of ICT at
+        SoftUni alongside high school; both gave me a diploma, each{" "}
+        <mark data-ink className="ink-mark">
+          Excellent 6.00 / 6.00
+        </mark>
+        . Since September 2024 I study for a Bachelor of ICT at
         Fontys in Eindhoven, with graduation expected in June 2028.
       </Statement>
 

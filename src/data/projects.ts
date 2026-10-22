@@ -4,6 +4,8 @@
  * project's own development_summary.md. Eventflow is the exception: its text
  * is carried over from the previous version of this site.
  *
+ * Text between ==double equals== is shown with a highlighter mark.
+ *
  * Theorem lines are drafts for Dimitar to edit. So are the `uses` links
  * (what each project builds on): they are Claude's reading of the verified
  * facts and need Dimitar's confirmation before going live.
@@ -89,12 +91,12 @@ export const projects: Project[] = [
     theorem: "A solo project can run like a team’s.",
     proof: [
       "A full-stack job platform I built alone, with hexagonal architecture and AI job matching through OpenAI.",
-      "Over 80% test coverage: unit tests, integration tests with Testcontainers and end-to-end tests with Playwright.",
+      "Over ==80% test coverage==: unit tests, integration tests with Testcontainers and end-to-end tests with Playwright.",
       "GitLab CI with SonarQube and Trivy scans, shipped with Docker.",
       "In October 2026 I cleaned hardcoded secrets out of the repository.",
     ],
     summary:
-      "A solo full-stack job platform with hexagonal architecture, AI job matching, 80%+ test coverage and a CI pipeline with quality and security scans.",
+      "A solo full-stack job platform with hexagonal architecture, AI job matching, ==80%+ test coverage== and a CI pipeline with quality and security scans.",
     tech: [
       "Java",
       "Spring Boot",
@@ -124,11 +126,11 @@ export const projects: Project[] = [
     theorem: "Six people, one dashboard.",
     proof: [
       "A sales analytics dashboard for the client BAS World.",
-      "I was Scrum Master in a team of six.",
+      "I was ==Scrum Master== in a team of six.",
       "I built the Sales and Offers pages, the Overview filters and the GEO heatmap.",
     ],
     summary:
-      "A sales analytics dashboard for BAS World. Scrum Master in a team of six; built the Sales and Offers pages, Overview filters and GEO heatmap.",
+      "A sales analytics dashboard for BAS World. ==Scrum Master== in a team of six; built the Sales and Offers pages, Overview filters and GEO heatmap.",
     tech: [],
     links: [
       {
@@ -149,11 +151,11 @@ export const projects: Project[] = [
     theorem: "You can leave sensitive data out and still predict well.",
     proof: [
       "A model that predicts which students are at risk of dropping out.",
-      "Without sensitive features it still reached 89.7% accuracy (F1 score 0.86).",
-      "Lowering the decision threshold to 0.3 caught 91% of at-risk students.",
+      "Without sensitive features it still reached ==89.7% accuracy== (F1 score 0.86).",
+      "Lowering the decision threshold to 0.3 caught ==91% of at-risk students==.",
     ],
     summary:
-      "Predicts students at risk of dropping out. Without sensitive features it still reached 89.7% accuracy; a 0.3 threshold caught 91% of at-risk students.",
+      "Predicts students at risk of dropping out. Without sensitive features it still reached ==89.7% accuracy==; a 0.3 threshold caught ==91% of at-risk students==.",
     tech: [],
     links: [],
     featured: true,
@@ -170,12 +172,12 @@ export const projects: Project[] = [
     theorem: "Real-world data beats a clean test score.",
     proof: [
       "Upload a garment and get outfit suggestions. 19 documented experiments.",
-      "90 targeted training images raised real-world garment-type accuracy from 75.0% to 88.75% (80-image test set).",
+      "90 targeted training images raised real-world garment-type accuracy from ==75.0% to 88.75%== (80-image test set).",
       "MobileNetV3 gave the best real-world style accuracy at about a fifth of ResNet34’s size.",
-      "CLIP ranking cut bad recommendations from 6 to 1 out of 32.",
+      "CLIP ranking cut bad recommendations from ==6 to 1 out of 32==.",
     ],
     summary:
-      "Upload a garment, get outfit suggestions. 19 experiments; targeted data raised real-world garment-type accuracy from 75.0% to 88.75%.",
+      "Upload a garment, get outfit suggestions. 19 experiments; targeted data raised real-world garment-type accuracy from ==75.0% to 88.75%==.",
     tech: ["MobileNetV3", "ResNet34", "CLIP", "Hugging Face Spaces"],
     links: [
       {
@@ -213,7 +215,7 @@ export const projects: Project[] = [
     theorem: "Security belongs on the server.",
     proof: [
       "Sole developer of a React Native app for an early-stage babysitting startup.",
-      "Found that paid chat was only locked inside the app, not on the server.",
+      "Found that paid chat was ==only locked inside the app, not on the server==.",
       "165 tests and CI.",
     ],
     summary:
@@ -234,12 +236,12 @@ export const projects: Project[] = [
     theorem: "Measure before you trust.",
     proof: [
       "An internal tool that turns large conference-system log files into plain-English root-cause reports for support engineers. Every claim is checked in code against a cited log line.",
-      "I measured the document search on real historical logs: it was right about 1 in 3 times. I added ranking by product line, document type and software version.",
-      "I found and fixed a silent bug that switched off 2 features on every multi-file upload.",
+      "I measured the document search on real historical logs: it was ==right about 1 in 3 times==. I added ranking by product line, document type and software version.",
+      "I found and fixed a ==silent bug== that switched off 2 features on every multi-file upload.",
       "Identifiers are masked before any call to an external LLM.",
     ],
     summary:
-      "An internal LLM-based tool that turns conference-system log files into plain-English root-cause reports, with every claim checked against a cited log line.",
+      "An internal LLM-based tool that turns conference-system log files into plain-English root-cause reports, with ==every claim checked against a cited log line==.",
     tech: [],
     links: [],
     featured: true,

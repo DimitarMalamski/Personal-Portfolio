@@ -2,6 +2,7 @@ import { Fragment } from "react";
 import Link from "next/link";
 import { Qed } from "@/components/Paper";
 import ProofChart from "@/components/ProofChart";
+import Marked from "@/components/Marked";
 import { axioms, corollary } from "@/data/profile";
 import { numberedProjects, type NumberedProject } from "@/data/projects";
 
@@ -113,7 +114,7 @@ export function ProofBody({ project: p }: { project: NumberedProject }) {
         {p.proof.map((line, i) => (
           <p key={i}>
             {i === 0 && <i>Proof. </i>}
-            {line}
+            <Marked text={line} />
           </p>
         ))}
       </div>

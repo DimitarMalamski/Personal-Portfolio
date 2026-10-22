@@ -1,13 +1,21 @@
 import type { Metadata, Viewport } from "next";
 import Navbar from "@/components/Navbar";
-import { STIX_Two_Text } from "next/font/google";
+import { Caveat, STIX_Two_Text } from "next/font/google";
+import InkReveal from "@/components/InkReveal";
 import "./globals.css";
 
-// The one typeface: a serif with a LaTeX feel (see docs/design-plan.md).
+// The main typeface: a serif with a LaTeX feel (see docs/design-plan.md).
 const stix = STIX_Two_Text({
   variable: "--font-stix",
   subsets: ["latin"],
   style: ["normal", "italic"],
+});
+
+// Handwriting, used only for the notes scribbled in the margin.
+const caveat = Caveat({
+  variable: "--font-hand",
+  subsets: ["latin"],
+  weight: "500",
 });
 
 const title = "Dimitar Malamski, software engineering student";
@@ -60,7 +68,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>
-      <body className={`${stix.variable} antialiased`}>
+      <body className={`${stix.variable} ${caveat.variable} antialiased`}>
         <a
           href="#main"
           className="sr-only rounded-sm bg-ink px-4 py-2 text-paper focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60]"
@@ -69,6 +77,7 @@ export default function RootLayout({
         </a>
         <Navbar />
         {children}
+        <InkReveal />
       </body>
     </html>
   );

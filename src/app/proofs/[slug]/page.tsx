@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Footer from "@/components/Footer";
 import { NotebookColumn } from "@/components/Paper";
+import { plainText } from "@/components/Marked";
 import { BuildsOn, ProofBody, UsedIn } from "@/components/Proof";
 import { numberedProjects } from "@/data/projects";
 
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!p) return {};
   return {
     title: `Theorem ${p.number}: ${p.title}`,
-    description: p.summary,
+    description: plainText(p.summary),
   };
 }
 
