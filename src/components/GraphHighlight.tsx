@@ -8,8 +8,10 @@ import { useEffect, useRef } from "react";
  * rest. Without JavaScript the graph simply shows everything.
  */
 export default function GraphHighlight({
+  className,
   children,
 }: {
+  className?: string;
   children: React.ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -75,5 +77,9 @@ export default function GraphHighlight({
     };
   }, []);
 
-  return <div ref={ref}>{children}</div>;
+  return (
+    <div ref={ref} className={className}>
+      {children}
+    </div>
+  );
 }

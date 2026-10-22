@@ -38,8 +38,8 @@ export type Project = {
   theorem: string;
   /** Short sentences shown under "Proof." */
   proof: string[];
-  /** Kept for the old carousel until §2 replaces it. */
-  description: string;
+  /** One or two sentences shown on the home page; the proof page has the rest. */
+  summary: string;
   tech: string[];
   links: ProjectLink[];
   featured: boolean;
@@ -68,7 +68,7 @@ export const projects: Project[] = [
       "Built around clean architecture and SOLID principles, with authentication and authorization.",
       "Documented with UML, tested and deployed as part of the semester.",
     ],
-    description:
+    summary:
       "A calendar web app for national holidays, personal and shared events, reminders and invitations, built with clean architecture and SOLID principles.",
     tech: ["C#", "ASP.NET MVC", "SQL Server", "Entity Framework"],
     links: [
@@ -93,7 +93,7 @@ export const projects: Project[] = [
       "GitLab CI with SonarQube and Trivy scans, shipped with Docker.",
       "In October 2026 I cleaned hardcoded secrets out of the repository.",
     ],
-    description:
+    summary:
       "A solo full-stack job platform with hexagonal architecture, AI job matching, 80%+ test coverage and a CI pipeline with quality and security scans.",
     tech: [
       "Java",
@@ -127,7 +127,7 @@ export const projects: Project[] = [
       "I was Scrum Master in a team of six.",
       "I built the Sales and Offers pages, the Overview filters and the GEO heatmap.",
     ],
-    description:
+    summary:
       "A sales analytics dashboard for BAS World. Scrum Master in a team of six; built the Sales and Offers pages, Overview filters and GEO heatmap.",
     tech: [],
     links: [
@@ -152,7 +152,7 @@ export const projects: Project[] = [
       "Without sensitive features it still reached 89.7% accuracy (F1 score 0.86).",
       "Lowering the decision threshold to 0.3 caught 91% of at-risk students.",
     ],
-    description:
+    summary:
       "Predicts students at risk of dropping out. Without sensitive features it still reached 89.7% accuracy; a 0.3 threshold caught 91% of at-risk students.",
     tech: [],
     links: [],
@@ -174,7 +174,7 @@ export const projects: Project[] = [
       "MobileNetV3 gave the best real-world style accuracy at about a fifth of ResNet34’s size.",
       "CLIP ranking cut bad recommendations from 6 to 1 out of 32.",
     ],
-    description:
+    summary:
       "Upload a garment, get outfit suggestions. 19 experiments; targeted data raised real-world garment-type accuracy from 75.0% to 88.75%.",
     tech: ["MobileNetV3", "ResNet34", "CLIP", "Hugging Face Spaces"],
     links: [
@@ -216,7 +216,7 @@ export const projects: Project[] = [
       "Found that paid chat was only locked inside the app, not on the server.",
       "165 tests and CI.",
     ],
-    description:
+    summary:
       "Sole developer of a React Native / Expo app for an early-stage babysitting startup; 165 tests and CI.",
     tech: ["React Native", "Expo"],
     links: [],
@@ -238,7 +238,7 @@ export const projects: Project[] = [
       "I found and fixed a silent bug that switched off 2 features on every multi-file upload.",
       "Identifiers are masked before any call to an external LLM.",
     ],
-    description:
+    summary:
       "An internal LLM-based tool that turns conference-system log files into plain-English root-cause reports, with every claim checked against a cited log line.",
     tech: [],
     links: [],

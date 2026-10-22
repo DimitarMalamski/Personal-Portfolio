@@ -1,4 +1,4 @@
-import { axioms } from "@/data/profile";
+import { axioms, corollary } from "@/data/profile";
 import type { NumberedProject } from "@/data/projects";
 import { rosePath } from "@/components/RoseCurve";
 import GraphHighlight from "@/components/GraphHighlight";
@@ -56,7 +56,9 @@ function buildNodes(projects: NumberedProject[]): GraphNode[] {
       number: p.number,
       title: p.title.length <= 18 ? p.title : p.short,
       short: p.short,
-      href: `#theorem-${p.slug}`,
+      // Theorems have their own proof page; lemmas live in §2.
+      href:
+        p.kind === "Theorem" ? `/proofs/${p.slug}` : `#theorem-${p.slug}`,
       uses: p.uses,
     })),
     {
@@ -66,7 +68,7 @@ function buildNodes(projects: NumberedProject[]): GraphNode[] {
       title: "TU Delft, next",
       short: "TU Delft",
       href: "#corollary",
-      uses: ["keenfinity"],
+      uses: corollary.uses,
     },
   ];
 }
@@ -267,8 +269,8 @@ export default function LemmaGraph({
 }) {
   const nodes = buildNodes(projects);
   return (
-    <figure className="lg:-mr-16 xl:-mr-32">
-      <GraphHighlight>
+    <figure>
+      <GraphHighlight className="wide-figure">
         <Graph nodes={nodes} layout={WIDE} className="hidden md:block" />
         <Graph
           nodes={nodes}

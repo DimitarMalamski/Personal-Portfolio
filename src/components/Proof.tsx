@@ -1,0 +1,134 @@
+import { Fragment } from "react";
+import Link from "next/link";
+import { Qed } from "@/components/Paper";
+import ProofChart from "@/components/ProofChart";
+import { axioms, corollary } from "@/data/profile";
+import { numberedProjects, type NumberedProject } from "@/data/projects";
+
+/*
+ * Pieces shared by §2 on the home page and the proof pages in the appendix.
+ * All links are absolute so they work from either place.
+ */
+
+type Citation = { label: string; title: string; href: string };
+
+/** Where a project's full write-up lives: its own page or its spot in §2. */
+export function proofHref(p: NumberedProject) {
+  return p.kind === "Theorem" ? `/proofs/${p.slug}` : `/#theorem-${p.slug}`;
+}
+
+const citable = new Map<string, Citation>([
+  ...axioms.map((a): [string, Citation] => [
+    a.id,
+    { label: `Axiom ${a.number}`, title: a.label, href: "/#definition" },
+  ]),
+  ...numberedProjects.map((p): [string, Citation] => [
+    p.slug,
+    { label: `${p.kind} ${p.number}`, title: p.title, href: proofHref(p) },
+  ]),
+]);
+
+/** "a, b and c" */
+export function listInWords(items: string[]) {
+  return items.length < 2
+    ? items.join("")
+    : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
+}
+
+function CitationList({ lead, items }: { lead: string; items: Citation[] }) {
+  if (!items.length) return null;
+  return (
+    <p className="mt-1 text-[0.9375rem] text-graphite">
+      {lead}{" "}
+      {items.map((item, i) => (
+        <Fragment key={item.label}>
+          {i > 0 && (i === items.length - 1 ? " and " : ", ")}
+          <Link
+            href={item.href}
+            className="underline decoration-rule underline-offset-4 hover:text-ink hover:decoration-ink"
+          >
+            {item.label}
+          </Link>{" "}
+          ({item.title})
+        </Fragment>
+      ))}
+      .
+    </p>
+  );
+}
+
+export function BuildsOn({ uses }: { uses: string[] }) {
+  return (
+    <CitationList
+      lead="Builds on"
+      items={uses.flatMap((id) => citable.get(id) ?? [])}
+    />
+  );
+}
+
+/** The results that build on this one, the other direction of the graph. */
+export function UsedIn({ slug }: { slug: string }) {
+  const items: Citation[] = numberedProjects
+    .filter((p) => p.uses.includes(slug))
+    .map((p) => citable.get(p.slug)!);
+  if (corollary.uses.includes(slug)) {
+    items.push({ label: "Corollary 3.1", title: "what's next", href: "/#corollary" });
+  }
+  return <CitationList lead="Used in" items={items} />;
+}
+
+const linkText = { github: "Source code", live: "Live demo" };
+
+/** Live demo / source links, plus the notes that go with them. */
+export function ProjectLinks({ project: p }: { project: NumberedProject }) {
+  const note = p.links.find((l) => l.note)?.note;
+  return (
+    <div className="space-y-1 text-[0.9375rem] text-graphite">
+      {p.slug === "keenfinity" && (
+        <p>An internal tool, so there is no public code.</p>
+      )}
+      {p.links.length > 0 && (
+        <p className="flex flex-wrap gap-x-5">
+          {p.links.map((link) => (
+            <a
+              key={link.url}
+              href={link.url}
+              className="text-pen underline decoration-pen/40 underline-offset-4 hover:decoration-pen"
+            >
+              {linkText[link.label]}
+            </a>
+          ))}
+        </p>
+      )}
+      {note && <p className="text-sm">{note}</p>}
+    </div>
+  );
+}
+
+/** "Proof. …", any chart, the tools used, links and the closing ∎. */
+export function ProofBody({ project: p }: { project: NumberedProject }) {
+  return (
+    <>
+      <div className="mt-4 space-y-2">
+        {p.proof.map((line, i) => (
+          <p key={i}>
+            {i === 0 && <i>Proof. </i>}
+            {line}
+          </p>
+        ))}
+      </div>
+
+      {p.chart && <ProofChart chart={p.chart} />}
+
+      <div className="mt-3 space-y-1 text-[0.9375rem] text-graphite">
+        {p.tech.length > 0 && <p>Built with {listInWords(p.tech)}.</p>}
+      </div>
+      <div className="mt-1">
+        <ProjectLinks project={p} />
+      </div>
+      <p className="text-right">
+        <Qed />
+      </p>
+    </>
+  );
+}

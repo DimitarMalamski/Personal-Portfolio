@@ -123,6 +123,32 @@ html:not([data-intro]) .hero-skip {
   background: color-mix(in srgb, var(--pen) 7%, transparent);
 }
 
+/*
+ * Wide figures sit centred on the page, crossing the margin line, instead of
+ * hanging off the text column (which is offset right by half the margin:
+ * 8.5rem / 2 on tablets, 14.5rem / 2 on laptops; see NotebookColumn).
+ */
+.wide-figure {
+  position: relative;
+  background: var(--paper);
+}
+
+@media (min-width: 768px) {
+  .wide-figure {
+    --figure-w: min(100vw - 3rem, 56rem);
+    width: var(--figure-w);
+    margin-left: calc(50% - var(--figure-w) / 2 - 4.25rem);
+    padding-block: 1rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .wide-figure {
+    --figure-w: min(100vw - 3rem, 62rem);
+    margin-left: calc(50% - var(--figure-w) / 2 - 7.25rem);
+  }
+}
+
 /* §2 lemma graph: hovering a result dims everything it doesn't build on. */
 .lemma-node,
 .lemma-edge {

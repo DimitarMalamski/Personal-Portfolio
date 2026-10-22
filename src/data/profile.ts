@@ -52,6 +52,8 @@ export const axioms = [
 export const corollary = {
   graduation: "Bachelor of ICT at Fontys, expected June 2028",
   next: "a master’s at TU Delft in embedded systems or computer science",
+  /** What the corollary builds on, for the §2 graph (DRAFT, like `uses`). */
+  uses: ["keenfinity"],
 };
 
 export const skills = {
