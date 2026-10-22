@@ -15,6 +15,9 @@
   --leaf: #2f5130;
   --rule: rgb(29 28 26 / 0.14);
   --grid: rgb(29 28 26 / 0.06);
+  /* Chart series, checked with the dataviz palette validator per mode. */
+  --chart-1: #3a6ea5;
+  --chart-2: #b8451c;
 
   /* Legacy palette, still used by the old sections until they are replaced. */
   --olive: #606c38;
@@ -41,6 +44,8 @@
     --leaf: #8fbf86;
     --rule: rgb(242 239 231 / 0.16);
     --grid: rgb(242 239 231 / 0.06);
+    --chart-1: #5e93d6;
+    --chart-2: #d9692f;
     color-scheme: dark;
   }
 }
@@ -54,6 +59,8 @@
   --leaf: #8fbf86;
   --rule: rgb(242 239 231 / 0.16);
   --grid: rgb(242 239 231 / 0.06);
+  --chart-1: #5e93d6;
+  --chart-2: #d9692f;
   color-scheme: dark;
 }
 
@@ -130,6 +137,38 @@ html[data-intro] .hero-final {
 html:not([data-intro]) .hero-canvas,
 html:not([data-intro]) .hero-skip {
   display: none;
+}
+
+/* §2: a theorem reached from the graph is briefly highlighted. */
+.theorem-card {
+  transition: background-color 600ms ease;
+}
+
+.theorem-card:target {
+  background: color-mix(in srgb, var(--trace) 8%, transparent);
+  box-shadow: inset 3px 0 0 var(--trace);
+}
+
+.graph-point {
+  cursor: pointer;
+}
+
+.graph-point .graph-rose {
+  transition: opacity 200ms ease;
+}
+
+.graph-point:hover .graph-rose,
+.graph-point:focus-visible .graph-rose {
+  opacity: 1;
+}
+
+.graph-point:focus-visible {
+  outline: none;
+}
+
+.graph-point:focus-visible rect {
+  stroke: var(--trace);
+  stroke-dasharray: 3 3;
 }
 
 /* Faint graph paper, used as a background accent. */

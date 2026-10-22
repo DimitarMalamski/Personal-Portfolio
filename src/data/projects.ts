@@ -49,6 +49,8 @@ export type Project = {
     end: number;
     /** 0 = solo, 1 = team. Values marked GUESS in comments need Dimitar's input. */
     team: number;
+    /** Which side of the interval the label goes on in the graph. */
+    label?: "left" | "right";
   };
   chart?: ProjectChart;
 };
@@ -74,7 +76,7 @@ export const projects: Project[] = [
     featured: true,
     lowKey: true,
     // Semester 2 at Fontys: February to June 2025.
-    plot: { start: 2025.08, end: 2025.45, team: 0.08 },
+    plot: { start: 2025.08, end: 2025.45, team: 0.08, label: "left" },
   },
   {
     slug: "careerpath",
@@ -149,7 +151,7 @@ export const projects: Project[] = [
     links: [],
     featured: true,
     lowKey: true,
-    plot: { start: 2026.08, end: 2026.29, team: 0.3 }, // team: GUESS
+    plot: { start: 2026.08, end: 2026.29, team: 0.38 }, // team: GUESS
   },
   {
     slug: "runway",
@@ -178,7 +180,7 @@ export const projects: Project[] = [
       },
     ],
     featured: true,
-    plot: { start: 2026.25, end: 2026.46, team: 0.12 }, // team: GUESS
+    plot: { start: 2026.25, end: 2026.46, team: 0.14 }, // team: GUESS
     chart: {
       title: "Style accuracy: clean test set vs real photos",
       caption:
@@ -209,7 +211,7 @@ export const projects: Project[] = [
     links: [],
     featured: true,
     lowKey: true,
-    plot: { start: 2026.42, end: 2026.63, team: 0.2 },
+    plot: { start: 2026.42, end: 2026.63, team: 0.26 },
   },
   {
     slug: "keenfinity",
@@ -228,6 +230,32 @@ export const projects: Project[] = [
     tech: [],
     links: [],
     featured: true,
-    plot: { start: 2026.67, end: 2027.12, team: 0.7 }, // team: GUESS
+    plot: { start: 2026.67, end: 2027.12, team: 0.7, label: "left" }, // team: GUESS
   },
 ];
+
+export type NumberedProject = Project & {
+  kind: "Theorem" | "Lemma";
+  number: string;
+};
+
+/**
+ * Projects in the order §2 shows them: main projects as theorems (newest
+ * first), then the low-key ones as lemmas, numbered 2.1, 2.2, … like LaTeX.
+ */
+export const numberedProjects: NumberedProject[] = [
+  ...projects.filter((p) => !p.lowKey),
+  ...projects.filter((p) => p.lowKey),
+]
+  .map((p, i) => ({ p, i }))
+  .sort(
+    (a, b) =>
+      Number(!!a.p.lowKey) - Number(!!b.p.lowKey) ||
+      b.p.plot.start - a.p.plot.start ||
+      a.i - b.i,
+  )
+  .map(({ p }, i) => ({
+    ...p,
+    kind: p.lowKey ? "Lemma" : "Theorem",
+    number: `2.${i + 1}`,
+  }));

@@ -1,6 +1,6 @@
 import Hero from "@/components/Hero";
 import Definition from "@/sections/Definition";
-import Projects from "@/sections/Projects";
+import Theorems from "@/sections/Theorems";
 import About from "@/sections/About";
 import Journey from "@/sections/Journey";
 import Contact from "@/sections/Contact";
@@ -10,7 +10,7 @@ export default function Home() {
     <main>
       <Hero />
       <Definition />
-      <Projects />
+      <Theorems />
       <Journey />
       <About />
       <Contact />
