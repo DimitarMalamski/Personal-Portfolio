@@ -16,7 +16,11 @@ const right = Array.from({ length: 41 }, (_, i) => {
 
 export default function NotFound() {
   return (
-    <main className="graph-paper flex min-h-svh flex-col items-center justify-center px-6 pt-16 text-center">
+    <main
+      id="main"
+      tabIndex={-1}
+      className="graph-paper flex min-h-svh flex-col items-center justify-center px-6 pt-16 text-center outline-none"
+    >
       <p className="flex items-center gap-3 text-3xl text-ink sm:text-4xl">
         <span className="inline-flex flex-col items-center leading-none">
           <span>lim</span>

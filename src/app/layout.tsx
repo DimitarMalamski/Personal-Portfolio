@@ -46,8 +46,8 @@ export const viewport: Viewport = {
 };
 
 // Runs before the first paint, so a saved light/dark choice never flashes and
-// the hero text is hidden only when the drawing intro will really play
-// (wide screen, no reduced-motion preference).
+// the hero drawing animates only where it should (wide screen, no
+// reduced-motion preference); elsewhere the finished drawing is shown.
 const bootScript = `(function(){var d=document.documentElement;try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")d.dataset.theme=t}catch(e){}if(innerWidth>=768&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.dataset.intro="play"})()`;
 
 export default function RootLayout({
@@ -60,9 +60,13 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>
-      <body
-        className={`${stix.variable} antialiased`}
-      >
+      <body className={`${stix.variable} antialiased`}>
+        <a
+          href="#main"
+          className="sr-only rounded-sm bg-ink px-4 py-2 text-paper focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60]"
+        >
+          Skip to content
+        </a>
         <Navbar />
         {children}
       </body>

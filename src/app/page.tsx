@@ -8,7 +8,7 @@ import References from "@/sections/References";
 export default function Home() {
   return (
     <>
-      <main>
+      <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
         <Definition />
         <Theorems />

@@ -103,28 +103,8 @@ body {
 
 /*
  * Hero intro. While html[data-intro] is set, the canvas animation plays and
- * the finished SVG drawing is hidden; on the first play the text waits too.
- * If the script never finishes, the fallback animation shows the text anyway.
+ * the finished SVG drawing is hidden. The text is always visible.
  */
-.hero-text {
-  transition:
-    opacity 700ms ease,
-    transform 700ms ease;
-}
-
-html[data-intro="play"] .hero-text {
-  opacity: 0;
-  transform: translateY(8px);
-  animation: hero-fallback 700ms ease 8s forwards;
-}
-
-@keyframes hero-fallback {
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 html[data-intro] .hero-final {
   opacity: 0;
 }

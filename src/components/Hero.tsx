@@ -248,7 +248,7 @@ export default function Hero() {
           </button>
         </div>
 
-        <div className="hero-text mt-8 text-center">
+        <div className="mt-8 text-center">
           <h1 className="text-5xl font-medium tracking-tight text-ink sm:text-6xl">
             {profile.name}
           </h1>

@@ -93,7 +93,11 @@ export default function DrawPad() {
     "rounded-lg border border-rule px-4 py-2 text-sm transition-colors hover:border-ink disabled:opacity-40";
 
   return (
-    <main className="mx-auto max-w-6xl px-6 pb-24 pt-28">
+    <main
+      id="main"
+      tabIndex={-1}
+      className="mx-auto max-w-6xl px-6 pb-24 pt-28 outline-none"
+    >
       <h1 className="text-4xl text-ink">Draw the hero</h1>
       <p className="mt-3 max-w-2xl text-graphite">
         Draw with your mouse, pen or finger. One continuous line works best;
