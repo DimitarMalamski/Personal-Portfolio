@@ -55,8 +55,10 @@ export const viewport: Viewport = {
   ],
 };
 
-// Runs before the first paint so a saved light/dark choice never flashes.
-const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
+// Runs before the first paint, so a saved light/dark choice never flashes and
+// the hero text is hidden only when the drawing intro will really play
+// (wide screen, no reduced-motion preference).
+const bootScript = `(function(){var d=document.documentElement;try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")d.dataset.theme=t}catch(e){}if(innerWidth>=768&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.dataset.intro="play"})()`;
 
 export default function RootLayout({
   children,
@@ -66,7 +68,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${stix.variable} antialiased`}
