@@ -163,31 +163,45 @@ body {
 .ink-circle {
   position: relative;
   white-space: nowrap;
+  /* Room so the loop doesn't touch the neighbouring words. */
+  margin: 0 0.2em;
 }
 
 .ink-circle svg {
   position: absolute;
-  left: -0.4em;
-  top: -0.3em;
-  width: calc(100% + 0.8em);
-  height: calc(100% + 0.6em);
+  left: -0.3em;
+  top: -0.28em;
+  width: calc(100% + 0.6em);
+  height: calc(100% + 0.56em);
   overflow: visible;
   pointer-events: none;
+  transform: rotate(-1.5deg);
 }
 
-.ink-circle path {
+.ink-circle ellipse {
   fill: none;
   stroke: var(--margin);
-  stroke-width: 1.6;
+  stroke-width: 1.5;
   stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
   transition: stroke-dashoffset 800ms ease;
 }
 
-.ink-circle.ink-wait path {
+/* Only a short arc of the second loop shows: the pen overshooting. */
+.ink-circle .overshoot {
+  stroke-dasharray: 0.22 0.78;
+  stroke-dashoffset: 0.62;
+  transition: opacity 200ms ease 750ms;
+}
+
+.ink-circle.ink-wait ellipse {
   stroke-dashoffset: 1;
+}
+
+.ink-circle.ink-wait .overshoot {
+  stroke-dashoffset: 0.62;
+  opacity: 0;
 }
 
 /* ~~struck~~: something replaced, crossed out in red pen. */

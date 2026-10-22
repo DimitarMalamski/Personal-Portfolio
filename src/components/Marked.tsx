@@ -11,14 +11,23 @@ import { Fragment } from "react";
 
 const PATTERN = /(==.+?==|\(\(.+?\)\)|~~.+?~~|__.+?__)/;
 
-/** A hand-drawn loop around the text, left slightly open like a real pen. */
+/**
+ * A red pen loop around the text. The ellipses are sized in percentages of
+ * the box (no viewBox), so the stroke never stretches and the draw-on works;
+ * a second, slightly offset stroke is the pen overshooting where it started.
+ */
 export function Circled({ children }: { children: React.ReactNode }) {
   return (
     <span data-ink className="ink-circle">
       {children}
-      <svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden>
-        <path
-          d="M10 5 C 40 -1, 92 0, 97 13 C 100 26, 42 32, 7 25 C -3 19, 3 9, 22 3"
+      <svg aria-hidden>
+        <ellipse cx="50%" cy="52%" rx="49%" ry="46%" pathLength={1} />
+        <ellipse
+          className="overshoot"
+          cx="51%"
+          cy="47%"
+          rx="49.5%"
+          ry="49%"
           pathLength={1}
         />
       </svg>
