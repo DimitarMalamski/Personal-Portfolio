@@ -11,6 +11,7 @@ import {
   tipAt,
   type Epicycle,
 } from "@/lib/fourier";
+import { FourierVoice } from "@/lib/fourierVoice";
 
 /** One full turn of the circles, in milliseconds. */
 const DURATION = 4500;
@@ -51,8 +52,44 @@ export default function Hero() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const finishRef = useRef<() => void>(() => {});
   const countRef = useRef(POINTS);
+  const voiceRef = useRef<FourierVoice | null>(null);
+  const soundRef = useRef(false);
   const [count, setCount] = useState(POINTS);
   const [run, setRun] = useState(0);
+  const [soundOn, setSoundOn] = useState(false);
+
+  useEffect(() => () => voiceRef.current?.dispose(), []);
+
+  // The animation pauses while the drawing is off screen, so bring it into
+  // view (scrolling as little as possible) before playing it again.
+  const replay = () => {
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    canvasRef.current?.parentElement?.scrollIntoView({
+      block: "nearest",
+      behavior: reduced ? "auto" : "smooth",
+    });
+    setRun((r) => r + 1);
+  };
+
+  // Sound is off by default and only ever starts from this button.
+  const toggleSound = () => {
+    const on = !soundRef.current;
+    soundRef.current = on;
+    setSoundOn(on);
+    if (!on) {
+      voiceRef.current?.stop();
+      return;
+    }
+    voiceRef.current ??= new FourierVoice();
+    voiceRef.current.setCircles(cycles, countRef.current);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      voiceRef.current.preview(2500);
+    } else {
+      replay(); // play the drawing again, now with sound
+    }
+  };
 
   const finalPath = useMemo(
     () =>
@@ -85,6 +122,15 @@ export default function Hero() {
 
     const count = countRef.current;
     const path = samplePath(count);
+    // The circles' tones play only while they spin and are on screen.
+    const sound = (on: boolean) => {
+      const voice = voiceRef.current;
+      if (!voice) return;
+      if (on && soundRef.current) voice.start();
+      else voice.stop();
+    };
+    voiceRef.current?.setCircles(cycles, count);
+    sound(true);
     let t = 0;
     let last = 0;
     let frame = 0;
@@ -155,6 +201,7 @@ export default function Hero() {
       if (finished) return;
       finished = true;
       cancelAnimationFrame(frame);
+      sound(false);
       delete root.dataset.intro;
     };
     finishRef.current = finish;
@@ -177,9 +224,12 @@ export default function Hero() {
     const observer = new IntersectionObserver(([entry]) => {
       const wasVisible = visible;
       visible = entry.isIntersecting;
-      if (visible && !wasVisible && !finished) {
+      if (finished) return;
+      if (!visible) sound(false);
+      if (visible && !wasVisible) {
         last = 0;
         frame = requestAnimationFrame(tick);
+        sound(true);
       }
     });
     observer.observe(canvas);
@@ -275,24 +325,52 @@ export default function Hero() {
                 <span>Circles</span>
                 <input
                   type="range"
+                  aria-label="Number of circles"
                   min={3}
                   max={POINTS}
                   value={count}
                   onChange={(e) => {
                     countRef.current = Number(e.target.value);
                     setCount(countRef.current);
+                    // With sound on, hear the new number of circles.
+                    const voice = voiceRef.current;
+                    const drawing = !!document.documentElement.dataset.intro;
+                    if (voice && soundRef.current && !drawing) {
+                      voice.setCircles(cycles, countRef.current);
+                      voice.preview();
+                    }
                   }}
                   className="w-40 accent-[var(--pen)]"
                 />
-                <span className="w-8 tabular-nums">{count}</span>
+                <span className="tabular w-8">{count}</span>
               </label>
-              <button
-                type="button"
-                onClick={() => setRun((r) => r + 1)}
-                className="rounded-full border border-rule px-3 py-1 transition-colors hover:text-ink"
-              >
-                Replay
-              </button>
+              <div className="flex justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={replay}
+                  className="rounded-full border border-rule px-3 py-1 transition-colors hover:text-ink"
+                >
+                  Replay
+                </button>
+                <button
+                  type="button"
+                  onClick={toggleSound}
+                  aria-label="Sound"
+                  aria-pressed={soundOn}
+                  className={`rounded-full border px-3 py-1 transition-colors hover:text-ink ${
+                    soundOn ? "border-pen text-pen" : "border-rule"
+                  }`}
+                >
+                  Sound {soundOn ? "on" : "off"}
+                </button>
+              </div>
+              {soundOn && (
+                <p>
+                  Each circle is now a tone: its speed sets the pitch and its
+                  size the volume. Circles turning one way play on the right,
+                  the other way on the left.
+                </p>
+              )}
             </div>
           </details>
         </div>
