@@ -1,45 +1,109 @@
 @import "tailwindcss";
 
+/*
+ * Design tokens. Every colour pair used for text was checked for
+ * WCAG AA contrast (>= 4.5:1) against both --paper and --surface.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #faf8f3;
+  --surface: #ffffff;
+  --ink: #1d1c1a;
+  --muted: #5c5a54;
+  --trace: #b8451c;
+  --leaf: #2f5130;
+  --rule: rgb(29 28 26 / 0.14);
+  --grid: rgb(29 28 26 / 0.06);
 
+  /* Legacy palette, still used by the old sections until they are replaced. */
   --olive: #606c38;
   --forest: #283618;
   --cream: #fefae0;
   --amber: #dda15e;
   --burnt: #bc6c25;
-
   --bg-hero: #fefae0;
   --bg-projects: #fbf6e8;
   --bg-journey: #f3f7f1;
   --bg-about: #f8f5ec;
   --bg-contact: #283618;
-}
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    /* --background: #0a0a0a; */
-    --foreground: #ededed;
+  :root:not([data-theme="light"]) {
+    --paper: #161513;
+    --surface: #1f1e1b;
+    --ink: #f2efe7;
+    --muted: #a7a398;
+    --trace: #f0875a;
+    --leaf: #8fbf86;
+    --rule: rgb(242 239 231 / 0.16);
+    --grid: rgb(242 239 231 / 0.06);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --paper: #161513;
+  --surface: #1f1e1b;
+  --ink: #f2efe7;
+  --muted: #a7a398;
+  --trace: #f0875a;
+  --leaf: #8fbf86;
+  --rule: rgb(242 239 231 / 0.16);
+  --grid: rgb(242 239 231 / 0.06);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-trace: var(--trace);
+  --color-leaf: var(--leaf);
+  --color-rule: var(--rule);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-stix);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--cream);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
 }
 
-/* html {
-  scroll-behavior: smooth;
-} */
+::selection {
+  background: color-mix(in srgb, var(--trace) 25%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--trace);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Faint graph paper, used as a background accent. */
+.graph-paper {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
 
 .mapboxgl-ctrl-group {
   border-radius: 0.75rem;
@@ -85,5 +149,5 @@ body {
 }
 
 .serif {
-  font-family: "Times New Roman", Times, serif;
+  font-family: var(--font-stix), "Times New Roman", Times, serif;
 }

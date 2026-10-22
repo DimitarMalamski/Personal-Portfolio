@@ -3,13 +3,14 @@
 import { useEffect, useRef } from "react";
 import mapboxgl from "mapbox-gl";
 
-mapboxgl.accessToken = process.env.NEXT_PUBLIC_MAPBOX_TOKEN!;
+const token = process.env.NEXT_PUBLIC_MAPBOX_TOKEN;
+if (token) mapboxgl.accessToken = token;
 
 export default function EindhovenMap() {
   const mapRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    if (!mapRef.current) return;
+    if (!mapRef.current || !token) return;
 
     const map = new mapboxgl.Map({
       container: mapRef.current,

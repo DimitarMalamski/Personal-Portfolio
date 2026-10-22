@@ -1,6 +1,6 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Navbar from "@/components/Navbar";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, STIX_Two_Text } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,55 +13,50 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+// Serif with a LaTeX feel, used for the "math paper" parts of the site.
+const stix = STIX_Two_Text({
+  variable: "--font-stix",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+});
+
+const title = "Dimitar Malamski · Software engineering student";
+const description =
+  "Software engineering student in Eindhoven who builds software where art meets math. Currently a Software Engineering Intern at Keenfinity.";
+
 export const metadata: Metadata = {
   title: {
-    default: "Dimitar Malamski | Full-stack Software Engineer",
-    template: "%s | Dimitar Malamski",
+    default: title,
+    template: "%s · Dimitar Malamski",
   },
-  description:
-    "Full-stack software engineering student building scalable web applications with modern technologies like Spring Boot, Angular, React, and Docker.",
-  keywords: [
-    "software engineer",
-    "full stack developer",
-    "Java Spring Boot",
-    "Angular",
-    "React",
-    "Docker",
-    "student portfolio",
-  ],
+  description,
   authors: [{ name: "Dimitar Malamski" }],
   creator: "Dimitar Malamski",
-
   openGraph: {
-    title: "Dimitar Malamski | Full-stack Software Engineer",
-    description:
-      "Full-stack software engineering student building scalable web applications with modern technologies.",
-    url: "https://personal-portfolio-sigma-nine-41ebvcp2g8.vercel.app/",
-    siteName: "Dimitar Malamski Portfolio",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Dimitar Malamski Portfolio",
-      },
-    ],
+    title,
+    description,
+    url: "https://dimitarmalamski.com",
+    siteName: "Dimitar Malamski",
     locale: "en_US",
     type: "website",
   },
-
   twitter: {
     card: "summary_large_image",
-    title: "Dimitar Malamski | Full-stack Software Engineer",
-    description:
-      "Full-stack software engineering student building scalable web applications.",
-    images: ["/og-image.png"],
+    title,
+    description,
   },
-
-  metadataBase: new URL(
-    "https://personal-portfolio-sigma-nine-41ebvcp2g8.vercel.app/",
-  ),
+  metadataBase: new URL("https://dimitarmalamski.com"),
 };
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#faf8f3" },
+    { media: "(prefers-color-scheme: dark)", color: "#161513" },
+  ],
+};
+
+// Runs before the first paint so a saved light/dark choice never flashes.
+const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
 export default function RootLayout({
   children,
@@ -69,9 +64,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${stix.variable} antialiased`}
       >
         <Navbar />
         {children}
