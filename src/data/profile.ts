@@ -72,25 +72,30 @@ export const skills = {
 
 export const personal = ["Gym (mornings)", "Fashion", "Mathematics", "Music"];
 
+/** §4, written like bibliography entries. */
 export const references = [
   {
     label: "GitHub",
+    title: "Projects and source code",
     text: "github.com/DimitarMalamski",
     href: "https://github.com/DimitarMalamski",
   },
   {
     label: "LinkedIn",
+    title: "Professional profile",
     text: "in/dimitar-malamski",
     href: "https://www.linkedin.com/in/dimitar-malamski-a00253238/",
   },
   {
     label: "Email",
+    title: "Email",
     text: "mitemalamata@gmail.com",
     href: "mailto:mitemalamata@gmail.com",
   },
   {
-    label: "Curriculum vitae",
-    text: "Open the PDF",
+    label: "PDF",
+    title: "Curriculum vitae",
+    text: "open the PDF",
     href: "/Dimitar_Malamski_CV.pdf",
   },
 ];

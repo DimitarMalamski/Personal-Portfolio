@@ -159,6 +159,11 @@ body {
   opacity: 0;
 }
 
+/* Short handwritten replies, like "copied!". */
+.hand-note {
+  font-family: var(--font-hand), cursive;
+}
+
 /* ((circled)): a red pen loop around a short phrase. */
 .ink-circle {
   position: relative;
@@ -440,6 +445,7 @@ html:not([data-intro]) .hero-skip {
 
   nav,
   .margin-note,
+  #references button,
   a[href="#main"],
   .hero-canvas,
   .hero-skip,
