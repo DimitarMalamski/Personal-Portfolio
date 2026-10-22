@@ -19,18 +19,6 @@
   --chart-1: #3a6ea5;
   --chart-2: #b8451c;
 
-  /* Legacy palette, still used by the old sections until they are replaced. */
-  --olive: #606c38;
-  --forest: #283618;
-  --cream: #fefae0;
-  --amber: #dda15e;
-  --burnt: #bc6c25;
-  --bg-hero: #fefae0;
-  --bg-projects: #fbf6e8;
-  --bg-journey: #f3f7f1;
-  --bg-about: #f8f5ec;
-  --bg-contact: #283618;
-
   color-scheme: light;
 }
 
@@ -177,49 +165,6 @@ html:not([data-intro]) .hero-skip {
     linear-gradient(var(--grid) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid) 1px, transparent 1px);
   background-size: 24px 24px;
-}
-
-.mapboxgl-ctrl-group {
-  border-radius: 0.75rem;
-  overflow: hidden;
-}
-
-.mapboxgl-ctrl button {
-  background-color: var(--cream);
-}
-
-.mapboxgl-ctrl button:hover {
-  background-color: var(--forest);
-  color: var(--cream);
-}
-
-@keyframes scrollHint {
-  0% {
-    transform: translateY(0);
-    opacity: 0.4;
-  }
-  50% {
-    transform: translateY(6px);
-    opacity: 0.8;
-  }
-  100% {
-    transform: translateY(0);
-    opacity: 0.4;
-  }
-}
-
-.scroll-cue {
-  font-size: 1.25rem;
-  color: var(--forest);
-  opacity: 0.5;
-  animation: scrollHint 2.5s ease-in-out infinite;
-  user-select: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .scroll-cue {
-    animation: none;
-  }
 }
 
 .serif {
