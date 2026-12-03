@@ -78,7 +78,8 @@ export default function Theorems() {
   return (
     <PaperSection id="projects" number={2} title="Theorems" wide>
       <p className="relative max-w-[38rem]">
-        <MarginNote arrow="down-left" className="top-2">
+        {/* Low enough that the arrow reaches Theorem 2.1 in the figure. */}
+        <MarginNote arrow="down-left" className="top-18">
           point at a box: it lights up everything it builds on
         </MarginNote>
         Each project is a theorem: a one-line lesson, with its full proof in
