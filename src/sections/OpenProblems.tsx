@@ -24,7 +24,7 @@ export default function OpenProblems() {
               {conjecture && <MarginNote>the plan!</MarginNote>}
               {p.statement}
             </Statement>
-            <p className="relative mt-1 text-[0.9375rem] text-graphite">
+            <p className="relative mt-1 max-w-[66ch] text-[0.9375rem] text-graphite">
               {conjecture && <MarginDoodle kind="curve" className="top-6" />}
               <span className="smallcaps">Status</span> {p.status}
             </p>
