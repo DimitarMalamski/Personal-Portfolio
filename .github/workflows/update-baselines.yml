@@ -1,0 +1,47 @@
+# Makes new visual baselines on Linux, the same system the checks run on,
+# and commits them to the branch. Start it after an intended visual change
+# (see docs/CHECKS.md), in one of two ways:
+#   - add the label "update-baselines" to a pull request, or
+#   - Actions > Update visual baselines > Run workflow (only once this file
+#     is on main).
+
+name: Update visual baselines
+
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [labeled]
+
+permissions:
+  contents: write
+
+jobs:
+  baselines:
+    name: Update visual baselines
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'update-baselines'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The branch itself, not the pull request's merge preview.
+          ref: ${{ github.head_ref || github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - run: npx playwright test --grep @visual --update-snapshots=all
+      - name: Commit the new baselines
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tests/__screenshots__
+          if git diff --cached --quiet; then
+            echo "The baselines did not change."
+          else
+            git commit -m "test(visual): update baselines"
+            git push
+          fi
