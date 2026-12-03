@@ -1,0 +1,277 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import Footer from "@/components/Footer";
+import MarginDoodle from "@/components/MarginDoodle";
+import MarginNote from "@/components/MarginNote";
+import Marked from "@/components/Marked";
+import { NotebookColumn, Qed, Statement } from "@/components/Paper";
+import ProofChart from "@/components/ProofChart";
+import { rosePath } from "@/components/RoseCurve";
+import TokenSwatches from "@/components/TokenSwatches";
+import { projects } from "@/data/projects";
+
+/*
+ * The living style guide: every token and building block of the design
+ * system, rendered with the real components. The rules themselves are in
+ * docs/DESIGN_SYSTEM.md; this page shows them. Example text is neutral on
+ * purpose: no facts appear here that aren't elsewhere on the site.
+ *
+ * Public but not indexed and not linked from the navigation: a small
+ * appendix for curious engineers.
+ */
+
+export const metadata: Metadata = {
+  title: "Notation and conventions",
+  description: "The design system behind this site: tokens, type and building blocks.",
+  robots: { index: false, follow: true },
+};
+
+const SCALE = [13, 15, 19, 23, 30, 46, 60];
+
+const MARKS = [
+  { syntax: "==text==", text: "A key result gets ==a highlighter stroke==." },
+  { syntax: "((text))", text: "One standout figure is ((circled in red pen))." },
+  { syntax: "~~text~~", text: "Something replaced is ~~struck through~~." },
+  { syntax: "__text__", text: "A phrase to stress gets __a wavy underline__." },
+];
+
+const link =
+  "underline decoration-rule underline-offset-4 hover:text-ink hover:decoration-ink";
+
+function Part({
+  id,
+  number,
+  title,
+  children,
+}: {
+  id: string;
+  number: string;
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-16">
+      <h2
+        id={`${id}-title`}
+        className="relative mb-6 mt-16 text-[1.4375rem] leading-tight sm:text-[1.875rem]"
+      >
+        <span className="mr-3 text-graphite md:absolute md:right-full md:mr-14">
+          {number}
+        </span>
+        {title}
+      </h2>
+      <div className="max-w-[38rem] space-y-6">{children}</div>
+    </section>
+  );
+}
+
+export default function SystemPage() {
+  const runway = projects.find((p) => p.chart);
+
+  return (
+    <>
+      <main id="main" tabIndex={-1} className="px-6 outline-none">
+        <article aria-labelledby="system-title">
+          <NotebookColumn className="pb-16 pt-28 sm:pb-24">
+            <p className="text-[0.9375rem] text-graphite">
+              Appendix to{" "}
+              <Link href="/" className={link}>
+                the main paper
+              </Link>
+            </p>
+            <h1
+              id="system-title"
+              className="mt-6 text-[1.875rem] leading-tight sm:text-[2.875rem]"
+            >
+              Appendix N. Notation and conventions
+            </h1>
+            <p className="mt-6 max-w-[38rem]">
+              The design system behind this site, shown with the real
+              components. The written rules live in{" "}
+              <a
+                href="https://github.com/DimitarMalamski/Personal-Portfolio/blob/main/docs/DESIGN_SYSTEM.md"
+                className={link}
+              >
+                the design system document
+              </a>
+              .
+            </p>
+
+            <Part id="colour" number="N.1" title="Colour">
+              <p>
+                Notebook paper in light mode, a blackboard in dark mode. Values
+                are read live from the stylesheet; switch the theme to see the
+                other set. Text colours must reach 4.5 to 1 on paper.
+              </p>
+              <div className="overflow-x-auto">
+                <TokenSwatches />
+              </div>
+            </Part>
+
+            <Part id="type" number="N.2" title="Type">
+              <p>
+                One typeface, STIX Two Text, sets everything. The handwriting
+                face appears only in margin notes and on paper objects.
+              </p>
+              <ul className="space-y-3" aria-label="Type scale in pixels">
+                {SCALE.map((px) => (
+                  <li key={px} className="flex items-baseline gap-4">
+                    <span className="tabular w-10 shrink-0 text-[0.8125rem] text-graphite">
+                      {px}
+                    </span>
+                    <span style={{ fontSize: px, lineHeight: 1.2 }}>
+                      {px === 19 ? "Body text, 19 pixels" : "Drawn by math"}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p>
+                Regular, <i>italic</i> and <b>bold</b>;{" "}
+                <span className="smallcaps">labels in small caps</span>;
+                old-style figures 1234567890 in text and{" "}
+                <span className="tabular">lining figures 1234567890</span> in
+                tables and charts.
+              </p>
+              <p className="hand-note text-[1.45rem] leading-none text-pen">
+                the owner&apos;s hand, for notes only
+              </p>
+            </Part>
+
+            <Part id="statements" number="N.3" title="Statements">
+              <p>
+                The paper vocabulary. Labels hang in the margin on large
+                screens and run inline on small ones.
+              </p>
+              <Statement kind="Definition" number="N.1">
+                A definition says what something is.
+              </Statement>
+              <Statement kind="Theorem" number="N.2" name="example" italic>
+                A theorem states a lesson in one sentence, set in italics.
+              </Statement>
+              <Statement kind="Lemma" number="N.3" name="example">
+                A lemma is a smaller result that supports the others.
+              </Statement>
+              <div>
+                <p>
+                  <i>Proof.</i> What was done and measured, in a few short
+                  sentences, ending with the square. <Qed />
+                </p>
+              </div>
+              <Statement kind="Remark" number="N.4">
+                A remark adds a side note.
+              </Statement>
+            </Part>
+
+            <Part id="marks" number="N.4" title="Hand marks">
+              <p>
+                Written inline in the content, at most one or two per
+                statement. Each draws itself once as it scrolls into view.
+              </p>
+              <dl className="space-y-4">
+                {MARKS.map((m) => (
+                  <div key={m.syntax}>
+                    <dt className="text-[0.9375rem] text-graphite">
+                      Written as “{m.syntax}”
+                    </dt>
+                    <dd>
+                      <Marked text={m.text} />
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </Part>
+
+            <Part id="margin" number="N.5" title="Margin">
+              <div className="relative">
+                <p>
+                  Notes in the right margin and doodles in the left margin
+                  appear only on wide screens. They are decorative, so screen
+                  readers skip them.
+                </p>
+                <MarginNote>like this!</MarginNote>
+              </div>
+              <div className="relative min-h-40">
+                <MarginDoodle kind="venn" className="top-0" />
+                <p className="text-graphite">
+                  The doodles available are a Venn diagram, a curve and a
+                  plane.
+                </p>
+              </div>
+            </Part>
+
+            <Part id="figures" number="N.6" title="Figures">
+              <p>
+                Each project has a fingerprint: a rose curve whose petals come
+                from its name, so it always gets the same flower.
+              </p>
+              <figure>
+                <div className="flex flex-wrap gap-6">
+                  {projects.map((p) => (
+                    <div key={p.slug} className="flex flex-col items-center gap-2">
+                      <svg
+                        width={72}
+                        height={72}
+                        viewBox="0 0 72 72"
+                        aria-hidden
+                        className="graph-paper"
+                      >
+                        <path
+                          d={rosePath(p.title, 36, 36, 28)}
+                          fill="none"
+                          stroke="var(--pen)"
+                          strokeWidth={1.2}
+                        />
+                      </svg>
+                      <span className="text-[0.8125rem] text-graphite">
+                        {p.short}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+                <figcaption className="mt-3 text-[0.9375rem] text-graphite">
+                  Figure N.1. Project fingerprints on squared paper.
+                </figcaption>
+              </figure>
+              {runway?.chart && (
+                <figure>
+                  <ProofChart chart={runway.chart} />
+                  <figcaption className="mt-3 text-[0.9375rem] text-graphite">
+                    Figure N.2. A proof chart: the dashed line is the
+                    reference, the solid line the story.
+                  </figcaption>
+                </figure>
+              )}
+            </Part>
+
+            <Part id="objects" number="N.7" title="Paper objects">
+              <p>
+                Taped into the notebook, they keep their own colours in dark
+                mode. One or two on the whole site.
+              </p>
+              <div className="sticky-note">
+                <p className="sticky-title">a sticky note</p>
+                <p>Short lists, like what is happening right now.</p>
+              </div>
+            </Part>
+
+            <Part id="motion" number="N.8" title="Motion and access">
+              <p>
+                Content never waits for an animation. With reduced motion
+                switched on, nothing moves; without JavaScript, everything
+                shows in its final state. Every control works with a
+                keyboard, and the focus ring is the red margin pen.
+              </p>
+              <p>
+                <a href="#main" className={link}>
+                  Focus me with the Tab key
+                </a>{" "}
+                to see the focus ring.
+              </p>
+            </Part>
+          </NotebookColumn>
+        </article>
+      </main>
+      <Footer />
+    </>
+  );
+}
