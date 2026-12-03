@@ -55,10 +55,11 @@ commits.
    new fact, rule or component, update the document in the same branch,
    in its own `docs` commit.
 3. **Build** in small commits.
-4. **Check** before asking for review (see the checklist in
-   [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md#review-checklist)):
-   `npm run lint` and `npm run build` pass; the change looks right on a phone
-   and a laptop, in light and dark mode, and with reduced motion on.
+4. **Check** before asking for review: `npm run check` passes (see
+   [CHECKS.md](CHECKS.md)), and the rest of the checklist in
+   [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md#review-checklist) holds. After an
+   intended visual change, update the visual baselines.
+   On GitHub, every part of the Checks workflow shows a green tick.
 5. **Review**: Dimitar looks at it and approves.
 6. **Merge** into the integration branch (fast-forward when possible), then
    delete the branch.
@@ -68,8 +69,8 @@ commits.
 - Only Dimitar decides when something goes live.
 - Nothing is pushed to GitHub or deployed without his explicit OK.
 - Before going live: the CV in `public/` is the current one, every link
-  works, and the review checklist passes on the production build
-  (`npm run build && npm start`).
+  works, the Checks workflow is green, and the review checklist passes on
+  the production build (`npm run build && npm start`).
 
 ## Recording decisions
 

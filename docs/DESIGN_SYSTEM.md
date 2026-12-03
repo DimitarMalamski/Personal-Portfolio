@@ -266,4 +266,5 @@ Run through this before any change is reviewed (and agents run it too):
 - [ ] With reduced motion on, nothing animates and nothing is hidden.
 - [ ] Keyboard only: everything reachable, focus ring always visible.
 - [ ] Print preview still gives a clean page.
-- [ ] `npm run lint` and `npm run build` pass.
+- [ ] `npm run check` passes (lint, types, build, accessibility, pages and
+      visual snapshots; see [CHECKS.md](CHECKS.md)).
