@@ -62,6 +62,18 @@ export const axioms = [
   },
 ];
 
+/** The Fontys semesters that have projects on the site (semester 1 has none). */
+export const fontysSemesters = [
+  { number: 2, name: "Software", projects: ["eventflow"] },
+  { number: 3, name: "Full-Stack", projects: ["careerpath", "sofft-dashboard"] },
+  {
+    number: 4,
+    name: "Machine Learning",
+    projects: ["dropout-predictor", "runway"],
+  },
+  { number: 5, name: "Internship", projects: ["keenfinity"] },
+];
+
 export type OpenProblem = {
   id: string;
   /** A problem is certain to be worked on; a conjecture is only a plan. */

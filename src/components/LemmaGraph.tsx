@@ -1,4 +1,4 @@
-import { axioms, numberedOpenProblems } from "@/data/profile";
+import { axioms, fontysSemesters, numberedOpenProblems } from "@/data/profile";
 import type { NumberedProject } from "@/data/projects";
 import { rosePath } from "@/components/RoseCurve";
 import GraphHighlight from "@/components/GraphHighlight";
@@ -13,8 +13,9 @@ import GraphHighlight from "@/components/GraphHighlight";
  * its start date (order, not scale), with the years underneath. Results
  * that started in the same month share a slot. The lane of each node is
  * hand-placed below so that no arrow crosses another or passes through a
- * box. Phones get the same nodes as a list in time order, with the arrows
- * drawn as arcs in the left margin.
+ * box. Braces under the years group the Fontys projects by semester.
+ * Phones get the same nodes as a list in time order, with the arrows drawn
+ * as arcs in the left margin and the semesters as small headings.
  *
  * Dashed means "not happened yet": only the open problems and the arrows
  * into them.
@@ -38,6 +39,8 @@ export type GraphNode = {
   start?: number;
   /** Its dates in words, read out with the node. */
   when: string;
+  /** A group it belongs to (a Fontys semester), shown as a brace. */
+  group?: { name: string; detail: string };
 };
 
 /** Row of each node on wide screens (0 = top). */
@@ -63,6 +66,11 @@ const LANES: Record<string, number> = {
 const open = (kind: GraphKind) => kind === "Problem" || kind === "Conjecture";
 const label = (n: GraphNode) => `${n.kind} ${n.number}`;
 
+const semesterOf = (slug: string) => {
+  const s = fontysSemesters.find((s) => s.projects.includes(slug));
+  return s && { name: `Semester ${s.number}`, detail: s.name };
+};
+
 function buildNodes(projects: NumberedProject[]): GraphNode[] {
   return [
     ...axioms.map((a) => ({
@@ -86,6 +94,7 @@ function buildNodes(projects: NumberedProject[]): GraphNode[] {
       uses: p.uses,
       start: p.start,
       when: p.period,
+      group: semesterOf(p.slug),
     })),
     ...numberedOpenProblems.map((p) => ({
       id: p.id,
@@ -151,6 +160,23 @@ type Layout = {
   axisY?: number;
 };
 
+type Group = { name: string; detail: string; first: Placed; last: Placed };
+
+/** Runs of neighbours (in time order) that share a group. */
+function groupsOf(nodes: Placed[]): Group[] {
+  const groups: Group[] = [];
+  nodes.forEach((n, i) => {
+    if (!n.group) return;
+    const current = groups[groups.length - 1];
+    if (current?.name === n.group.name && current.last === nodes[i - 1]) {
+      current.last = n;
+    } else {
+      groups.push({ ...n.group, first: n, last: n });
+    }
+  });
+  return groups;
+}
+
 /* Wide: boxes 168 × 52, slots 104 apart, lanes 88 apart. */
 const W = { w: 168, h: 52, step: 104, lane: 88, x0: 6, y0: 16 };
 
@@ -164,10 +190,12 @@ function wideLayout(nodes: Placed[]): Layout {
     h: W.h,
   });
   const axis = W.y0 + lanes * W.lane + W.h + 20;
+  // Years under the axis, then the braces and their two-line labels.
+  const below = groupsOf(nodes).length ? 74 : 28;
   return {
     name: "wide",
     width: W.x0 * 2 + slots * W.step + W.w,
-    height: axis + 28,
+    height: axis + below,
     axisY: axis,
     box,
     edge: (from, to) => {
@@ -192,13 +220,20 @@ function wideLayout(nodes: Placed[]): Layout {
   };
 }
 
-/* Narrow: years 0–36, arcs 36–92, boxes 92–336; rows 30 high every 38. */
-const N = { boxX: 92, w: 244, h: 30, step: 38, y0: 8, arcs: 54 };
+/*
+ * Narrow: years 0–36, arcs 36–92, boxes 92–336; rows 30 high every 36,
+ * plus 16 for a group's heading above its first row.
+ */
+const N = { boxX: 92, w: 244, h: 30, step: 36, y0: 8, arcs: 54, heading: 16 };
 
 function narrowLayout(nodes: Placed[]): Layout {
+  const starts = groupsOf(nodes).map((g) => g.first.row);
   const box = (n: Placed) => ({
     x: N.boxX,
-    y: N.y0 + n.row * N.step,
+    y:
+      N.y0 +
+      n.row * N.step +
+      starts.filter((row) => row <= n.row).length * N.heading,
     w: N.w,
     h: N.h,
   });
@@ -213,7 +248,7 @@ function narrowLayout(nodes: Placed[]): Layout {
   return {
     name: "narrow",
     width: 340,
-    height: N.y0 + nodes.length * N.step,
+    height: N.y0 + nodes.length * N.step + starts.length * N.heading,
     box,
     edge: (from, to) => {
       const a = box(from);
@@ -256,6 +291,7 @@ function Graph({
   const years = firstOfYear(nodes);
   const last = nodes[nodes.length - 1];
   const axisY = layout.axisY ?? 0;
+  const groups = groupsOf(nodes);
 
   return (
     <svg
@@ -304,7 +340,10 @@ function Graph({
         )),
       )}
 
-      {/* The years: the dates are in each node's label, so screen readers skip them. */}
+      {/*
+        The years and semesters: each node's label already says them, so
+        screen readers skip these.
+      */}
       <g aria-hidden="true" className="tabular" fontSize={13} fill="var(--graphite)">
         {wide && (
           <line
@@ -339,6 +378,41 @@ function Graph({
             </text>
           );
         })}
+        {groups.map((g) => {
+          if (!wide) {
+            // A small heading above the first result of the group.
+            const { x, y } = layout.box(g.first);
+            return (
+              <text key={g.name} x={x} y={y - 6}>
+                {g.name}, {g.detail}
+              </text>
+            );
+          }
+          // A brace under the years, spanning the group's slots.
+          const x1 = layout.box(g.first).x;
+          const x2 = layout.box(g.last).x + W.step - 8;
+          const mid = (x1 + x2) / 2;
+          const top = axisY + 30;
+          const h = 8;
+          const r = 6;
+          const m = top + h / 2;
+          return (
+            <g key={g.name} textAnchor="middle">
+              <path
+                d={`M${x1} ${top} Q${x1} ${m} ${x1 + r} ${m} L${mid - r} ${m} Q${mid} ${m} ${mid} ${top + h} Q${mid} ${m} ${mid + r} ${m} L${x2 - r} ${m} Q${x2} ${m} ${x2} ${top}`}
+                fill="none"
+                stroke="var(--graphite)"
+                strokeWidth={1}
+              />
+              <text x={mid} y={top + h + 15}>
+                {g.name}
+              </text>
+              <text x={mid} y={top + h + 31}>
+                {g.detail}
+              </text>
+            </g>
+          );
+        })}
       </g>
 
       {nodes.map((n) => {
@@ -361,7 +435,8 @@ function Graph({
             data-uses={n.uses.join(" ")}
             className="lemma-node"
             aria-label={`${label(n)}: ${n.title}, ${n.when}${
-              from.length ? `, from ${from.join(" and ")}` : ""}`}
+              n.group ? `, ${n.group.name}, ${n.group.detail}` : ""
+            }${from.length ? `, from ${from.join(" and ")}` : ""}`}
           >
             <rect
               x={x}
@@ -466,7 +541,8 @@ export default function LemmaGraph({
         <span className="font-bold">Figure 1.</span> Where each result came
         from. Results run in order of start date, from 2019 to the open
         problems of §3 (the spacing is not to scale). An arrow from A to B
-        means B came from A; dashed boxes are still open. Point at a result to light up where it
+        means B came from A; Fontys projects are grouped by semester, and
+        dashed boxes are still open. Point at a result to light up where it
         came from; select it to go to its statement.
       </figcaption>
     </figure>

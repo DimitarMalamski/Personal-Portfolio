@@ -57,6 +57,7 @@ const GRAPH: GraphNode[] = [
     uses: ["example-axiom"],
     start: 2002,
     when: "2002",
+    group: { name: "Part 1", detail: "A group" },
   },
   {
     id: "example-theorem",
@@ -67,6 +68,7 @@ const GRAPH: GraphNode[] = [
     uses: ["example-axiom"],
     start: 2003,
     when: "2003",
+    group: { name: "Part 1", detail: "A group" },
   },
   {
     id: "example-problem",
@@ -319,15 +321,17 @@ export default function SystemPage() {
                 date, left to right, with the years underneath; the spacing
                 is order, not scale. An arrow from A to B means B came from
                 A. Axioms are solid graphite, lemmas and theorems ink with
-                their fingerprint, and dashed boxes have not happened yet.
-                Phones get the same nodes as a list, with the arrows as arcs
-                on the left.
+                their fingerprint, and dashed boxes have not happened yet. A
+                brace under the years groups results that belong together,
+                like a brace in a proof. Phones get the same nodes as a list,
+                with the arrows as arcs on the left and each group as a small
+                heading.
               </p>
               <figure>
                 <ResultGraph nodes={GRAPH} lanes={GRAPH_LANES} />
                 <figcaption className="mt-3 text-[0.9375rem] text-graphite">
-                  Figure N.2. A graph of results with one node of each kind.
-                  Point at one to light up where it came from.
+                  Figure N.2. A graph of results with one node of each kind
+                  and one group. Point at one to light up where it came from.
                 </figcaption>
               </figure>
               <p>
