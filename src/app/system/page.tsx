@@ -232,15 +232,11 @@ export default function SystemPage() {
                   Figure N.1. Project fingerprints on squared paper.
                 </figcaption>
               </figure>
-              {runway?.chart && (
-                <figure>
-                  <ProofChart chart={runway.chart} />
-                  <figcaption className="mt-3 text-[0.9375rem] text-graphite">
-                    Figure N.2. A proof chart: the dashed line is the
-                    reference, the solid line the story.
-                  </figcaption>
-                </figure>
-              )}
+              <p>
+                A proof chart draws the dashed reference series against the
+                solid main series, with the takeaway in its caption.
+              </p>
+              {runway?.chart && <ProofChart chart={runway.chart} number="N.2" />}
             </Part>
 
             <Part id="objects" number="N.7" title="Paper objects">
