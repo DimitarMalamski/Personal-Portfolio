@@ -74,6 +74,9 @@ export const fontysSemesters = [
   { number: 5, name: "Internship", projects: ["keenfinity"] },
 ];
 
+/** Work that is neither SoftUni nor Fontys, labelled on its own in §2. */
+export const otherWork = [{ name: "Volunteer work", projects: ["nanko"] }];
+
 export type OpenProblem = {
   id: string;
   /** A problem is certain to be worked on; a conjecture is only a plan. */

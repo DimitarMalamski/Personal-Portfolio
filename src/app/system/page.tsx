@@ -57,7 +57,7 @@ const GRAPH: GraphNode[] = [
     uses: ["example-axiom"],
     start: 2002,
     when: "2002",
-    group: { name: "Part 1", detail: "A group" },
+    group: { name: "Part 1", detail: "A group", brace: true },
   },
   {
     id: "example-theorem",
@@ -68,7 +68,7 @@ const GRAPH: GraphNode[] = [
     uses: ["example-axiom"],
     start: 2003,
     when: "2003",
-    group: { name: "Part 1", detail: "A group" },
+    group: { name: "Part 1", detail: "A group", brace: true },
   },
   {
     id: "example-problem",
@@ -322,8 +322,9 @@ export default function SystemPage() {
                 is order, not scale. An arrow from A to B means A leads to
                 B. Axioms are solid graphite, lemmas and theorems ink with
                 their fingerprint, and dashed boxes have not happened yet. A
-                brace under the years groups results that belong together,
-                like a brace in a proof. Phones get the same nodes as a list,
+                brace under the years, its tip under the middle of the
+                boxes, groups results that belong together, like a brace in
+                a proof. Phones get the same nodes as a list,
                 with the arrows as arcs on the left and each group as a small
                 heading.
               </p>

@@ -1,4 +1,9 @@
-import { axioms, fontysSemesters, numberedOpenProblems } from "@/data/profile";
+import {
+  axioms,
+  fontysSemesters,
+  numberedOpenProblems,
+  otherWork,
+} from "@/data/profile";
 import type { NumberedProject } from "@/data/projects";
 import { rosePath } from "@/components/RoseCurve";
 import GraphHighlight from "@/components/GraphHighlight";
@@ -14,9 +19,10 @@ import GraphHighlight from "@/components/GraphHighlight";
  * its start date (order, not scale), with the years underneath. Results
  * that started in the same month share a slot. The lane of each node is
  * hand-placed below so that no arrow crosses another or passes through a
- * box. Braces under the years group the Fontys projects by semester.
- * Phones get the same nodes as a list in time order, with the arrows drawn
- * as arcs in the left margin and the semesters as small headings.
+ * box. Braces under the years group the Fontys projects by semester, each
+ * centred under its boxes. Phones get the same nodes as a list in time
+ * order, with the arrows drawn as arcs in the left margin and the semesters
+ * (and volunteer work) as small headings.
  *
  * Dashed means "not happened yet": only the open problems and the arrows
  * into them.
@@ -40,8 +46,12 @@ export type GraphNode = {
   start?: number;
   /** Its dates in words, read out with the node. */
   when: string;
-  /** A group it belongs to (a Fontys semester), shown as a brace. */
-  group?: { name: string; detail: string };
+  /**
+   * A group it belongs to, read out with it and shown as a heading on
+   * phones. Groups with `brace` (the Fontys semesters) also get a brace
+   * under the years on wide screens.
+   */
+  group?: { name: string; detail?: string; brace?: boolean };
 };
 
 /** Row of each node on wide screens (0 = top). */
@@ -58,7 +68,8 @@ const LANES: Record<string, number> = {
   "sofft-dashboard": 1,
   "dropout-predictor": 3,
   runway: 2,
-  nanko: 4,
+  // Top lane, so no semester brace sits right under it.
+  nanko: 0,
   keenfinity: 1,
   graduation: 2,
   masters: 3,
@@ -67,10 +78,13 @@ const LANES: Record<string, number> = {
 const open = (kind: GraphKind) => kind === "Problem" || kind === "Conjecture";
 const label = (n: GraphNode) => `${n.kind} ${n.number}`;
 
-const semesterOf = (slug: string) => {
+/** A project's Fontys semester (with a brace), or other work it was. */
+function groupOf(slug: string): GraphNode["group"] {
   const s = fontysSemesters.find((s) => s.projects.includes(slug));
-  return s && { name: `Semester ${s.number}`, detail: s.name };
-};
+  if (s) return { name: `Semester ${s.number}`, detail: s.name, brace: true };
+  const o = otherWork.find((o) => o.projects.includes(slug));
+  return o && { name: o.name };
+}
 
 function buildNodes(projects: NumberedProject[]): GraphNode[] {
   return [
@@ -95,7 +109,7 @@ function buildNodes(projects: NumberedProject[]): GraphNode[] {
       uses: p.uses,
       start: p.start,
       when: p.period,
-      group: semesterOf(p.slug),
+      group: groupOf(p.slug),
     })),
     ...numberedOpenProblems.map((p) => ({
       id: p.id,
@@ -161,7 +175,10 @@ type Layout = {
   axisY?: number;
 };
 
-type Group = { name: string; detail: string; first: Placed; last: Placed };
+type Group = NonNullable<GraphNode["group"]> & { first: Placed; last: Placed };
+
+const groupName = (g: { name: string; detail?: string }) =>
+  g.detail ? `${g.name}, ${g.detail}` : g.name;
 
 /** Runs of neighbours (in time order) that share a group. */
 function groupsOf(nodes: Placed[]): Group[] {
@@ -192,7 +209,7 @@ function wideLayout(nodes: Placed[]): Layout {
   });
   const axis = W.y0 + lanes * W.lane + W.h + 20;
   // Years under the axis, then the braces and their two-line labels.
-  const below = groupsOf(nodes).length ? 74 : 28;
+  const below = groupsOf(nodes).some((g) => g.brace) ? 74 : 28;
   return {
     name: "wide",
     width: W.x0 * 2 + slots * W.step + W.w,
@@ -385,13 +402,16 @@ function Graph({
             const { x, y } = layout.box(g.first);
             return (
               <text key={g.name} x={x} y={y - 6}>
-                {g.name}, {g.detail}
+                {groupName(g)}
               </text>
             );
           }
-          // A brace under the years, spanning the group's slots.
-          const x1 = layout.box(g.first).x;
-          const x2 = layout.box(g.last).x + W.step - 8;
+          if (!g.brace) return null;
+          // A brace under the years, its tip under the middle of the
+          // group's boxes and one slot wide per box, so it never reaches
+          // under the middle of a box outside the group.
+          const x1 = layout.box(g.first).x + W.w / 2 - W.step / 2 + 4;
+          const x2 = layout.box(g.last).x + W.w / 2 + W.step / 2 - 4;
           const mid = (x1 + x2) / 2;
           const top = axisY + 30;
           const h = 8;
@@ -436,7 +456,7 @@ function Graph({
             data-uses={n.uses.join(" ")}
             className="lemma-node"
             aria-label={`${label(n)}: ${n.title}, ${n.when}${
-              n.group ? `, ${n.group.name}, ${n.group.detail}` : ""
+              n.group ? `, ${groupName(n.group)}` : ""
             }${from.length ? `; led to by ${from.join(" and ")}` : ""}`}
           >
             <rect
