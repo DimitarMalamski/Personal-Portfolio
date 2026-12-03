@@ -216,7 +216,7 @@ export default function SystemPage() {
                         className="graph-paper"
                       >
                         <path
-                          d={rosePath(p.title, 36, 36, 28)}
+                          d={rosePath(p.slug, 36, 36, 28)}
                           fill="none"
                           stroke="var(--pen)"
                           strokeWidth={1.2}
