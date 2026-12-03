@@ -68,21 +68,28 @@ export function CameFrom({ uses }: { uses: string[] }) {
   );
 }
 
-/** What this result leads to, the other direction of the graph. */
+/**
+ * What this result leads to, the other direction of the graph: other
+ * results, or an open problem it counts toward (the internship counts
+ * toward graduation).
+ */
 export function LeadsTo({ slug }: { slug: string }) {
-  const items: Citation[] = numberedProjects
+  const results: Citation[] = numberedProjects
     .filter((p) => p.uses.includes(slug))
     .map((p) => citable.get(p.slug)!);
-  numberedOpenProblems
+  const problems: Citation[] = numberedOpenProblems
     .filter((p) => p.uses.includes(slug))
-    .forEach((p) =>
-      items.push({
-        label: `${p.kind} ${p.number}`,
-        title: p.name,
-        href: "/#open-problems",
-      }),
-    );
-  return <CitationList lead="Leads to" items={items} />;
+    .map((p) => ({
+      label: `${p.kind} ${p.number}`,
+      title: p.name,
+      href: "/#open-problems",
+    }));
+  return (
+    <>
+      <CitationList lead="Leads to" items={results} />
+      <CitationList lead="Counts toward" items={problems} />
+    </>
+  );
 }
 
 const linkText = { github: "Source code", live: "Live demo" };
