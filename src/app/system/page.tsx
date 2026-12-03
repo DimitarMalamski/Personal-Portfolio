@@ -319,8 +319,8 @@ export default function SystemPage() {
               <p>
                 The graph of results puts every result in order of its start
                 date, left to right, with the years underneath; the spacing
-                is order, not scale. An arrow from A to B means B came from
-                A. Axioms are solid graphite, lemmas and theorems ink with
+                is order, not scale. An arrow from A to B means A leads to
+                B. Axioms are solid graphite, lemmas and theorems ink with
                 their fingerprint, and dashed boxes have not happened yet. A
                 brace under the years groups results that belong together,
                 like a brace in a proof. Phones get the same nodes as a list,
@@ -331,7 +331,7 @@ export default function SystemPage() {
                 <ResultGraph nodes={GRAPH} lanes={GRAPH_LANES} />
                 <figcaption className="mt-3 text-[0.9375rem] text-graphite">
                   Figure N.2. A graph of results with one node of each kind
-                  and one group. Point at one to light up where it came from.
+                  and one group. Point at one to light up what led to it.
                 </figcaption>
               </figure>
               <p>

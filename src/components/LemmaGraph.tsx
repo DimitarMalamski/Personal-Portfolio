@@ -4,10 +4,11 @@ import { rosePath } from "@/components/RoseCurve";
 import GraphHighlight from "@/components/GraphHighlight";
 
 /*
- * §2's figure: where each result came from, in time order. An arrow from A
- * to B means "B came from A": high school led to Fontys, each project came
- * from SoftUni or Fontys (Nanko stands alone), and the internship leads to
- * the open problems of §3. No project comes from another project.
+ * §2's figure: what led to what, in time order. An arrow from A to B means
+ * "A leads to B": high school led to Fontys, SoftUni and Fontys led to their
+ * projects (Nanko, volunteer work, stands alone), and the internship counts
+ * toward graduation, which leads to a possible master's. No project leads
+ * to another project.
  *
  * Wide screens: every result gets its own slot, left to right in order of
  * its start date (order, not scale), with the years underneath. Results
@@ -154,7 +155,7 @@ type Layout = {
   width: number;
   height: number;
   box: (n: Placed) => { x: number; y: number; w: number; h: number };
-  /** Arrow from `a` to `b`, where `b` came from `a`. */
+  /** Arrow from `a` to `b`, where `a` leads to `b`. */
   edge: (a: Placed, b: Placed) => string;
   /** Wide only: where the year axis runs. */
   axisY?: number;
@@ -298,7 +299,7 @@ function Graph({
       viewBox={`0 0 ${layout.width} ${layout.height}`}
       className={`lemma-graph lemma-graph-${layout.name} w-full ${className}`}
       role="group"
-      aria-label="Where each result came from, in time order: each link is a result with its dates and where it came from"
+      aria-label="What led to what, in time order: each link is a result with its dates and what led to it"
     >
       <defs>
         {["", "-on"].map((suffix) => (
@@ -436,7 +437,7 @@ function Graph({
             className="lemma-node"
             aria-label={`${label(n)}: ${n.title}, ${n.when}${
               n.group ? `, ${n.group.name}, ${n.group.detail}` : ""
-            }${from.length ? `, from ${from.join(" and ")}` : ""}`}
+            }${from.length ? `; led to by ${from.join(" and ")}` : ""}`}
           >
             <rect
               x={x}
@@ -538,12 +539,12 @@ export default function LemmaGraph({
         className="wide-figure"
       />
       <figcaption className="mt-4 max-w-[38rem] text-[0.9375rem]">
-        <span className="font-bold">Figure 1.</span> Where each result came
-        from. Results run in order of start date, from 2019 to the open
-        problems of §3 (the spacing is not to scale). An arrow from A to B
-        means B came from A; Fontys projects are grouped by semester, and
-        dashed boxes are still open. Point at a result to light up where it
-        came from; select it to go to its statement.
+        <span className="font-bold">Figure 1.</span> What led to what.
+        Results run in order of start date, from 2019 to the open problems of
+        §3 (the spacing is not to scale). An arrow from A to B means A leads
+        to B; Fontys projects are grouped by semester, and dashed boxes are
+        still open. Point at a result to light up what led to it; select it to
+        go to its statement.
       </figcaption>
     </figure>
   );

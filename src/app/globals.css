@@ -372,7 +372,7 @@ html:not([data-intro]) .hero-skip {
   }
 }
 
-/* §2 lemma graph: hovering a result dims everything it doesn't build on. */
+/* §2 lemma graph: hovering a result dims everything that didn't lead to it. */
 .lemma-node,
 .lemma-edge {
   transition: opacity 200ms ease;
@@ -496,7 +496,7 @@ html:not([data-intro]) .hero-skip {
     word-break: break-all;
   }
 
-  /* Cross-references ("Builds on Theorem 2.2") stay short, like in a paper. */
+  /* Cross-references ("From Axiom A.3") stay short, like in a paper. */
   main a[href^="/proofs/"]:not(.cite)::after,
   main a[href$=".pdf"]::after {
     content: " (dimitarmalamski.com" attr(href) ")";

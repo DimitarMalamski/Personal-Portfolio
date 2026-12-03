@@ -3,8 +3,8 @@
 import { useEffect, useRef } from "react";
 
 /*
- * Hovering over or focusing a node in the lemma graph lights up where it
- * came from (all its ancestors and the arrows between them) and dims the
+ * Hovering over or focusing a node in the lemma graph lights up what led
+ * to it (all its ancestors and the arrows between them) and dims the
  * rest. Without JavaScript the graph simply shows everything.
  */
 export default function GraphHighlight({
