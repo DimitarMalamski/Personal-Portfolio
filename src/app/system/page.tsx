@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import MarginDoodle from "@/components/MarginDoodle";
 import MarginNote from "@/components/MarginNote";
 import Marked from "@/components/Marked";
+import { ResultGraph, type GraphNode } from "@/components/LemmaGraph";
 import { NotebookColumn, Qed, Statement } from "@/components/Paper";
 import ProofChart from "@/components/ProofChart";
 import { rosePath } from "@/components/RoseCurve";
@@ -34,6 +35,67 @@ const MARKS = [
   { syntax: "~~text~~", text: "Something replaced is ~~struck through~~." },
   { syntax: "__text__", text: "A phrase to stress gets __a wavy underline__." },
 ];
+
+/* A neutral example of the time-ordered graph: one of each kind of node. */
+const GRAPH: GraphNode[] = [
+  {
+    id: "example-axiom",
+    kind: "Axiom",
+    number: "N.1",
+    title: "A starting point",
+    href: "#figures",
+    uses: [],
+    start: 2001,
+    when: "2001",
+  },
+  {
+    id: "example-lemma",
+    kind: "Lemma",
+    number: "N.2",
+    title: "A small result",
+    href: "#figures",
+    uses: ["example-axiom"],
+    start: 2002,
+    when: "2002",
+  },
+  {
+    id: "example-theorem",
+    kind: "Theorem",
+    number: "N.3",
+    title: "A main result",
+    href: "#figures",
+    uses: ["example-axiom", "example-lemma"],
+    start: 2003,
+    when: "2003",
+  },
+  {
+    id: "example-problem",
+    kind: "Problem",
+    number: "N.4",
+    title: "Still to do",
+    href: "#figures",
+    uses: ["example-theorem"],
+    start: 2005,
+    when: "expected 2005",
+  },
+  {
+    id: "example-conjecture",
+    kind: "Conjecture",
+    number: "N.5",
+    title: "A hope",
+    href: "#figures",
+    uses: ["example-problem"],
+    when: "a plan",
+  },
+];
+
+const GRAPH_LANES = {
+  "example-axiom": 0,
+  "example-lemma": 1,
+  "example-theorem": 0,
+  "example-problem": 1,
+  "example-conjecture": 0,
+};
 
 const link =
   "underline decoration-rule underline-offset-4 hover:text-ink hover:decoration-ink";
@@ -160,6 +222,24 @@ export default function SystemPage() {
               <Statement kind="Remark" number="N.4">
                 A remark adds a side note.
               </Statement>
+              <div>
+                <Statement kind="Problem" number="N.5" name="example">
+                  A problem is still open but certain, set upright.
+                </Statement>
+                <p className="mt-1 text-[0.9375rem] text-graphite">
+                  <span className="smallcaps">Status</span> One line on where
+                  it stands.
+                </p>
+              </div>
+              <div>
+                <Statement kind="Conjecture" number="N.6" name="example" italic>
+                  A conjecture is only a plan, set in italics.
+                </Statement>
+                <p className="mt-1 text-[0.9375rem] text-graphite">
+                  <span className="smallcaps">Status</span> Says plainly that
+                  it is not certain.
+                </p>
+              </div>
             </Part>
 
             <Part id="marks" number="N.4" title="Hand marks">
@@ -235,10 +315,26 @@ export default function SystemPage() {
                 </figcaption>
               </figure>
               <p>
+                The graph of results puts every result in order of its start
+                date, left to right, with the years underneath; the spacing
+                is order, not scale. An arrow from A to B means B builds on
+                A. Axioms are solid graphite, lemmas and theorems ink with
+                their fingerprint, and dashed boxes have not happened yet.
+                Phones get the same nodes as a list, with the arrows as arcs
+                on the left.
+              </p>
+              <figure>
+                <ResultGraph nodes={GRAPH} lanes={GRAPH_LANES} />
+                <figcaption className="mt-3 text-[0.9375rem] text-graphite">
+                  Figure N.2. A graph of results with one node of each kind.
+                  Point at one to light up everything it builds on.
+                </figcaption>
+              </figure>
+              <p>
                 A proof chart draws the dashed reference series against the
                 solid main series, with the takeaway in its caption.
               </p>
-              {runway?.chart && <ProofChart chart={runway.chart} number="N.2" />}
+              {runway?.chart && <ProofChart chart={runway.chart} number="N.3" />}
             </Part>
 
             <Part id="objects" number="N.7" title="Paper objects">
