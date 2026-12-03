@@ -265,8 +265,11 @@ function Graph({
             viewBox="0 0 10 10"
             refX="8"
             refY="5"
-            markerWidth="7"
-            markerHeight="7"
+            // Fixed size in the drawing's own units, so a lit (thicker)
+            // arrow keeps the same small head.
+            markerUnits="userSpaceOnUse"
+            markerWidth={wide ? 8.4 : 7}
+            markerHeight={wide ? 8.4 : 7}
             orient="auto-start-reverse"
           >
             <path
