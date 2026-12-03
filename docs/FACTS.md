@@ -27,6 +27,7 @@ for Dimitar to approve).
 | SoftUni (Software University, private programming academy in Sofia): started 2021, alongside high school | confirmed |
 | SoftUni diploma "Software Engineer with C#", April 2024, Excellent (6.00/6.00). His first diploma. | confirmed |
 | SoftUni diploma "C# Full-Stack Developer", October 2026, Excellent (6.00/6.00) | confirmed |
+| SoftUni is finished. After the first diploma (April 2024) he took about a two-year break; an extra course in summer 2026, after his second year at Fontys, completed the second diploma (October 2026). On the site: "2021 – 2024, then 2026". | confirmed |
 | Fontys University of Applied Sciences, Bachelor of ICT, Eindhoven, since September 2024; graduation expected June 2028 | confirmed |
 | Plans a master's, possibly at TU Delft (embedded systems or computer science). Not certain, so present it as a plan, not a fact. | confirmed |
 | Self-studies calculus to prepare for the TU Delft bridging programme | confirmed |
