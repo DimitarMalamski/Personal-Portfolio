@@ -9,6 +9,7 @@ set the old one's status to "replaced by 00NN".
 | [0001](0001-drawn-by-math-notebook.md) | "Drawn by math": a school math notebook | accepted |
 | [0002](0002-design-system-as-source-of-truth.md) | The design system is the source of truth | accepted |
 | [0003](0003-automatic-checks.md) | Automatic checks on every change | accepted |
+| [0004](0004-design-agents.md) | Five design agents with human gates | accepted |
 
 ## Template
 

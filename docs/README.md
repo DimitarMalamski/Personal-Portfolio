@@ -12,6 +12,9 @@ collaborator or an AI agent.
 | [CONTENT_STYLE.md](CONTENT_STYLE.md) | How is text written? Voice, statement labels, hand marks. | A writing rule changes. |
 | [CHECKS.md](CHECKS.md) | Which rules are checked automatically, and how to run the checks. | A check is added or changed. |
 | [WORKFLOW.md](WORKFLOW.md) | How do changes get made? Branches, commits, review, release. | The process changes. |
+| [AGENTS.md](AGENTS.md) | Which AI agents help with design changes, and how a change flows through them. | An agent or the flow changes. |
+| [specs/](specs/) | What exactly is being built, one spec per design change. | A design change starts. |
+| [inspiration/](inspiration/) | Reference sites and why they work. | A useful reference is found. |
 | [decisions/](decisions/) | Why is it this way? One short record per big decision. | A big decision is made or reversed. |
 
 ## Order of authority
