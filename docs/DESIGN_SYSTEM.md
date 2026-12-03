@@ -114,8 +114,8 @@ Content lives in data files, never inside components:
 
 | File | Holds |
 |---|---|
-| `src/data/profile.ts` | Name, tagline, "Now" note, axioms, open problems, skills, personal side, references |
-| `src/data/projects.ts` | Every project: theorem line, proof, summary, links, chart, what it builds on |
+| `src/data/profile.ts` | Name, tagline, "Now" note, axioms, Fontys semesters, open problems, skills, personal side, references |
+| `src/data/projects.ts` | Every project: theorem line, proof, summary, links, chart, where it came from |
 | `src/data/drawing.ts` | The hero drawing's points (recorded on `/draw`, dev only) |
 
 Adding a project means adding an entry to `projects.ts`; the home page,
@@ -141,7 +141,7 @@ here in the same branch.
 ### 5.2 Proofs (`components/Proof.tsx`)
 
 `ProofBody` (the full proof), `ProjectLinks` (GitHub/live links),
-`BuildsOn` and `UsedIn` (cross-references like a paper citing a lemma),
+`CameFrom` ("From Axiom A.3 (Fontys ICT).") and `LeadsTo` ("Leads to Problem 3.1 (graduation)."), cross-references like a paper citing a lemma,
 `proofHref` (where a project's write-up lives).
 
 ### 5.3 Hand marks (`components/Marked.tsx`)
@@ -168,7 +168,7 @@ At most one or two marks per statement. Marks are emphasis, not decoration.
 
 | Component | Use |
 |---|---|
-| `LemmaGraph` + `GraphHighlight` | §2's figure, in time order: every result in order of its start date, left to right, with year labels underneath, ending with the open problems of §3. An arrow from A to B means B builds on A. Dashed means not happened yet. Hover or focus a node to light up everything it builds on. Phones get the same nodes as a list in time order, with the arrows as arcs on the left. The drawing itself is `ResultGraph` (same file), which `/system` shows with example nodes. |
+| `LemmaGraph` + `GraphHighlight` | §2's figure, in time order: every result in order of its start date, left to right, with year labels underneath, ending with the open problems of §3. An arrow from A to B means B came from A (a school, never another project). Dashed means not happened yet. Under the years, a thin `--graphite` curly brace spans the projects of each Fontys semester, with a two-line 13px label ("Semester 3" / "Full-Stack"); it is hidden from screen readers, and each node's label names its semester instead. Hover or focus a node to light up where it came from. Phones get the same nodes as a list in time order, with the arrows as arcs on the left and each semester as a small heading above its first project. The drawing itself is `ResultGraph` (same file), which `/system` shows with example nodes. |
 | `RoseCurve` (`rosePath`) | Each project's fingerprint, a rose curve r = cos(k/d · θ) picked from a fixed set of eight clearly different roses by a hash of its slug; if an older project already has that rose, the next free one is used, so no two projects share a flower. Only on the graph. |
 | `ProofChart` | Line chart in a proof: dashed reference series vs solid main series, drawn at real pixel width so labels stay 12px on phones, with a plain-language takeaway underneath. |
 | `.graph-paper` | Squared paper (20px squares). Only behind the hero and the graph. |

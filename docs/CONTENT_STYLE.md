@@ -23,7 +23,7 @@ their role:
 |---|---|---|
 | **Definition** | Who Dimitar is | "Definition 1.1." |
 | **Remark** | A side note to a statement | "Remark 1.2." |
-| **Axiom** | A starting point the work builds on (schools) | "A.1 Mathematics high school" |
+| **Axiom** | A starting point the work came from (schools) | "A.1 High school" |
 | **Theorem** | A main project, stated as its lesson | "Theorem 2.1 (Runway AI Stylist). Real-world data beats a clean test score." |
 | **Lemma** | A smaller, supporting project | "Lemma 2.6 (Nanko)." |
 | **Proof** | What was done and measured, ending in ∎ | |
