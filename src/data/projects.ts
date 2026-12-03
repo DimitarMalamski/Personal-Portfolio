@@ -170,7 +170,7 @@ export const projects: Project[] = [
   },
   {
     slug: "dropout-predictor",
-    short: "Dropout",
+    short: "Dropout Predictor",
     uses: ["math-school"],
     title: "Student Dropout Predictor",
     category: "Machine learning project",
