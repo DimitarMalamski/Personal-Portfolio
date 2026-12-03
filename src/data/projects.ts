@@ -48,7 +48,7 @@ export type Project = {
   featured: boolean;
   /** Low-key projects are shown smaller and listed last, as lemmas. */
   lowKey?: boolean;
-  /** Short name for small screens. */
+  /** Name for the graph when the title is over 18 characters (at most 14). */
   short: string;
   /** What this result builds on: project slugs or axiom ids (DRAFT). */
   uses: string[];
@@ -60,7 +60,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "blooms-and-bakes-boutique",
-    short: "Blooms",
+    short: "Blooms & Bakes",
     uses: ["softuni"],
     title: "Blooms & Bakes Boutique",
     category: "SoftUni graduation project",

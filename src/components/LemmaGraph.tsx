@@ -1,44 +1,63 @@
-import { axioms, corollary } from "@/data/profile";
+import { axioms, numberedOpenProblems } from "@/data/profile";
 import type { NumberedProject } from "@/data/projects";
 import { rosePath } from "@/components/RoseCurve";
 import GraphHighlight from "@/components/GraphHighlight";
 
 /*
- * §2's figure: what led to what. Axioms (where I started) feed lemmas and
- * theorems (projects), which feed the corollary (what's next). An arrow from
- * A to B means "B builds on A", like a proof citing a lemma.
+ * §2's figure: what led to what, in time order. Axioms (where I started)
+ * feed lemmas and theorems (projects), which feed the open problems of §3.
+ * An arrow from A to B means "B builds on A", like a proof citing a lemma.
  *
- * Columns follow dependency depth; the lane of each node is hand-placed below
- * so that arrows don't cross. Phones get the same graph turned on its side.
+ * Wide screens: every result gets its own slot, left to right in order of
+ * its start date (order, not scale), with the years underneath. Results
+ * that started in the same month share a slot. The lane of each node is
+ * hand-placed below so that no arrow crosses another or passes through a
+ * box. Phones get the same nodes as a list in time order, with the arrows
+ * drawn as arcs in the left margin.
+ *
+ * Dashed means "not happened yet": only the open problems and the arrows
+ * into them.
  */
 
-type Kind = "Axiom" | "Lemma" | "Theorem" | "Corollary";
+export type GraphKind =
+  | "Axiom"
+  | "Lemma"
+  | "Theorem"
+  | "Problem"
+  | "Conjecture";
 
-type GraphNode = {
+export type GraphNode = {
   id: string;
-  kind: Kind;
+  kind: GraphKind;
   number: string;
   title: string;
-  short: string;
   href: string;
   uses: string[];
+  /** Start (or expected) date as a decimal year; none for a plan. */
+  start?: number;
+  /** Its dates in words, read out with the node. */
+  when: string;
 };
 
-/** Position across the flow (0 = top on desktop, left on phones). */
+/** Row of each node on wide screens (0 = top). */
 const LANES: Record<string, number> = {
   "math-school": 0,
-  softuni: 1.5,
+  softuni: 1,
+  "blooms-and-bakes-boutique": 2,
   fontys: 3,
-  "dropout-predictor": 0,
-  "blooms-and-bakes-boutique": 1,
-  eventflow: 2,
-  "sofft-dashboard": 3,
-  runway: 0,
+  eventflow: 1,
   careerpath: 2,
-  nanko: 2.6,
-  keenfinity: 1.3,
-  corollary: 1.3,
+  "sofft-dashboard": 3,
+  "dropout-predictor": 0,
+  runway: 1,
+  nanko: 2,
+  keenfinity: 1,
+  graduation: 2,
+  masters: 3,
 };
+
+const open = (kind: GraphKind) => kind === "Problem" || kind === "Conjecture";
+const label = (n: GraphNode) => `${n.kind} ${n.number}`;
 
 function buildNodes(projects: NumberedProject[]): GraphNode[] {
   return [
@@ -47,120 +66,196 @@ function buildNodes(projects: NumberedProject[]): GraphNode[] {
       kind: "Axiom" as const,
       number: a.number,
       title: a.short,
-      short: a.short,
       href: "#definition",
       uses: [],
+      start: a.start,
+      when: a.period,
     })),
     ...projects.map((p) => ({
       id: p.slug,
       kind: p.kind,
       number: p.number,
       title: p.title.length <= 18 ? p.title : p.short,
-      short: p.short,
       // Theorems have their own proof page; lemmas live in §2.
       href:
         p.kind === "Theorem" ? `/proofs/${p.slug}` : `#theorem-${p.slug}`,
       uses: p.uses,
+      start: p.start,
+      when: p.period,
     })),
-    {
-      id: "corollary",
-      kind: "Corollary",
-      number: "3.1",
-      title: "TU Delft, next",
-      short: "TU Delft",
-      href: "#corollary",
-      uses: corollary.uses,
-    },
+    ...numberedOpenProblems.map((p) => ({
+      id: p.id,
+      kind: p.kind,
+      number: p.number,
+      title: p.graphTitle,
+      href: "#open-problems",
+      uses: p.uses,
+      start: p.start,
+      when: p.when,
+    })),
   ];
 }
 
-/** Longest chain of "builds on" below each node. */
-function depths(nodes: GraphNode[]) {
-  const byId = new Map(nodes.map((n) => [n.id, n]));
-  const memo = new Map<string, number>();
-  const depth = (id: string): number => {
-    if (!memo.has(id)) {
-      const uses = byId.get(id)?.uses ?? [];
-      memo.set(id, uses.length ? 1 + Math.max(...uses.map(depth)) : 0);
-    }
-    return memo.get(id)!;
-  };
-  return new Map(nodes.map((n) => [n.id, depth(n.id)]));
+type Placed = GraphNode & {
+  /** Position in time order; results that start together share one. */
+  slot: number;
+  /** Row on wide screens. */
+  lane: number;
+  /** Row on phones: one per node. */
+  row: number;
+};
+
+/**
+ * Puts the nodes in time order (undated ones last) and gives each a slot
+ * and a lane. A node without a hand-placed lane takes the first lane that
+ * is free in its own and the neighbouring slots, so boxes never overlap.
+ */
+function place(nodes: GraphNode[], lanes: Record<string, number>): Placed[] {
+  const sorted = nodes
+    .map((n, i) => ({ n, i }))
+    .sort(
+      (a, b) =>
+        (a.n.start ?? Infinity) - (b.n.start ?? Infinity) || a.i - b.i,
+    )
+    .map(({ n }) => n);
+
+  let slot = -1;
+  const placed: Placed[] = sorted.map((n, row) => {
+    const prev = sorted[row - 1];
+    if (!(prev && n.start !== undefined && prev.start === n.start)) slot += 1;
+    return { ...n, slot, row, lane: lanes[n.id] ?? -1 };
+  });
+
+  for (const n of placed.filter((p) => p.lane < 0)) {
+    const taken = placed
+      .filter((p) => p.lane >= 0 && Math.abs(p.slot - n.slot) <= 1)
+      .map((p) => p.lane);
+    n.lane = 0;
+    while (taken.includes(n.lane)) n.lane += 1;
+  }
+  return placed;
 }
 
 type Layout = {
   name: "wide" | "narrow";
   width: number;
   height: number;
-  nodeW: number;
-  nodeH: number;
-  place: (depth: number, lane: number) => { x: number; y: number };
-  /** Edge from the bottom/right of `a` to the top/left of `b`. */
-  edge: (
-    a: { x: number; y: number },
-    b: { x: number; y: number },
-  ) => string;
+  box: (n: Placed) => { x: number; y: number; w: number; h: number };
+  /** Arrow from `a` to `b`, where `b` builds on `a`. */
+  edge: (a: Placed, b: Placed) => string;
 };
 
-const WIDE: Layout = {
-  name: "wide",
-  // 60px between columns and 36px between rows, so arrows have room.
-  width: 1320,
-  height: 348,
-  nodeW: 168,
-  nodeH: 52,
-  place: (depth, lane) => ({ x: 6 + depth * 228, y: 16 + lane * 88 }),
-  edge: (a, b) => {
-    const x1 = a.x + WIDE.nodeW;
-    const y1 = a.y + WIDE.nodeH / 2;
-    const x2 = b.x - 4;
-    const y2 = b.y + WIDE.nodeH / 2;
-    const mid = (x1 + x2) / 2;
-    return `M${x1} ${y1} C${mid} ${y1} ${mid} ${y2} ${x2} ${y2}`;
-  },
-};
+/* Wide: boxes 168 × 52, slots 104 apart, lanes 88 apart. */
+const W = { w: 168, h: 52, step: 104, lane: 88, x0: 6, y0: 16 };
 
-const NARROW: Layout = {
-  name: "narrow",
-  width: 340,
-  height: 460,
-  nodeW: 78,
-  nodeH: 46,
-  place: (depth, lane) => ({ x: 4 + lane * 84, y: 8 + depth * 78 }),
-  edge: (a, b) => {
-    const x1 = a.x + NARROW.nodeW / 2;
-    const y1 = a.y + NARROW.nodeH;
-    const x2 = b.x + NARROW.nodeW / 2;
-    const y2 = b.y - 4;
-    const mid = (y1 + y2) / 2;
-    return `M${x1} ${y1} C${x1} ${mid} ${x2} ${mid} ${x2} ${y2}`;
-  },
-};
+function wideLayout(nodes: Placed[]): Layout {
+  const slots = Math.max(...nodes.map((n) => n.slot));
+  const lanes = Math.max(...nodes.map((n) => n.lane));
+  const box = (n: Placed) => ({
+    x: W.x0 + n.slot * W.step,
+    y: W.y0 + n.lane * W.lane,
+    w: W.w,
+    h: W.h,
+  });
+  const axis = W.y0 + lanes * W.lane + W.h + 20;
+  return {
+    name: "wide",
+    width: W.x0 * 2 + slots * W.step + W.w,
+    height: axis + 28,
+    box,
+    edge: (from, to) => {
+      const a = box(from);
+      const b = box(to);
+      if (Math.abs(to.slot - from.slot) >= 2) {
+        // An S-curve from the right edge of A to the left edge of B.
+        const x1 = a.x + a.w;
+        const y1 = a.y + a.h / 2;
+        const x2 = b.x - 4;
+        const y2 = b.y + b.h / 2;
+        const mid = (x1 + x2) / 2;
+        return `M${x1} ${y1} C${mid} ${y1} ${mid} ${y2} ${x2} ${y2}`;
+      }
+      // Neighbours overlap in x: a short straight arrow down (or up) in the
+      // middle of the range they share.
+      const x = (Math.max(a.x, b.x) + Math.min(a.x, b.x) + W.w) / 2;
+      return b.y > a.y
+        ? `M${x} ${a.y + a.h} L${x} ${b.y - 4}`
+        : `M${x} ${a.y} L${x} ${b.y + b.h + 4}`;
+    },
+  };
+}
+
+/* Narrow: years 0–36, arcs 36–92, boxes 92–336; rows 30 high every 38. */
+const N = { boxX: 92, w: 244, h: 30, step: 38, y0: 8, arcs: 54 };
+
+function narrowLayout(nodes: Placed[]): Layout {
+  const box = (n: Placed) => ({
+    x: N.boxX,
+    y: N.y0 + n.row * N.step,
+    w: N.w,
+    h: N.h,
+  });
+  const byId = new Map(nodes.map((n) => [n.id, n]));
+  const longest = Math.max(
+    1,
+    ...nodes.flatMap((n) => n.uses.map((u) => n.row - byId.get(u)!.row)),
+  );
+  // Each arc bulges left in proportion to the rows it spans, so longer
+  // arcs sit outside shorter ones.
+  const perRow = Math.min(10, N.arcs / longest);
+  return {
+    name: "narrow",
+    width: 340,
+    height: N.y0 + nodes.length * N.step,
+    box,
+    edge: (from, to) => {
+      const a = box(from);
+      const b = box(to);
+      // Out of the lower half of A, into the upper half of B.
+      const y1 = a.y + 20;
+      const y2 = b.y + 10;
+      const bulge = (to.row - from.row) * perRow;
+      // A cubic with both handles at c reaches 3/4 of the way to c.
+      const c = N.boxX - bulge / 0.75;
+      return `M${N.boxX} ${y1} C${c} ${y1} ${c} ${y2} ${N.boxX - 4} ${y2}`;
+    },
+  };
+}
+
+/** First node of each year, for the year labels. */
+function firstOfYear(nodes: Placed[]) {
+  const seen = new Set<number>();
+  return nodes.filter((n) => {
+    if (n.start === undefined) return false;
+    const year = Math.floor(n.start);
+    if (seen.has(year)) return false;
+    seen.add(year);
+    return true;
+  });
+}
 
 function Graph({
   nodes,
   layout,
   className,
 }: {
-  nodes: GraphNode[];
+  nodes: Placed[];
   layout: Layout;
   className: string;
 }) {
-  const depth = depths(nodes);
-  const pos = new Map(
-    nodes.map((n, i) => [n.id, layout.place(depth.get(n.id)!, LANES[n.id] ?? i)]),
-  );
   const byId = new Map(nodes.map((n) => [n.id, n]));
   const wide = layout.name === "wide";
   const marker = `lemma-arrow-${layout.name}`;
-  const label = (n: GraphNode) => `${n.kind} ${n.number}`;
+  const years = firstOfYear(nodes);
+  const last = nodes[nodes.length - 1];
+  const axisY = layout.height - 28;
 
   return (
     <svg
       viewBox={`0 0 ${layout.width} ${layout.height}`}
       className={`lemma-graph lemma-graph-${layout.name} w-full ${className}`}
       role="group"
-      aria-label="What led to what: each arrow points from a result to one that builds on it"
+      aria-label="What led to what, in time order: each link is a result with its dates and what it builds on"
     >
       <defs>
         {["", "-on"].map((suffix) => (
@@ -188,22 +283,63 @@ function Graph({
             key={`${from}-${n.id}`}
             data-edge-from={from}
             data-edge-to={n.id}
-            d={layout.edge(pos.get(from)!, pos.get(n.id)!)}
+            d={layout.edge(byId.get(from)!, n)}
             fill="none"
             stroke="var(--graphite)"
             strokeWidth={1.2}
-            strokeDasharray={n.kind === "Corollary" ? "4 4" : undefined}
+            strokeDasharray={open(n.kind) ? "4 4" : undefined}
             markerEnd={`url(#${marker})`}
             className="lemma-edge"
           />
         )),
       )}
 
+      {/* The years: the dates are in each node's label, so screen readers skip them. */}
+      <g aria-hidden="true" className="tabular" fontSize={13} fill="var(--graphite)">
+        {wide && (
+          <line
+            x1={W.x0}
+            x2={layout.box(last).x + W.w}
+            y1={axisY}
+            y2={axisY}
+            stroke="var(--rule)"
+            strokeWidth={1}
+          />
+        )}
+        {years.map((n) => {
+          const { x, y } = layout.box(n);
+          const year = Math.floor(n.start!);
+          return wide ? (
+            <g key={year}>
+              <line
+                x1={x}
+                x2={x}
+                y1={axisY}
+                y2={axisY + 6}
+                stroke="var(--graphite)"
+                strokeWidth={1}
+              />
+              <text x={x} y={axisY + 21}>
+                {year}
+              </text>
+            </g>
+          ) : (
+            <text key={year} x={0} y={y + 20}>
+              {year}
+            </text>
+          );
+        })}
+      </g>
+
       {nodes.map((n) => {
-        const { x, y } = pos.get(n.id)!;
+        const { x, y, w, h } = layout.box(n);
         const uses = n.uses.map((u) => label(byId.get(u)!));
         const project = n.kind === "Lemma" || n.kind === "Theorem";
-        const textX = wide ? x + (project ? 36 : 12) : x + layout.nodeW / 2;
+        const textX = x + (project ? (wide ? 36 : 30) : wide ? 12 : 10);
+        const title = {
+          fill: "var(--ink)",
+          fontWeight: n.kind === "Theorem" ? 600 : 400,
+        };
         return (
           <a
             key={n.id}
@@ -211,56 +347,94 @@ function Graph({
             data-node={n.id}
             data-uses={n.uses.join(" ")}
             className="lemma-node"
-            aria-label={`${label(n)}: ${n.title}${
+            aria-label={`${label(n)}: ${n.title}, ${n.when}${
               uses.length ? `, builds on ${uses.join(" and ")}` : ""
             }`}
           >
             <rect
               x={x}
               y={y}
-              width={layout.nodeW}
-              height={layout.nodeH}
+              width={w}
+              height={h}
               rx={4}
               fill="var(--paper)"
-              stroke={n.kind === "Axiom" ? "var(--graphite)" : "var(--pen)"}
+              stroke={project ? "var(--pen)" : "var(--graphite)"}
               strokeWidth={n.kind === "Theorem" ? 1.8 : 1}
-              strokeDasharray={
-                n.kind === "Axiom" || n.kind === "Corollary" ? "3 3" : undefined
-              }
+              strokeDasharray={open(n.kind) ? "3 3" : undefined}
             />
-            {wide && project && (
+            {project && (
               <path
-                d={rosePath(n.id, x + 19, y + layout.nodeH / 2, 11)}
+                d={rosePath(
+                  n.id,
+                  x + (wide ? 19 : 15),
+                  y + h / 2,
+                  wide ? 11 : 9,
+                )}
                 fill="none"
                 stroke="var(--pen)"
                 strokeWidth={0.9}
                 opacity={0.7}
               />
             )}
-            <text
-              x={textX}
-              y={y + (wide ? 20 : 18)}
-              textAnchor={wide ? "start" : "middle"}
-              fontSize={wide ? 13 : 11}
-              fontStyle="italic"
-              fill="var(--graphite)"
-            >
-              {label(n)}
-            </text>
-            <text
-              x={textX}
-              y={y + (wide ? 39 : 35)}
-              textAnchor={wide ? "start" : "middle"}
-              fontSize={wide ? 14.5 : 12.5}
-              fontWeight={n.kind === "Theorem" ? 600 : 400}
-              fill="var(--ink)"
-            >
-              {wide ? n.title : n.short}
-            </text>
+            {wide ? (
+              <>
+                <text
+                  x={textX}
+                  y={y + 20}
+                  fontSize={13}
+                  fontStyle="italic"
+                  fill="var(--graphite)"
+                >
+                  {label(n)}
+                </text>
+                <text x={textX} y={y + 39} fontSize={14.5} {...title}>
+                  {n.title}
+                </text>
+              </>
+            ) : (
+              <text x={textX} y={y + 20}>
+                <tspan fontSize={13} fontStyle="italic" fill="var(--graphite)">
+                  {label(n)}
+                </tspan>
+                <tspan dx={8} fontSize={15} {...title}>
+                  {n.title}
+                </tspan>
+              </text>
+            )}
           </a>
         );
       })}
     </svg>
+  );
+}
+
+/**
+ * The drawing itself, for any set of nodes: the wide graph from tablets up,
+ * the list with arcs on phones. `/system` shows it with example nodes.
+ */
+export function ResultGraph({
+  nodes,
+  lanes = {},
+  className,
+}: {
+  nodes: GraphNode[];
+  lanes?: Record<string, number>;
+  className?: string;
+}) {
+  const placed = place(nodes, lanes);
+  return (
+    <GraphHighlight className={className}>
+      <Graph
+        nodes={placed}
+        layout={wideLayout(placed)}
+        className="hidden md:block"
+      />
+      <Graph
+        nodes={placed}
+        layout={narrowLayout(placed)}
+        className="mx-auto max-w-[340px] md:hidden"
+      />
+    </GraphHighlight>
   );
 }
 
@@ -269,22 +443,19 @@ export default function LemmaGraph({
 }: {
   projects: NumberedProject[];
 }) {
-  const nodes = buildNodes(projects);
   return (
     <figure>
-      <GraphHighlight className="wide-figure">
-        <Graph nodes={nodes} layout={WIDE} className="hidden md:block" />
-        <Graph
-          nodes={nodes}
-          layout={NARROW}
-          className="mx-auto max-w-[340px] md:hidden"
-        />
-      </GraphHighlight>
+      <ResultGraph
+        nodes={buildNodes(projects)}
+        lanes={LANES}
+        className="wide-figure"
+      />
       <figcaption className="mt-4 max-w-[38rem] text-[0.9375rem]">
-        <span className="font-bold">Figure 1.</span> What led to what. An
-        arrow from A to B means B builds on A, the way a proof cites a lemma.
-        Point at a result to light up everything it builds on; select it to
-        read its proof.
+        <span className="font-bold">Figure 1.</span> What led to what, from
+        2019 to the open problems of §3, in order of start date (the spacing
+        is not to scale). An arrow from A to B means B builds on A, the way a
+        proof cites a lemma; dashed boxes are still open. Point at a result to
+        light up everything it builds on; select it to read its proof.
       </figcaption>
     </figure>
   );
