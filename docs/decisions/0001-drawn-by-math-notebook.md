@@ -1,4 +1,17 @@
-# Design plan: "Drawn by math"
+# 0001. "Drawn by math": a school math notebook
+
+- **Status:** accepted (October 2026)
+- **Context:** the old site looked like a template and hid Dimitar's story.
+  The redesign brief asked for an "art × math × code" concept.
+- **Decision:** the site is a math paper written in a school notebook (light
+  mode) and on a classroom blackboard (dark mode), with a Fourier hero.
+- **Consequences:** the current rules live in
+  [DESIGN_SYSTEM.md](../DESIGN_SYSTEM.md). The original plan below is kept
+  as written, as the record of why.
+
+---
+
+## Original design plan
 
 Written before restyling, following Anthropic's frontend-design skill:
 plan → check against the brief → build → critique.
