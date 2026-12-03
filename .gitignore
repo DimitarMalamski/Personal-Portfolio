@@ -40,3 +40,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# browser checks (docs/CHECKS.md)
+/test-results/
+/playwright-report/
+/blob-report/
+/.lighthouseci/
+# visual baselines are only committed for Linux (made in CI)
+tests/__screenshots__/**/*-win32.png
+tests/__screenshots__/**/*-darwin.png
