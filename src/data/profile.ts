@@ -84,7 +84,7 @@ export const openProblems: OpenProblem[] = [
     status:
       "In progress since September 2024; graduation is expected in June 2028.",
     graphTitle: "Graduation",
-    when: "expected June 2028",
+    when: "expected Jun 2028",
     // June 2028.
     start: 2028.42,
     // The Keenfinity internship counts toward the degree.
