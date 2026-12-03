@@ -59,6 +59,32 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "blooms-and-bakes-boutique",
+    short: "Blooms",
+    uses: ["softuni"],
+    title: "Blooms & Bakes Boutique",
+    category: "SoftUni graduation project",
+    period: "Sep 2023 – Feb 2024",
+    theorem: "A course isn’t done until you build something.",
+    proof: [
+      "A web application for the ASP.NET Advanced course.",
+      "It completed my ==first diploma==, Software Engineer with C#.",
+    ],
+    summary:
+      "My SoftUni graduation project: a C# / ASP.NET web application that completed my first diploma.",
+    tech: ["C#", "ASP.NET"],
+    links: [
+      {
+        label: "github",
+        url: "https://github.com/DimitarMalamski/Blooms-Bakes-Boutique",
+      },
+    ],
+    featured: true,
+    lowKey: true,
+    // September 2023.
+    start: 2023.67,
+  },
+  {
     slug: "eventflow",
     short: "Eventflow",
     uses: ["softuni", "fontys"],

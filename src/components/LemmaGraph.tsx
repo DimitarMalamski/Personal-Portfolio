@@ -30,6 +30,7 @@ const LANES: Record<string, number> = {
   softuni: 1.5,
   fontys: 3,
   "dropout-predictor": 0,
+  "blooms-and-bakes-boutique": 1,
   eventflow: 2,
   "sofft-dashboard": 3,
   runway: 0,
