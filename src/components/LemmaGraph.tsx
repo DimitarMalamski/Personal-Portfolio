@@ -458,7 +458,7 @@ export default function LemmaGraph({
         2019 to the open problems of §3, in order of start date (the spacing
         is not to scale). An arrow from A to B means B builds on A, the way a
         proof cites a lemma; dashed boxes are still open. Point at a result to
-        light up everything it builds on; select it to read its proof.
+        light up everything it builds on; select it to go to its statement.
       </figcaption>
     </figure>
   );
