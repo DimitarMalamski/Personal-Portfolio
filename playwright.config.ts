@@ -16,6 +16,9 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: CI,
   retries: CI ? 1 : 0,
+  // In CI a missing baseline is a failure, never silently created: new
+  // baselines come from the "Update visual baselines" workflow.
+  updateSnapshots: CI ? "none" : "missing",
   reporter: CI
     ? [["github"], ["html", { open: "never" }]]
     : [["list"], ["html", { open: "never" }]],
