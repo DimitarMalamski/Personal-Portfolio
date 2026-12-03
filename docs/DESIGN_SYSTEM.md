@@ -4,6 +4,10 @@ The rules for how the site looks and behaves. The concept and its history are
 in [decision 0001](decisions/0001-drawn-by-math-notebook.md); this document is
 the current, binding version.
 
+**See it live:** the page `/system` ("Appendix N. Notation and conventions")
+renders every token and component below with the real code. When this
+document and that page disagree, fix the page.
+
 ## 1. Principles
 
 1. **A math paper in a school notebook.** Light mode is notebook paper with
@@ -189,6 +193,20 @@ readers), `Footer`, `InkReveal` (plays ink marks once as they scroll in).
 `.sticky-note`. They keep their real-world colours in dark mode, like real
 paper on a blackboard. Use sparingly: one or two on the whole site.
 
+### 5.9 Living style guide (`app/system/page.tsx`, `components/TokenSwatches.tsx`)
+
+`/system` shows the whole system with the real components, written as an
+appendix to the paper (Appendix N, parts N.1–N.8). It is public but
+`noindex`, and is not linked from the navigation or the sitemap.
+
+- `TokenSwatches` reads each colour token **live** from the stylesheet (never
+  a copied value), shows it as hex, and computes the WCAG contrast of every
+  text colour against `--paper`. Anything below 4.5 to 1 is flagged in red
+  pen. It re-reads when the theme changes.
+- Example text on the page is neutral; it states no facts about Dimitar.
+- **When a token or component is added or changed, add or update its example
+  on `/system` in the same branch.**
+
 ## 6. Motion
 
 - **Content never waits for motion.** Everything is readable before, during
@@ -240,7 +258,9 @@ Run through this before any change is reviewed (and agents run it too):
 - [ ] Every fact is in [FACTS.md](FACTS.md); text follows
       [CONTENT_STYLE.md](CONTENT_STYLE.md).
 - [ ] Only tokens are used for colour; only scale sizes for type.
-- [ ] Built from existing components, or the new component is documented in §5.
+- [ ] Built from existing components, or the new component is documented in §5
+      and shown on `/system`.
+- [ ] `/system` shows no contrast below AA, in light and dark mode.
 - [ ] Looks right on a phone (375px) and a laptop (1280px), in light and
       dark mode.
 - [ ] With reduced motion on, nothing animates and nothing is hidden.

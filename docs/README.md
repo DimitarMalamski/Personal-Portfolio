@@ -7,7 +7,7 @@ collaborator or an AI agent.
 
 | Document | Answers | Change it when |
 |---|---|---|
-| [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) | How does it look and behave? Tokens, type, layout, components, motion, accessibility. | A visual rule or component changes. |
+| [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) | How does it look and behave? Tokens, type, layout, components, motion, accessibility. Shown live at `/system`. | A visual rule or component changes. |
 | [FACTS.md](FACTS.md) | What is true about Dimitar and his work? The only source for content. | Dimitar confirms a new or corrected fact. |
 | [CONTENT_STYLE.md](CONTENT_STYLE.md) | How is text written? Voice, statement labels, hand marks. | A writing rule changes. |
 | [WORKFLOW.md](WORKFLOW.md) | How do changes get made? Branches, commits, review, release. | The process changes. |
