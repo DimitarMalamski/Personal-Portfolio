@@ -94,7 +94,7 @@ white.
  body = notebook page (left-aligned, one column)
   §1 │ Definition 1.1. ...
   §2 │ Theorems   [ Figure: lemma graph ]   Theorem 2.1 ... Proof ... ∎
-  §3 │ Corollary
+  §3 │ Open problems
   §4 │ References
      ^ red margin line; section numbers and labels hang in the margin
 ```
@@ -114,7 +114,7 @@ Content lives in data files, never inside components:
 
 | File | Holds |
 |---|---|
-| `src/data/profile.ts` | Name, tagline, "Now" note, axioms, corollary, skills, personal side, references |
+| `src/data/profile.ts` | Name, tagline, "Now" note, axioms, open problems, skills, personal side, references |
 | `src/data/projects.ts` | Every project: theorem line, proof, summary, links, chart, what it builds on |
 | `src/data/drawing.ts` | The hero drawing's points (recorded on `/draw`, dev only) |
 
@@ -135,7 +135,7 @@ here in the same branch.
 | `NotebookColumn` | The page column with the red margin line. Every body section sits in one. |
 | `PaperSection` | A numbered section (§1–§4) with its title hanging in the margin. |
 | `StatementLabel` | "Definition 1.1.", "Theorem 2.3." in small caps, hanging in the margin on large screens. |
-| `Statement` | A labelled statement: label + body. |
+| `Statement` | A labelled statement: label + body. In §3 each problem or conjecture is followed by a one-line status: "Status" in small caps, then 15px `--graphite` text, upright. |
 | `Qed` | The ∎ that ends a proof or the page. |
 
 ### 5.2 Proofs (`components/Proof.tsx`)
@@ -168,7 +168,7 @@ At most one or two marks per statement. Marks are emphasis, not decoration.
 
 | Component | Use |
 |---|---|
-| `LemmaGraph` + `GraphHighlight` | §2's figure: axioms → lemmas/theorems → corollary. An arrow from A to B means "B builds on A". Hover or focus a node to light up everything it builds on. Phones get the same graph turned on its side. |
+| `LemmaGraph` + `GraphHighlight` | §2's figure, in time order: every result in order of its start date, left to right, with year labels underneath, ending with the open problems of §3. An arrow from A to B means B builds on A. Dashed means not happened yet. Hover or focus a node to light up everything it builds on. Phones get the same nodes as a list in time order, with the arrows as arcs on the left. The drawing itself is `ResultGraph` (same file), which `/system` shows with example nodes. |
 | `RoseCurve` (`rosePath`) | Each project's fingerprint, a rose curve r = cos(k/d · θ) picked from a fixed set of eight clearly different roses by a hash of its slug; if an older project already has that rose, the next free one is used, so no two projects share a flower. Only on the graph. |
 | `ProofChart` | Line chart in a proof: dashed reference series vs solid main series, drawn at real pixel width so labels stay 12px on phones, with a plain-language takeaway underneath. |
 | `.graph-paper` | Squared paper (20px squares). Only behind the hero and the graph. |
