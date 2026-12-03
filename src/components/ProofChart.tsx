@@ -17,7 +17,14 @@ const styles = [
 
 const pct = (v: number) => `${(v * 100).toFixed(1).replace(/\.0$/, "")}%`;
 
-export default function ProofChart({ chart }: { chart: ProjectChart }) {
+export default function ProofChart({
+  chart,
+  number = "2",
+}: {
+  chart: ProjectChart;
+  /** The figure number in the caption. */
+  number?: string;
+}) {
   const boxRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<number | null>(null);
   // The SVG is drawn at its real pixel width, so text stays 12px on phones.
@@ -71,15 +78,10 @@ export default function ProofChart({ chart }: { chart: ProjectChart }) {
         <svg
           viewBox={`0 0 ${W} ${H}`}
           className="tabular block w-full"
-          role="img"
-          aria-label={`${chart.title}. ${chart.series
-            .map(
-              (s) =>
-                `${s.name}: ${s.values
-                  .map((v, i) => `${chart.steps[i]} ${pct(v)}`)
-                  .join(", ")}`,
-            )
-            .join(". ")}.`}
+          // A group, not one image: each step below is its own focusable
+          // point with a label, which an image role would hide.
+          role="group"
+          aria-label={chart.title}
           onMouseLeave={() => setActive(null)}
         >
           {/* Grid and y-axis labels */}
@@ -208,6 +210,7 @@ export default function ProofChart({ chart }: { chart: ProjectChart }) {
               height={PH}
               fill="transparent"
               tabIndex={0}
+              role="img"
               aria-label={`${step}: ${chart.series
                 .map((s) => `${s.name} ${pct(s.values[i])}`)
                 .join(", ")}`}
@@ -221,7 +224,7 @@ export default function ProofChart({ chart }: { chart: ProjectChart }) {
       </div>
 
       <figcaption className="mt-3 text-[0.9375rem]">
-        <span className="font-bold">Figure 2.</span> {chart.title}.{" "}
+        <span className="font-bold">Figure {number}.</span> {chart.title}.{" "}
         <span className="text-graphite">{chart.caption}</span> {chart.takeaway}
       </figcaption>
 
