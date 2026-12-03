@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Qed } from "@/components/Paper";
 import ProofChart from "@/components/ProofChart";
 import Marked from "@/components/Marked";
-import { axioms, corollary } from "@/data/profile";
+import { axioms, numberedOpenProblems } from "@/data/profile";
 import { numberedProjects, type NumberedProject } from "@/data/projects";
 
 /*
@@ -72,9 +72,15 @@ export function UsedIn({ slug }: { slug: string }) {
   const items: Citation[] = numberedProjects
     .filter((p) => p.uses.includes(slug))
     .map((p) => citable.get(p.slug)!);
-  if (corollary.uses.includes(slug)) {
-    items.push({ label: "Corollary 3.1", title: "what's next", href: "/#corollary" });
-  }
+  numberedOpenProblems
+    .filter((p) => p.uses.includes(slug))
+    .forEach((p) =>
+      items.push({
+        label: `${p.kind} ${p.number}`,
+        title: p.name,
+        href: "/#open-problems",
+      }),
+    );
   return <CitationList lead="Used in" items={items} />;
 }
 

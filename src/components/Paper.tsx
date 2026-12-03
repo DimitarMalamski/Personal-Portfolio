@@ -1,6 +1,6 @@
 /*
  * Building blocks for the "math paper" layout: numbered sections and
- * statements (Definition, Theorem, Corollary, …) in LaTeX style.
+ * statements (Definition, Theorem, Problem, …) in LaTeX style.
  */
 
 /**
@@ -111,7 +111,7 @@ export function StatementLabel({
 }
 
 type StatementProps = LabelProps & {
-  /** Theorems and corollaries are set in italics, as in LaTeX. */
+  /** Theorems and conjectures are set in italics, as in LaTeX. */
   italic?: boolean;
   /** Put block content (lists) below the label instead of inline. */
   block?: boolean;

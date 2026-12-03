@@ -2,7 +2,7 @@ import Hero from "@/components/Hero";
 import Footer from "@/components/Footer";
 import Definition from "@/sections/Definition";
 import Theorems from "@/sections/Theorems";
-import Corollary from "@/sections/Corollary";
+import OpenProblems from "@/sections/OpenProblems";
 import References from "@/sections/References";
 import { profile, references, skills } from "@/data/profile";
 
@@ -46,7 +46,7 @@ export default function Home() {
         <Hero />
         <Definition />
         <Theorems />
-        <Corollary />
+        <OpenProblems />
         <References />
       </main>
       <Footer />

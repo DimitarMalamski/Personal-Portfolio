@@ -10,7 +10,7 @@ import ThemeToggle from "@/components/ThemeToggle";
 const links = [
   { id: "definition", number: 1, label: "Definition" },
   { id: "projects", number: 2, label: "Theorems" },
-  { id: "corollary", number: 3, label: "Corollary" },
+  { id: "open-problems", number: 3, label: "Open problems" },
   { id: "references", number: 4, label: "References" },
 ];
 

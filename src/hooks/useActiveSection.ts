@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 const SECTION_IDS = [
   "definition",
   "projects",
-  "corollary",
+  "open-problems",
   "references",
 ] as const;
 
