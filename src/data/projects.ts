@@ -7,9 +7,9 @@
  * Hand marks in the text (see components/Marked.tsx): ==highlight==,
  * ((circle)), ~~strike-through~~ and __underline__.
  *
- * Theorem lines are drafts for Dimitar to edit. So are the `uses` links
- * (what each project builds on): they are Claude's reading of the verified
- * facts and need Dimitar's confirmation before going live.
+ * Theorem lines are drafts for Dimitar to edit. The `uses` links say where
+ * each project came from (FACTS.md, "Where each project came from"): a
+ * school, never another project.
  */
 
 export type ProjectLink = {
@@ -48,9 +48,9 @@ export type Project = {
   featured: boolean;
   /** Low-key projects are shown smaller and listed last, as lemmas. */
   lowKey?: boolean;
-  /** Name for the graph when the title is over 18 characters (at most 14). */
+  /** Name for the graph when the title is over 18 characters; must fit a box. */
   short: string;
-  /** What this result builds on: project slugs or axiom ids (DRAFT). */
+  /** Where this project came from: axiom ids, or none. */
   uses: string[];
   /** Start as a decimal year (2025.67 = September 2025), for ordering. */
   start: number;
@@ -87,7 +87,7 @@ export const projects: Project[] = [
   {
     slug: "eventflow",
     short: "Eventflow",
-    uses: ["softuni", "fontys"],
+    uses: ["fontys"],
     title: "Eventflow",
     category: "Individual project in my second semester at Fontys",
     period: "Feb – Jun 2025",
@@ -111,7 +111,7 @@ export const projects: Project[] = [
   {
     slug: "careerpath",
     short: "CareerPath",
-    uses: ["eventflow"],
+    uses: ["fontys"],
     title: "CareerPath",
     category: "Solo project",
     period: "Sep 2025 – Feb 2026",
@@ -171,7 +171,7 @@ export const projects: Project[] = [
   {
     slug: "dropout-predictor",
     short: "Dropout Predictor",
-    uses: ["math-school"],
+    uses: ["fontys"],
     title: "Student Dropout Predictor",
     category: "Machine learning project",
     period: "Feb – Apr 2026",
@@ -192,7 +192,7 @@ export const projects: Project[] = [
   {
     slug: "runway",
     short: "Runway",
-    uses: ["dropout-predictor"],
+    uses: ["fontys"],
     title: "Runway AI Stylist",
     category: "Machine learning project, live online",
     period: "Apr – Jun 2026",
@@ -235,7 +235,7 @@ export const projects: Project[] = [
   {
     slug: "nanko",
     short: "Nanko",
-    uses: ["careerpath", "sofft-dashboard"],
+    uses: [],
     title: "Nanko",
     category: "Volunteer work for an early-stage startup",
     period: "Jun – Aug 2026",
@@ -256,7 +256,7 @@ export const projects: Project[] = [
   {
     slug: "keenfinity",
     short: "Keenfinity",
-    uses: ["runway", "nanko"],
+    uses: ["fontys"],
     title: "AI log diagnostics",
     category: "Internship at Keenfinity Group (Inspiring Audio)",
     period: "Sep 2026 – Feb 2027",

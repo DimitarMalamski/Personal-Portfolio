@@ -58,17 +58,18 @@ function CitationList({ lead, items }: { lead: string; items: Citation[] }) {
   );
 }
 
-export function BuildsOn({ uses }: { uses: string[] }) {
+/** Where a project came from: "From Axiom A.3 (Fontys ICT)." */
+export function CameFrom({ uses }: { uses: string[] }) {
   return (
     <CitationList
-      lead="Builds on"
+      lead="From"
       items={uses.flatMap((id) => citable.get(id) ?? [])}
     />
   );
 }
 
-/** The results that build on this one, the other direction of the graph. */
-export function UsedIn({ slug }: { slug: string }) {
+/** What this result leads to, the other direction of the graph. */
+export function LeadsTo({ slug }: { slug: string }) {
   const items: Citation[] = numberedProjects
     .filter((p) => p.uses.includes(slug))
     .map((p) => citable.get(p.slug)!);
@@ -81,7 +82,7 @@ export function UsedIn({ slug }: { slug: string }) {
         href: "/#open-problems",
       }),
     );
-  return <CitationList lead="Used in" items={items} />;
+  return <CitationList lead="Leads to" items={items} />;
 }
 
 const linkText = { github: "Source code", live: "Live demo" };

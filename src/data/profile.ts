@@ -21,16 +21,18 @@ export const now = [
 ];
 
 /**
- * The starting points the projects build on, shown as axioms in the §2
- * figure. Their ids are what projects list in `uses`. `start` (a decimal
+ * The starting points the projects came from, shown as axioms in the §2
+ * figure. Their ids are what projects list in `uses`; an axiom's own `uses`
+ * says where it came from (high school led to Fontys). `start` (a decimal
  * year) only orders them in the figure; `period` is read out with each node.
  */
 export const axioms = [
   {
-    id: "math-school",
+    id: "high-school",
     number: "A.1",
-    label: "Mathematics high school",
-    short: "Math school",
+    label: "High school",
+    short: "High school",
+    uses: [] as string[],
     start: 2019,
     period: "2019 – 2024",
     detail: "“Academic Sergey Pavlovich Korolyov”, Blagoevgrad, 2019 – 2024",
@@ -40,6 +42,7 @@ export const axioms = [
     number: "A.2",
     label: "SoftUni",
     short: "SoftUni",
+    uses: [],
     start: 2021,
     // First diploma April 2024; after a break, the second in October 2026.
     period: "2021 – 2024, then 2026",
@@ -51,6 +54,7 @@ export const axioms = [
     number: "A.3",
     label: "Fontys ICT",
     short: "Fontys",
+    uses: ["high-school"],
     // September 2024.
     start: 2024.67,
     period: "since Sep 2024",
@@ -71,7 +75,7 @@ export type OpenProblem = {
   when: string;
   /** Expected date as a decimal year, for ordering; none if it is only a plan. */
   start?: number;
-  /** What it builds on, for the §2 graph (DRAFT, like `uses` in projects). */
+  /** What it comes from, for the arrows in the §2 graph. */
   uses: string[];
 };
 

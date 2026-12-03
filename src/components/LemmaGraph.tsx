@@ -4,9 +4,10 @@ import { rosePath } from "@/components/RoseCurve";
 import GraphHighlight from "@/components/GraphHighlight";
 
 /*
- * §2's figure: what led to what, in time order. Axioms (where I started)
- * feed lemmas and theorems (projects), which feed the open problems of §3.
- * An arrow from A to B means "B builds on A", like a proof citing a lemma.
+ * §2's figure: where each result came from, in time order. An arrow from A
+ * to B means "B came from A": high school led to Fontys, each project came
+ * from SoftUni or Fontys (Nanko stands alone), and the internship leads to
+ * the open problems of §3. No project comes from another project.
  *
  * Wide screens: every result gets its own slot, left to right in order of
  * its start date (order, not scale), with the years underneath. Results
@@ -40,17 +41,20 @@ export type GraphNode = {
 };
 
 /** Row of each node on wide screens (0 = top). */
+// Fontys sits in the middle lane so its arrows fan out above and below:
+// the nearer a result, the farther its lane from Fontys, so no two arrows
+// cross. Checked by trying every lane: four lanes cannot do it.
 const LANES: Record<string, number> = {
-  "math-school": 0,
-  softuni: 1,
-  "blooms-and-bakes-boutique": 2,
-  fontys: 3,
-  eventflow: 1,
-  careerpath: 2,
-  "sofft-dashboard": 3,
-  "dropout-predictor": 0,
-  runway: 1,
-  nanko: 2,
+  "high-school": 2,
+  softuni: 0,
+  "blooms-and-bakes-boutique": 1,
+  fontys: 2,
+  eventflow: 4,
+  careerpath: 0,
+  "sofft-dashboard": 1,
+  "dropout-predictor": 3,
+  runway: 2,
+  nanko: 4,
   keenfinity: 1,
   graduation: 2,
   masters: 3,
@@ -67,7 +71,7 @@ function buildNodes(projects: NumberedProject[]): GraphNode[] {
       number: a.number,
       title: a.short,
       href: "#definition",
-      uses: [],
+      uses: a.uses,
       start: a.start,
       when: a.period,
     })),
@@ -141,8 +145,10 @@ type Layout = {
   width: number;
   height: number;
   box: (n: Placed) => { x: number; y: number; w: number; h: number };
-  /** Arrow from `a` to `b`, where `b` builds on `a`. */
+  /** Arrow from `a` to `b`, where `b` came from `a`. */
   edge: (a: Placed, b: Placed) => string;
+  /** Wide only: where the year axis runs. */
+  axisY?: number;
 };
 
 /* Wide: boxes 168 × 52, slots 104 apart, lanes 88 apart. */
@@ -162,6 +168,7 @@ function wideLayout(nodes: Placed[]): Layout {
     name: "wide",
     width: W.x0 * 2 + slots * W.step + W.w,
     height: axis + 28,
+    axisY: axis,
     box,
     edge: (from, to) => {
       const a = box(from);
@@ -248,14 +255,14 @@ function Graph({
   const marker = `lemma-arrow-${layout.name}`;
   const years = firstOfYear(nodes);
   const last = nodes[nodes.length - 1];
-  const axisY = layout.height - 28;
+  const axisY = layout.axisY ?? 0;
 
   return (
     <svg
       viewBox={`0 0 ${layout.width} ${layout.height}`}
       className={`lemma-graph lemma-graph-${layout.name} w-full ${className}`}
       role="group"
-      aria-label="What led to what, in time order: each link is a result with its dates and what it builds on"
+      aria-label="Where each result came from, in time order: each link is a result with its dates and where it came from"
     >
       <defs>
         {["", "-on"].map((suffix) => (
@@ -336,7 +343,10 @@ function Graph({
 
       {nodes.map((n) => {
         const { x, y, w, h } = layout.box(n);
-        const uses = n.uses.map((u) => label(byId.get(u)!));
+        const from = n.uses.map((u) => {
+          const source = byId.get(u)!;
+          return `${label(source)} (${source.title})`;
+        });
         const project = n.kind === "Lemma" || n.kind === "Theorem";
         const textX = x + (project ? (wide ? 36 : 30) : wide ? 12 : 10);
         const title = {
@@ -351,8 +361,7 @@ function Graph({
             data-uses={n.uses.join(" ")}
             className="lemma-node"
             aria-label={`${label(n)}: ${n.title}, ${n.when}${
-              uses.length ? `, builds on ${uses.join(" and ")}` : ""
-            }`}
+              from.length ? `, from ${from.join(" and ")}` : ""}`}
           >
             <rect
               x={x}
@@ -454,11 +463,11 @@ export default function LemmaGraph({
         className="wide-figure"
       />
       <figcaption className="mt-4 max-w-[38rem] text-[0.9375rem]">
-        <span className="font-bold">Figure 1.</span> What led to what, from
-        2019 to the open problems of §3, in order of start date (the spacing
-        is not to scale). An arrow from A to B means B builds on A, the way a
-        proof cites a lemma; dashed boxes are still open. Point at a result to
-        light up everything it builds on; select it to go to its statement.
+        <span className="font-bold">Figure 1.</span> Where each result came
+        from. Results run in order of start date, from 2019 to the open
+        problems of §3 (the spacing is not to scale). An arrow from A to B
+        means B came from A; dashed boxes are still open. Point at a result to light up where it
+        came from; select it to go to its statement.
       </figcaption>
     </figure>
   );

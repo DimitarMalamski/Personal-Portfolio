@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import Footer from "@/components/Footer";
 import { NotebookColumn } from "@/components/Paper";
 import { plainText } from "@/components/Marked";
-import { BuildsOn, ProofBody, UsedIn } from "@/components/Proof";
+import { CameFrom, LeadsTo, ProofBody } from "@/components/Proof";
 import { numberedProjects } from "@/data/projects";
 
 /*
@@ -73,8 +73,8 @@ export default async function ProofPage({ params }: Props) {
               <p className="text-[0.9375rem] text-graphite">
                 {p.category}, {p.period}.
               </p>
-              <BuildsOn uses={p.uses} />
-              <UsedIn slug={p.slug} />
+              <CameFrom uses={p.uses} />
+              <LeadsTo slug={p.slug} />
             </div>
 
             <div className="mt-6 max-w-[38rem]">

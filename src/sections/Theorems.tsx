@@ -3,7 +3,7 @@ import { PaperSection, StatementLabel } from "@/components/Paper";
 import LemmaGraph from "@/components/LemmaGraph";
 import MarginNote from "@/components/MarginNote";
 import Marked from "@/components/Marked";
-import { BuildsOn, ProjectLinks, ProofBody } from "@/components/Proof";
+import { CameFrom, ProjectLinks, ProofBody } from "@/components/Proof";
 import { numberedProjects, type NumberedProject } from "@/data/projects";
 
 function StatementHeader({ project: p }: { project: NumberedProject }) {
@@ -17,7 +17,7 @@ function StatementHeader({ project: p }: { project: NumberedProject }) {
       <p className="mt-1 text-[0.9375rem] text-graphite">
         {p.category}, {p.period}.
       </p>
-      <BuildsOn uses={p.uses} />
+      <CameFrom uses={p.uses} />
     </>
   );
 }
@@ -80,7 +80,7 @@ export default function Theorems() {
       <p className="relative max-w-[38rem]">
         {/* Low enough that the arrow reaches Theorem 2.1 in the figure. */}
         <MarginNote arrow="down-left" className="top-18">
-          point at a box: it lights up everything it builds on
+          point at a box: it lights up where it came from
         </MarginNote>
         Each project is a theorem: a one-line lesson, with its full proof in
         the appendix. Smaller results are lemmas, proved right here.

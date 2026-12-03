@@ -64,7 +64,7 @@ const GRAPH: GraphNode[] = [
     number: "N.3",
     title: "A main result",
     href: "#figures",
-    uses: ["example-axiom", "example-lemma"],
+    uses: ["example-axiom"],
     start: 2003,
     when: "2003",
   },
@@ -317,7 +317,7 @@ export default function SystemPage() {
               <p>
                 The graph of results puts every result in order of its start
                 date, left to right, with the years underneath; the spacing
-                is order, not scale. An arrow from A to B means B builds on
+                is order, not scale. An arrow from A to B means B came from
                 A. Axioms are solid graphite, lemmas and theorems ink with
                 their fingerprint, and dashed boxes have not happened yet.
                 Phones get the same nodes as a list, with the arrows as arcs
@@ -327,7 +327,7 @@ export default function SystemPage() {
                 <ResultGraph nodes={GRAPH} lanes={GRAPH_LANES} />
                 <figcaption className="mt-3 text-[0.9375rem] text-graphite">
                   Figure N.2. A graph of results with one node of each kind.
-                  Point at one to light up everything it builds on.
+                  Point at one to light up where it came from.
                 </figcaption>
               </figure>
               <p>

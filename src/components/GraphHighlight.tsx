@@ -3,8 +3,8 @@
 import { useEffect, useRef } from "react";
 
 /*
- * Hovering over or focusing a node in the lemma graph lights up everything it
- * builds on (all its ancestors and the arrows between them) and dims the
+ * Hovering over or focusing a node in the lemma graph lights up where it
+ * came from (all its ancestors and the arrows between them) and dims the
  * rest. Without JavaScript the graph simply shows everything.
  */
 export default function GraphHighlight({
@@ -32,7 +32,7 @@ export default function GraphHighlight({
         target instanceof Element ? target.closest("[data-node]") : null;
       if (!node) return clear();
 
-      // Walk "builds on" links back to every ancestor.
+      // Walk the arrows back to every ancestor.
       const usesOf = new Map<string, string[]>();
       root.querySelectorAll("[data-node]").forEach((n) => {
         usesOf.set(
