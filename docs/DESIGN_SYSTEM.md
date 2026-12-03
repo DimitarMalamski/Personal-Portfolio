@@ -169,7 +169,7 @@ At most one or two marks per statement. Marks are emphasis, not decoration.
 | Component | Use |
 |---|---|
 | `LemmaGraph` + `GraphHighlight` | §2's figure: axioms → lemmas/theorems → corollary. An arrow from A to B means "B builds on A". Hover or focus a node to light up everything it builds on. Phones get the same graph turned on its side. |
-| `RoseCurve` (`rosePath`) | Each project's fingerprint, a rose curve r = cos(k/d · θ) from a hash of its name. Only on the graph. |
+| `RoseCurve` (`rosePath`) | Each project's fingerprint, a rose curve r = cos(k/d · θ) picked from a fixed set of eight clearly different roses by a hash of its slug; if an older project already has that rose, the next free one is used, so no two projects share a flower. Only on the graph. |
 | `ProofChart` | Line chart in a proof: dashed reference series vs solid main series, drawn at real pixel width so labels stay 12px on phones, with a plain-language takeaway underneath. |
 | `.graph-paper` | Squared paper (20px squares). Only behind the hero and the graph. |
 
