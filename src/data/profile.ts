@@ -41,7 +41,8 @@ export const axioms = [
     label: "SoftUni",
     short: "SoftUni",
     start: 2021,
-    period: "since 2021",
+    // First diploma April 2024; after a break, the second in October 2026.
+    period: "2021 – 2024, then 2026",
     detail:
       "Started alongside high school in 2021. Excellent 6.00 / 6.00.",
   },
