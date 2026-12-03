@@ -88,7 +88,7 @@ export const projects: Project[] = [
     uses: ["eventflow"],
     title: "CareerPath",
     category: "Solo project",
-    period: "Sep 2025 – Jan 2026",
+    period: "Sep 2025 – Feb 2026",
     theorem: "A solo project can run like a team’s.",
     proof: [
       "A full-stack job platform I built alone, with hexagonal architecture and AI job matching through OpenAI.",
@@ -123,7 +123,7 @@ export const projects: Project[] = [
     uses: ["fontys"],
     title: "SOFFT Dashboard",
     category: "Team project for the client BAS World",
-    period: "Sep 2025 – Jan 2026",
+    period: "Sep 2025 – Feb 2026",
     theorem: "Six people, one dashboard.",
     proof: [
       "A sales analytics dashboard for the client BAS World.",
