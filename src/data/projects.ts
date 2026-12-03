@@ -90,7 +90,7 @@ export const projects: Project[] = [
     uses: ["softuni", "fontys"],
     title: "Eventflow",
     category: "Individual project in my second semester at Fontys",
-    period: "2025",
+    period: "Feb – Jun 2025",
     theorem: "Structure first, features second.",
     proof: [
       "A calendar web app for national holidays, personal and shared events, reminders and invitations.",
