@@ -211,7 +211,7 @@ export const projects: Project[] = [
     short: "Nanko",
     uses: ["careerpath", "sofft-dashboard"],
     title: "Nanko",
-    category: "Freelance work for an early-stage startup",
+    category: "Volunteer work for an early-stage startup",
     period: "Jun – Aug 2026",
     theorem: "Security belongs on the server.",
     proof: [
