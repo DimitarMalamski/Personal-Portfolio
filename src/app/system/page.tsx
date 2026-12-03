@@ -206,7 +206,8 @@ export default function SystemPage() {
                 share one.
               </p>
               <figure>
-                <div className="flex flex-wrap gap-6">
+                {/* Four per row from tablets up, so the rows come out even. */}
+                <div className="flex flex-wrap gap-6 sm:grid sm:w-fit sm:grid-cols-4">
                   {projects.map((p) => (
                     <div key={p.slug} className="flex flex-col items-center gap-2">
                       <svg
