@@ -28,6 +28,11 @@ interview.**
   may only appear if the change says it is a draft for Dimitar to approve.
 - **Does it overstate?** Titles, team roles ("led", "built" vs "helped"),
   numbers without context, anything on the "Never on the site" list.
+- **Can it be misread?** Read short labels the way a stranger would, next
+  to what sits beside them or points at them (graph boxes, arrows, menu
+  items). A true label can still say something false in context: "Math
+  school → Dropout" reads as if Dimitar dropped out, when "Dropout" was a
+  project name. Look at the screenshots too, not only the source.
 - **Is anything confidential?** Internal Keenfinity names, data or code.
 - **Style** (CONTENT_STYLE.md): plain words in full sentences, the paper
   vocabulary used correctly, no meta text about the page itself, no
