@@ -6,7 +6,7 @@ is approved when Dimitar says so; the date goes in its status line.
 
 | # | Change | Status |
 |---|---|---|
-| [0001](0001-open-problems-and-time-ordered-graph.md) | §3 becomes Open problems; the lemma graph is ordered by time | draft |
+| [0001](0001-open-problems-and-time-ordered-graph.md) | §3 becomes Open problems; the lemma graph is ordered by time | approved |
 
 ## Template
 

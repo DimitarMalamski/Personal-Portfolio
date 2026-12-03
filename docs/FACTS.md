@@ -36,6 +36,7 @@ for Dimitar to approve).
 | Fact | Status |
 |---|---|
 | Software Engineering Intern at Keenfinity Group (Inspiring Audio), Eindhoven, September 2026 – February 2027 | confirmed |
+| The Keenfinity internship counts toward the Fontys Bachelor of ICT (confirmed by Dimitar, December 2026) | confirmed |
 | Learning Dutch (A2) | confirmed |
 | Member of the IT committee of PROXY (Fontys ICT international student association) since July 2026 | confirmed |
 

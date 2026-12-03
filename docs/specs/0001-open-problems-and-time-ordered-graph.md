@@ -1,6 +1,7 @@
 # 0001. Open problems, and the lemma graph in time order
 
-- **Status:** draft
+- **Status:** approved (December 2026). Decisions: 1 (a) Keenfinity, 2 wording
+  as written, 3 (a) the time-ordered list on phones
 - **Pages:** home page: navbar, §2 (Figure 1, the lemma graph), §3 (was
   "Corollary", becomes "Open problems"); the proof page of any project that
   an open problem builds on ("Used in" line)
