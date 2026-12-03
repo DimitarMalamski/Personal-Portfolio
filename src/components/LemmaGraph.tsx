@@ -210,6 +210,15 @@ function wideLayout(nodes: Placed[]): Layout {
   const axis = W.y0 + lanes * W.lane + W.h + 20;
   // Years under the axis, then the braces and their two-line labels.
   const below = groupsOf(nodes).some((g) => g.brace) ? 74 : 28;
+  // Arrows out of each node, to spread the ones that leave the same box.
+  const outOf = (n: Placed) => nodes.filter((m) => m.uses.includes(n.id));
+  const side = (a: Placed, b: Placed) => Math.sign(b.lane - a.lane);
+  // A target that starts within 60 units of A's right edge, above or below
+  // it, is reached by a quarter-curve out of A's top or bottom edge.
+  const close = (a: Placed, b: Placed) =>
+    Math.abs(b.slot - a.slot) >= 2 &&
+    side(a, b) !== 0 &&
+    box(b).x - (box(a).x + W.w) < 60;
   return {
     name: "wide",
     width: W.x0 * 2 + slots * W.step + W.w,
@@ -219,12 +228,29 @@ function wideLayout(nodes: Placed[]): Layout {
     edge: (from, to) => {
       const a = box(from);
       const b = box(to);
+      const s = side(from, to);
+      const y2 = b.y + b.h / 2;
+      if (close(from, to)) {
+        // The farther its lane, the farther left it leaves, so these never
+        // cross: 12 units in from the corner, then 16 more for each.
+        const k = outOf(from)
+          .filter((m) => close(from, m) && side(from, m) === s)
+          .filter((m) => Math.abs(m.lane - from.lane) < Math.abs(to.lane - from.lane))
+          .length;
+        const x = a.x + a.w - 12 - 16 * k;
+        const y1 = s < 0 ? a.y : a.y + a.h;
+        return `M${x} ${y1} C${x} ${y2} ${x} ${y2} ${b.x - 4} ${y2}`;
+      }
       if (Math.abs(to.slot - from.slot) >= 2) {
-        // An S-curve from the right edge of A to the left edge of B.
+        // An S-curve from the right edge of A to the left edge of B. When
+        // several leave A's right edge, those going up start a little
+        // higher and those going down a little lower.
+        const fan = outOf(from).filter(
+          (m) => Math.abs(m.slot - from.slot) >= 2 && !close(from, m),
+        );
         const x1 = a.x + a.w;
-        const y1 = a.y + a.h / 2;
+        const y1 = a.y + a.h / 2 + (fan.length > 1 ? 10 * s : 0);
         const x2 = b.x - 4;
-        const y2 = b.y + b.h / 2;
         const mid = (x1 + x2) / 2;
         return `M${x1} ${y1} C${mid} ${y1} ${mid} ${y2} ${x2} ${y2}`;
       }
