@@ -201,8 +201,9 @@ export default function SystemPage() {
 
             <Part id="figures" number="N.6" title="Figures">
               <p>
-                Each project has a fingerprint: a rose curve whose petals come
-                from its name, so it always gets the same flower.
+                Each project has a fingerprint: a rose curve picked from its
+                name, so it always gets the same flower and no two projects
+                share one.
               </p>
               <figure>
                 <div className="flex flex-wrap gap-6">
