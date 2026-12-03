@@ -31,6 +31,26 @@ for Dimitar to approve).
 | Plans a master's, possibly at TU Delft (embedded systems or computer science). Not certain, so present it as a plan, not a fact. | confirmed |
 | Self-studies calculus to prepare for the TU Delft bridging programme | confirmed |
 
+### Fontys semesters (confirmed by Dimitar, December 2026)
+
+| Semester | Dates | Projects on the site |
+|---|---|---|
+| 1 | Sep 2024 – Feb 2025 | none |
+| 2, Software | Feb – Jun 2025 | Eventflow |
+| 3, Full-Stack | Sep 2025 – Feb 2026 | CareerPath, SOFFT Dashboard |
+| 4, Machine Learning | Feb – Jun 2026 | Student Dropout Predictor, Runway AI Stylist |
+| 5, Internship | Sep 2026 – Feb 2027 | Keenfinity |
+
+### Where each project came from (confirmed by Dimitar, December 2026)
+
+- No project came from high school.
+- SoftUni ran alongside high school; Blooms & Bakes Boutique is its one
+  project on the site.
+- Every other project is from Fontys, except Nanko, which was volunteer
+  work on its own.
+- The graph's arrows show only this: where each project came from. No
+  project builds on another project. High school leads to Fontys.
+
 ## Now
 
 | Fact | Status |
@@ -151,8 +171,6 @@ CI/CD. *(confirmed)*
 ## Drafts awaiting approval
 
 - The one-line theorem for each project (`theorem` in `projects.ts`).
-- The "builds on" links between projects in the lemma graph (`uses` in
-  `projects.ts`).
 
 ## Known differences between the code and these facts
 

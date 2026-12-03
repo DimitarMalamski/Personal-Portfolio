@@ -307,6 +307,38 @@ pages, visual). The home-page visual baselines change on purpose: update
 them with the `update-baselines` label (CHECKS.md). A search of `src/` for
 "corollary" finds nothing.
 
+## Amendment 1: arrows show where each project came from (December 2026)
+
+Dimitar reviewed the built graph. The "builds on" arrows between projects
+were guesses and read wrongly (for example, "Math school → Dropout" read
+as if he dropped out). Decided with him; facts are in FACTS.md ("Fontys
+semesters" and "Where each project came from"). This replaces the arrows
+and lanes in the Design section; everything else stands.
+
+- **Axiom A.1 is "High school"** (2019 – 2024), not "Math school". Its only
+  arrow goes to Fontys (A.3).
+- **SoftUni (A.2) → Blooms & Bakes only.**
+- **Fontys (A.3) → each Fontys project:** Eventflow, CareerPath, SOFFT
+  Dashboard, Dropout Predictor, Runway AI Stylist, Keenfinity.
+- **Nanko** stands on its own at its date (Jun 2026), with no arrow into it.
+- **No arrows between projects.** Keenfinity → Problem 3.1 → Conjecture 3.2
+  stay as approved (dashed).
+- **Semester braces.** Under the year axis, a curly brace (thin `--graphite`
+  hairline, like a brace in a proof) spans the projects of each Fontys
+  semester, labelled in small text: "Semester 2 · Software", "Semester 3 ·
+  Full-Stack", "Semester 4 · Machine Learning", "Semester 5 · Internship".
+  Semester 1 has no project and gets no brace. Hidden from screen readers;
+  instead each Fontys project's label names its semester ("…, Semester 3,
+  Full-Stack"). On phones, the semester appears in the year gutter or as a
+  small label beside the first project of that semester; no braces needed.
+- **Words that change:** the figure caption and the §2 margin note say the
+  arrows show where each result came from, not what it builds on. The
+  "Builds on …" line under each project and the "Used in" lines follow the
+  new links.
+- Lanes may be re-planned for the new arrows; the rules stay: time order
+  left to right, no crossing arrows on the wide graph, no arrow through a
+  box, Conjecture 3.2 last.
+
 ## Decisions for Dimitar
 
 1. **What does Problem 3.1 (graduation) build on in the graph?**
