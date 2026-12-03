@@ -1,5 +1,5 @@
 /*
- * Personal facts, all from the verified list in the redesign brief.
+ * Personal facts. Every one must be listed in docs/FACTS.md.
  * Ask Dimitar before adding anything new here.
  */
 

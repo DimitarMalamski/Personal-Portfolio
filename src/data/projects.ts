@@ -1,6 +1,6 @@
 /*
- * Every fact here comes from the verified list in the redesign brief
- * (notes/redesign-2026/BRIEF.md) or, for the Runway chart, from the
+ * Every fact here must be listed in docs/FACTS.md (originally the verified
+ * list in notes/redesign-2026/BRIEF.md) or, for the Runway chart, from the
  * project's own development_summary.md. Eventflow is the exception: its text
  * is carried over from the previous version of this site.
  *

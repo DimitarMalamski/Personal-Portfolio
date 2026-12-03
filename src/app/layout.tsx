@@ -4,7 +4,7 @@ import { Caveat, STIX_Two_Text } from "next/font/google";
 import InkReveal from "@/components/InkReveal";
 import "./globals.css";
 
-// The main typeface: a serif with a LaTeX feel (see docs/design-plan.md).
+// The main typeface: a serif with a LaTeX feel (see docs/DESIGN_SYSTEM.md §2).
 const stix = STIX_Two_Text({
   variable: "--font-stix",
   subsets: ["latin"],

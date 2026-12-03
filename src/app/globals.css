@@ -3,7 +3,7 @@
 @source "../";
 
 /*
- * Design tokens (see docs/design-plan.md). Light is a school math notebook,
+ * Design tokens (see docs/DESIGN_SYSTEM.md §2). Light is a school math notebook,
  * dark is a classroom blackboard. Every text colour passes WCAG AA (>= 4.5:1)
  * on --paper; the chart pair passes the dataviz palette validator per mode.
  */
