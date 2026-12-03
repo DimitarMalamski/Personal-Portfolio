@@ -71,7 +71,7 @@ export const projects: Project[] = [
       "It completed my ==first diploma==, Software Engineer with C#.",
     ],
     summary:
-      "My SoftUni graduation project: a C# / ASP.NET web application that completed my first diploma.",
+      "My SoftUni graduation project, a C# / ASP.NET web application. It completed my first diploma.",
     tech: ["C#", "ASP.NET"],
     links: [
       {
