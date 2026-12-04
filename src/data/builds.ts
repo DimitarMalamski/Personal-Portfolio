@@ -1,0 +1,326 @@
+/*
+ * What each project page shows besides its proof: screenshots and a diagram
+ * of how the project is built (BuildDiagram). Every part and label comes
+ * from docs/FACTS.md; labels read from a project's own code are listed
+ * there as "sourced", with the file they came from.
+ *
+ * Diagram coordinates are in the SVG's own units (the viewBox), so the
+ * drawing scales with the page. An edge from A to B means A uses B (a
+ * project reference, a call, a dependency).
+ */
+
+export type Screenshot = {
+  src: string;
+  /** The page it shows, for the alt text: "Screenshot of <page> in <project>". */
+  page: string;
+  width: number;
+  height: number;
+  /** Light text on a dark page: invert it so its text becomes ink. */
+  dark?: boolean;
+};
+
+export type DiagramNode = {
+  id: string;
+  label: string;
+  sub?: string;
+  /** Top left corner and size, in viewBox units. */
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  /** Outside the project (a database, a service, a user): dashed pencil. */
+  outside?: boolean;
+  /** Built by the team, not by Dimitar: solid pencil instead of pen. */
+  team?: boolean;
+  /** Drawn as a hexagon inside its box (the domain of a hexagonal app). */
+  hex?: boolean;
+};
+
+export type DiagramEdge = {
+  from: string;
+  to: string;
+  /** A control point to bend the line around a box in its way. */
+  via?: [number, number];
+  /** A plain line without an arrowhead ("part of"). */
+  plain?: boolean;
+};
+
+export type Diagram = {
+  width: number;
+  height: number;
+  nodes: DiagramNode[];
+  edges: DiagramEdge[];
+  /** Background outlines (the rings of a hexagonal architecture). */
+  rings?: { points: string; dashed?: boolean; label: string; lx: number; ly: number }[];
+  /** "Figure n. How it is built." comes first, then this. */
+  caption: string;
+};
+
+export type Build = {
+  /** The first is the lead screenshot; the rest form the gallery. */
+  shots?: Screenshot[];
+  leadCaption?: string;
+  galleryCaption?: string;
+  diagram?: Diagram;
+  /** A figure of its own after the diagram (see ProjectFigures). */
+  extra?: "test-pyramid" | "dropout-numbers";
+};
+
+/** A regular hexagon-ish outline centred on (cx, cy). */
+function hexagon(cx: number, cy: number, rx: number, ry: number) {
+  const h = ry / 2;
+  return [
+    [cx, cy - ry],
+    [cx + rx, cy - h],
+    [cx + rx, cy + h],
+    [cx, cy + ry],
+    [cx - rx, cy + h],
+    [cx - rx, cy - h],
+  ]
+    .map((p) => p.join(","))
+    .join(" ");
+}
+
+export const builds: Record<string, Build> = {
+  careerpath: {
+    shots: [
+      { src: "/projects/careerpath/jobspage-1.webp", page: "the jobs page", width: 1600, height: 701 },
+      { src: "/projects/careerpath/homepage-1.webp", page: "the home page", width: 1600, height: 698 },
+      { src: "/projects/careerpath/dashboardpage-1.webp", page: "the dashboard", width: 1600, height: 699 },
+      { src: "/projects/careerpath/profilepage-1.webp", page: "the profile page", width: 1600, height: 700 },
+    ],
+    leadCaption: "The jobs page of the working app.",
+    galleryCaption: "The home page, the dashboard and the profile page.",
+    diagram: {
+      width: 1000,
+      height: 560,
+      rings: [
+        { points: hexagon(500, 280, 270, 260), label: "adapters", lx: 500, ly: 52 },
+        { points: hexagon(500, 280, 175, 175), dashed: true, label: "application", lx: 500, ly: 140 },
+      ],
+      nodes: [
+        { id: "ui", label: "Angular frontend", sub: "in the browser", x: 0, y: 70, w: 180, h: 56, outside: true },
+        { id: "api", label: "REST API", sub: "Job, Profile controllers", x: 140, y: 205, w: 205, h: 56 },
+        { id: "jwt", label: "JWT security", sub: "a filter on each request", x: 140, y: 375, w: 205, h: 56 },
+        { id: "svc", label: "Application services", sub: "6 services", x: 398, y: 372, w: 204, h: 54 },
+        { id: "dom", label: "Domain", sub: "model and 5 ports", x: 410, y: 195, w: 180, h: 150, hex: true },
+        { id: "jpa", label: "JPA adapters", sub: "3 repository adapters", x: 660, y: 165, w: 180, h: 56 },
+        { id: "ai", label: "AI adapter", sub: "job matching", x: 660, y: 325, w: 180, h: 56 },
+        { id: "ws", label: "WebSocket", sub: "new jobs, live", x: 560, y: 470, w: 170, h: 56 },
+        { id: "db", label: "PostgreSQL", sub: "database", x: 830, y: 40, w: 160, h: 56, outside: true },
+        { id: "oa", label: "OpenAI", sub: "API", x: 830, y: 470, w: 160, h: 56, outside: true },
+      ],
+      edges: [
+        { from: "ui", to: "api" },
+        { from: "api", to: "svc" },
+        { from: "jwt", to: "dom" },
+        { from: "svc", to: "dom" },
+        { from: "svc", to: "ws" },
+        { from: "jpa", to: "dom" },
+        { from: "jpa", to: "db" },
+        { from: "ai", to: "dom" },
+        { from: "ai", to: "oa" },
+      ],
+      caption:
+        "Hexagonal architecture: the domain sits in the middle and knows nothing about the database, the web or OpenAI. The adapters plug into its five ports, so the arrows point inwards.",
+    },
+    extra: "test-pyramid",
+  },
+
+  eventflow: {
+    shots: [
+      { src: "/projects/eventflow/calendar.webp", page: "the calendar", width: 1600, height: 753 },
+      { src: "/projects/eventflow/index.webp", page: "the start page", width: 1600, height: 750 },
+      { src: "/projects/eventflow/personal-calendar.webp", page: "the personal calendar", width: 1600, height: 752 },
+      { src: "/projects/eventflow/create-event.webp", page: "the new event form", width: 1600, height: 753 },
+      { src: "/projects/eventflow/inbox.webp", page: "the inbox", width: 1600, height: 753 },
+      { src: "/projects/eventflow/reminders.webp", page: "the reminders", width: 1600, height: 755 },
+    ],
+    leadCaption: "The calendar.",
+    galleryCaption:
+      "The start page, the personal calendar, the new event form, the inbox and the reminders.",
+    diagram: {
+      width: 1000,
+      height: 450,
+      nodes: [
+        { id: "web", label: "Eventflow", sub: "ASP.NET MVC web app", x: 15, y: 62, w: 180, h: 56 },
+        { id: "tests", label: "Tests", sub: "MSTest and Moq", x: 15, y: 302, w: 180, h: 56 },
+        { id: "vm", label: "ViewModels", x: 315, y: 2, w: 170, h: 56 },
+        { id: "app", label: "Application", x: 315, y: 222, w: 170, h: 56 },
+        { id: "infra", label: "Infrastructure", sub: "data access", x: 315, y: 382, w: 170, h: 56 },
+        { id: "dto", label: "DTOs", x: 635, y: 82, w: 170, h: 56 },
+        { id: "dom", label: "Domain", sub: "references nothing", x: 635, y: 302, w: 170, h: 56 },
+        { id: "sql", label: "SQL Server", sub: "via SqlClient", x: 830, y: 382, w: 160, h: 56, outside: true },
+      ],
+      edges: [
+        { from: "web", to: "vm" },
+        { from: "web", to: "app" },
+        { from: "web", to: "infra" },
+        { from: "web", to: "dto" },
+        { from: "web", to: "dom", via: [420, 150] },
+        { from: "tests", to: "vm" },
+        { from: "tests", to: "app" },
+        { from: "tests", to: "dto", via: [400, 175] },
+        { from: "tests", to: "dom" },
+        { from: "app", to: "dto" },
+        { from: "app", to: "dom" },
+        { from: "infra", to: "dto" },
+        { from: "infra", to: "dom" },
+        { from: "infra", to: "sql" },
+      ],
+      caption:
+        "The solution’s seven projects and the references between them, read from their project files. The Domain, the DTOs and the ViewModels depend on nothing; the web app depends on all the rest.",
+    },
+  },
+
+  runway: {
+    shots: [
+      { src: "/plates/runway.webp", page: "the live site", width: 960, height: 720, dark: true },
+    ],
+    leadCaption: "The live site.",
+    diagram: {
+      width: 1000,
+      height: 380,
+      nodes: [
+        { id: "you", label: "Visitor", sub: "uploads a garment", x: 10, y: 22, w: 180, h: 56, outside: true },
+        { id: "web", label: "Next.js frontend", sub: "on Vercel", x: 280, y: 22, w: 180, h: 56 },
+        { id: "api", label: "FastAPI backend", sub: "on Hugging Face", x: 560, y: 22, w: 180, h: 56 },
+        { id: "clip", label: "CLIP check", sub: "a garment it knows?", x: 800, y: 150, w: 180, h: 56 },
+        { id: "type", label: "Garment type", sub: "ResNet34", x: 540, y: 120, w: 170, h: 56 },
+        { id: "style", label: "Style", sub: "MobileNetV3", x: 540, y: 220, w: 170, h: 56 },
+        { id: "rec", label: "Recommender", sub: "style filter, CLIP ranking", x: 250, y: 170, w: 220, h: 56 },
+        { id: "cat", label: "Catalogue", sub: "CLIP embeddings", x: 270, y: 310, w: 180, h: 56 },
+        { id: "out", label: "Outfit suggestions", x: 10, y: 170, w: 180, h: 56 },
+      ],
+      edges: [
+        { from: "you", to: "web" },
+        { from: "web", to: "api" },
+        { from: "api", to: "clip" },
+        { from: "clip", to: "type" },
+        { from: "clip", to: "style" },
+        { from: "type", to: "rec" },
+        { from: "style", to: "rec" },
+        { from: "cat", to: "rec" },
+        { from: "rec", to: "out" },
+        { from: "out", to: "web" },
+      ],
+      caption:
+        "From an uploaded photo to outfit suggestions: CLIP first checks the photo shows a garment it knows, two models name its type and style, and the recommender ranks matching pieces with CLIP.",
+    },
+  },
+
+  keenfinity: {
+    diagram: {
+      width: 1000,
+      height: 260,
+      nodes: [
+        { id: "logs", label: "Log files", sub: "conference systems", x: 10, y: 20, w: 190, h: 56, outside: true },
+        { id: "mask", label: "Masking", sub: "identifiers hidden", x: 300, y: 20, w: 190, h: 56 },
+        { id: "search", label: "Document search", sub: "ranked by product line, type, version", x: 590, y: 20, w: 300, h: 56 },
+        { id: "llm", label: "External LLM", x: 720, y: 180, w: 200, h: 56, outside: true },
+        { id: "check", label: "Claim check", sub: "each claim cites a log line", x: 390, y: 180, w: 240, h: 56 },
+        { id: "report", label: "Root-cause report", sub: "in plain English", x: 70, y: 180, w: 220, h: 56 },
+      ],
+      edges: [
+        { from: "logs", to: "mask" },
+        { from: "mask", to: "search" },
+        { from: "search", to: "llm" },
+        { from: "llm", to: "check" },
+        { from: "check", to: "report" },
+      ],
+      caption:
+        "From a log file to a report: identifiers are masked before anything reaches the external LLM, and every claim in its answer is checked in code against the log line it cites.",
+    },
+  },
+
+  "dropout-predictor": {
+    diagram: {
+      width: 1000,
+      height: 110,
+      nodes: [
+        { id: "data", label: "Student data", x: 5, y: 25, w: 170, h: 56, outside: true },
+        { id: "drop", label: "Sensitive features", sub: "left out", x: 210, y: 25, w: 170, h: 56 },
+        { id: "model", label: "Model", x: 415, y: 25, w: 170, h: 56 },
+        { id: "cut", label: "Threshold 0.3", x: 620, y: 25, w: 170, h: 56 },
+        { id: "risk", label: "At-risk students", x: 825, y: 25, w: 170, h: 56 },
+      ],
+      edges: [
+        { from: "data", to: "drop" },
+        { from: "drop", to: "model" },
+        { from: "model", to: "cut" },
+        { from: "cut", to: "risk" },
+      ],
+      caption:
+        "The model never sees the sensitive features. A 0.3 decision threshold caught 91% of at-risk students.",
+    },
+    extra: "dropout-numbers",
+  },
+
+  nanko: {
+    diagram: {
+      width: 1000,
+      height: 200,
+      nodes: [
+        { id: "tests", label: "165 tests", sub: "run in CI", x: 20, y: 72, w: 180, h: 56 },
+        { id: "app", label: "React Native app", sub: "Expo, TypeScript", x: 330, y: 72, w: 200, h: 56 },
+        { id: "server", label: "Server", sub: "where paid chat must be locked", x: 680, y: 72, w: 300, h: 56, outside: true },
+      ],
+      edges: [
+        { from: "tests", to: "app" },
+        { from: "app", to: "server" },
+      ],
+      caption:
+        "Paid chat was locked only inside the app, not on the server; I found it and reported it.",
+    },
+  },
+
+  "sofft-dashboard": {
+    diagram: {
+      width: 1000,
+      height: 260,
+      nodes: [
+        { id: "web", label: "React frontend", x: 260, y: 20, w: 190, h: 56, team: true },
+        { id: "api", label: "Spring Boot backend", x: 560, y: 20, w: 210, h: 56, team: true },
+        { id: "db", label: "MySQL", sub: "database", x: 850, y: 20, w: 140, h: 56, outside: true },
+        { id: "sales", label: "Sales page", x: 10, y: 180, w: 170, h: 56 },
+        { id: "offers", label: "Offers page", x: 210, y: 180, w: 170, h: 56 },
+        { id: "filters", label: "Overview filters", x: 410, y: 180, w: 170, h: 56 },
+        { id: "geo", label: "GEO heatmap", x: 610, y: 180, w: 170, h: 56 },
+      ],
+      edges: [
+        { from: "web", to: "api" },
+        { from: "api", to: "db" },
+        { from: "sales", to: "web", plain: true },
+        { from: "offers", to: "web", plain: true },
+        { from: "filters", to: "web", plain: true },
+        { from: "geo", to: "web", plain: true },
+      ],
+      caption:
+        "Scrum Master in a team of six. The four parts I built are drawn in pen.",
+    },
+  },
+
+  "blooms-and-bakes-boutique": {
+    diagram: {
+      width: 1000,
+      height: 230,
+      nodes: [
+        { id: "web", label: "Web app", sub: "ASP.NET MVC, Identity", x: 10, y: 20, w: 210, h: 56 },
+        { id: "core", label: "Core", x: 300, y: 20, w: 170, h: 56 },
+        { id: "infra", label: "Infrastructure", sub: "Entity Framework Core", x: 550, y: 20, w: 210, h: 56 },
+        { id: "sql", label: "SQL Server", x: 840, y: 20, w: 150, h: 56, outside: true },
+        { id: "tests", label: "Tests", sub: "NUnit", x: 300, y: 160, w: 170, h: 56 },
+      ],
+      edges: [
+        { from: "web", to: "core" },
+        { from: "core", to: "infra" },
+        { from: "infra", to: "sql" },
+        { from: "tests", to: "web" },
+        { from: "tests", to: "core" },
+        { from: "tests", to: "infra" },
+      ],
+      caption:
+        "The solution’s four projects and the references between them, read from their project files.",
+    },
+  },
+};

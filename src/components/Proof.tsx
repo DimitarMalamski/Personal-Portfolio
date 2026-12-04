@@ -158,7 +158,17 @@ export function ProjectLinks({ project: p }: { project: NumberedProject }) {
 }
 
 /** "Proof. …", any chart, the tools used, links and the closing ∎. */
-export function ProofBody({ project: p }: { project: NumberedProject }) {
+export function ProofBody({
+  project: p,
+  chartNumber,
+  links = true,
+}: {
+  project: NumberedProject;
+  /** The chart's figure number on the page. */
+  chartNumber?: string;
+  /** Show the links here (the project page shows them at its end). */
+  links?: boolean;
+}) {
   return (
     <>
       <div className="mt-4 space-y-2">
@@ -170,14 +180,16 @@ export function ProofBody({ project: p }: { project: NumberedProject }) {
         ))}
       </div>
 
-      {p.chart && <ProofChart chart={p.chart} />}
+      {p.chart && <ProofChart chart={p.chart} number={chartNumber} />}
 
       <div className="mt-3 space-y-1 text-[0.9375rem] text-graphite">
         {p.tech.length > 0 && <p>Built with {listInWords(p.tech)}.</p>}
       </div>
-      <div className="mt-1">
-        <ProjectLinks project={p} />
-      </div>
+      {links && (
+        <div className="mt-1">
+          <ProjectLinks project={p} />
+        </div>
+      )}
       <p className="text-right">
         <Qed />
       </p>

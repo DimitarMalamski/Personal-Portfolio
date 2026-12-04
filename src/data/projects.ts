@@ -44,6 +44,8 @@ export type Project = {
   /** One or two sentences shown on the home page; the proof page has the rest. */
   summary: string;
   tech: string[];
+  /** The main tools, for the project page's meta line. */
+  stack?: string;
   links: ProjectLink[];
   featured: boolean;
   /** Low-key projects are shown smaller and listed last, as lemmas. */
@@ -77,6 +79,7 @@ export const projects: Project[] = [
     summary:
       "My SoftUni graduation project, a C# / ASP.NET web application. It completed my first diploma.",
     tech: ["C#", "ASP.NET"],
+    stack: "C#, ASP.NET",
     links: [
       {
         label: "github",
@@ -104,7 +107,8 @@ export const projects: Project[] = [
     ],
     summary:
       "A calendar web app for national holidays, personal and shared events, reminders and invitations, built with clean architecture and SOLID principles.",
-    tech: ["C#", "ASP.NET MVC", "SQL Server", "Entity Framework"],
+    tech: ["C#", "ASP.NET MVC", "SQL Server"],
+    stack: "C#, ASP.NET MVC, SQL Server",
     links: [
       { label: "github", url: "https://github.com/DimitarMalamski/Eventflow" },
     ],
@@ -143,6 +147,7 @@ export const projects: Project[] = [
       "Trivy",
       "Docker",
     ],
+    stack: "Java / Spring Boot, Angular, PostgreSQL",
     links: [
       { label: "github", url: "https://github.com/DimitarMalamski/CareerPath" },
     ],
@@ -165,6 +170,7 @@ export const projects: Project[] = [
     summary:
       "A sales analytics dashboard for BAS World. __Scrum Master__ in a team of six; built the Sales and Offers pages, Overview filters and GEO heatmap.",
     tech: [],
+    stack: "React, Spring Boot, MySQL",
     links: [
       {
         label: "github",
@@ -214,6 +220,7 @@ export const projects: Project[] = [
     summary:
       "Upload a garment, get outfit suggestions. 19 experiments; targeted data raised real-world garment-type accuracy from ((75.0% to 88.75%)).",
     tech: ["MobileNetV3", "ResNet34", "CLIP", "Hugging Face Spaces"],
+    stack: "Next.js, FastAPI, MobileNetV3, CLIP",
     links: [
       {
         label: "live",
@@ -256,6 +263,7 @@ export const projects: Project[] = [
     summary:
       "Sole developer of a React Native / Expo app for an early-stage babysitting startup; 165 tests and CI.",
     tech: ["React Native", "Expo"],
+    stack: "React Native / Expo, TypeScript",
     links: [],
     featured: true,
     lowKey: true,
@@ -309,3 +317,9 @@ export const numberedProjects: NumberedProject[] = [
     kind: p.lowKey ? "Lemma" : "Theorem",
     number: `2.${i + 1}`,
   }));
+
+/** The order of the plates in §2 and of "Previous" / "Next" on the
+ * project pages: newest first (ties keep the § order). */
+export const plateOrder: NumberedProject[] = [...numberedProjects].sort(
+  (a, b) => b.start - a.start,
+);

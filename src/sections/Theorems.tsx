@@ -2,14 +2,12 @@ import { PaperSection } from "@/components/Paper";
 import MarginNote from "@/components/MarginNote";
 import PlateStrip from "@/components/PlateStrip";
 import { cameFromText } from "@/components/Proof";
-import { numberedProjects } from "@/data/projects";
+import { plateOrder } from "@/data/projects";
 
 /** §2: every project once, as a plate that opens its own page. */
 export default function Theorems() {
   // Every project as a plate, newest first (ties keep the § order).
-  const plates = [...numberedProjects]
-    .sort((a, b) => b.start - a.start)
-    .map((p) => ({ ...p, origin: cameFromText(p.uses) }));
+  const plates = plateOrder.map((p) => ({ ...p, origin: cameFromText(p.uses) }));
 
   return (
     <PaperSection id="projects" number={2} title="Theorems" wide bleed>
