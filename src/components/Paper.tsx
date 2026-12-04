@@ -5,11 +5,11 @@
 
 /**
  * The page column with the notebook's red margin line on its left (on wide
- * screens). Stacked columns join into one continuous line. On large screens
- * the margin widens to hold section numbers and statement labels, and from
- * `xl` the column grows to use a big screen (text keeps its own measure).
- * Its sizes live in globals.css (`.notebook`), so a full-bleed figure can
- * reach the window edges from inside it (see PlateStrip).
+ * screens). Stacked columns join into one continuous line. From `lg` the
+ * column uses the whole window: a narrow margin column for section numbers
+ * and statement labels, the red line, then the content (text keeps its own
+ * measure). Its sizes live in globals.css (`.notebook`), so a full-bleed
+ * figure can reach the window edges from inside it (see PlateStrip).
  */
 export function NotebookColumn({
   className = "",
@@ -21,7 +21,7 @@ export function NotebookColumn({
   return (
     <div className="notebook">
       <div
-        className={`notebook-col md:border-l md:border-margin/50 md:pl-10 ${className}`}
+        className={`notebook-col md:border-l md:border-margin/50 md:pl-10 lg:pl-6 ${className}`}
       >
         {children}
       </div>
@@ -59,7 +59,7 @@ export function PaperSection({
           className="relative mb-8 text-[1.875rem] leading-tight sm:text-[2.875rem]"
         >
           {/* On wide screens the number hangs left of the margin line. */}
-          <span className="mr-3 text-graphite md:absolute md:right-full md:mr-14">
+          <span className="mr-3 text-graphite md:absolute md:right-full md:mr-14 lg:mr-12">
             §{number}
           </span>
           {title}
@@ -89,14 +89,14 @@ export function StatementLabel({
   kind,
   number,
   name,
-  offsetClass = "lg:mr-14",
+  offsetClass = "lg:mr-12",
 }: LabelProps) {
   return (
     <>
       <span
-        className={`absolute right-full top-0 hidden w-40 text-right lg:block ${offsetClass}`}
+        className={`absolute right-full top-0 hidden w-max max-w-[8.5rem] text-right text-[0.9375rem] lg:block ${offsetClass}`}
       >
-        <span className="font-bold">
+        <span className="whitespace-nowrap font-bold">
           {kind} {number}
         </span>
         {name && (

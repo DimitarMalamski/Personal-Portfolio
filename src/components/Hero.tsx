@@ -189,15 +189,15 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="relative flex min-h-svh flex-col items-center justify-center overflow-hidden px-6 pb-12 pt-20"
+      className="relative flex min-h-svh flex-col items-center justify-center overflow-hidden px-6 pb-12 pt-20 lg:items-start lg:pl-[11.5625rem] lg:pr-8"
     >
       <div
         aria-hidden
         className="graph-paper pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_70%)]"
       />
 
-      <div className="relative w-full max-w-2xl">
-        <div className="relative h-[clamp(96px,calc(70svh-352px),340px)] w-full md:h-[clamp(160px,33vh,340px)]">
+      <div className="relative w-full max-w-2xl lg:max-w-[56rem]">
+        <div className="relative h-[clamp(96px,calc(70svh-352px),340px)] w-full md:h-[clamp(160px,33vh,340px)] lg:aspect-square lg:w-auto">
           <svg
             className="hero-final absolute inset-0 h-full w-full transition-opacity duration-500"
             viewBox={`${-VIEW} ${-VIEW} ${2 * VIEW} ${2 * VIEW}`}
@@ -228,7 +228,7 @@ export default function Hero() {
           </button>
         </div>
 
-        <div className="mt-4 text-center md:mt-6">
+        <div className="mt-4 text-center md:mt-6 lg:text-left">
           <h1 className="text-5xl font-medium tracking-tight text-ink sm:text-6xl">
             {profile.name}
           </h1>
@@ -236,7 +236,7 @@ export default function Hero() {
             {profile.tagline}
           </p>
 
-          <div className="hero-actions mt-5 flex justify-center gap-3 md:mt-6">
+          <div className="hero-actions mt-5 flex justify-center gap-3 md:mt-6 lg:justify-start">
             <a
               href="#projects"
               className="inline-flex items-center justify-center rounded-sm bg-ink px-6 py-2.5 text-paper transition-opacity hover:opacity-85"
@@ -254,14 +254,14 @@ export default function Hero() {
           </div>
 
           <FrontMatter
-            className="mx-auto mt-5 max-w-2xl md:mt-8 xl:max-w-4xl"
+            className="mx-auto mt-5 max-w-2xl md:mt-8 lg:mx-0 xl:max-w-4xl"
             fields={[
               ...frontMatter,
               { label: "Contact", links: contact },
             ]}
           />
 
-          <details className="group mx-auto mt-6 max-w-md text-sm text-graphite">
+          <details className="group mx-auto mt-6 max-w-md text-sm text-graphite lg:mx-0">
             <summary className="cursor-pointer list-none transition-colors hover:text-ink [&::-webkit-details-marker]:hidden">
               <span className="italic">How is this drawn?</span>
             </summary>
@@ -271,7 +271,7 @@ export default function Hero() {
                 end to end, a Fourier series. Fewer circles give a rougher
                 drawing.
               </p>
-              <label className="flex items-center justify-center gap-3">
+              <label className="flex items-center justify-center gap-3 lg:justify-start">
                 <span>Circles</span>
                 <input
                   type="range"

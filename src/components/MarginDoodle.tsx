@@ -106,7 +106,7 @@ export default function MarginDoodle({
     <span
       aria-hidden
       data-ink
-      className={`ink-draw pointer-events-none absolute right-full mr-14 hidden w-40 lg:block ${className}`}
+      className={`ink-draw pointer-events-none absolute right-full mr-12 hidden w-[6.5rem] lg:block [&>svg]:h-auto [&>svg]:w-full ${className}`}
     >
       <Doodle />
     </span>

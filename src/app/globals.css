@@ -341,20 +341,15 @@ html:not([data-intro]) .hero-skip {
   display: none;
 }
 
-/* §2: a theorem reached from the graph is briefly highlighted. */
-.theorem-card {
-  transition: background-color 600ms ease;
-}
-
-.theorem-card:target {
-  background: color-mix(in srgb, var(--pen) 7%, transparent);
-}
-
 /*
- * The page column (NotebookColumn). From `xl` it grows so the side bands
- * shrink to about the gutter; reading text keeps its own 38rem measure.
+ * The page column (NotebookColumn). Below `lg` it is a centred column.
+ * From `lg` it uses the whole window (spec 0004): a 32px gutter, a 104px
+ * margin column for section numbers and statement labels, a 24px gap, the
+ * red line, another 24px gap, then the content up to the right gutter.
+ * Reading text keeps its own 38rem measure.
  * --col-in is the margin line plus the gap after it, so --bleed (below)
- * is the distance from the window's left edge to the text column.
+ * is the distance from the window's left edge to the text column. The
+ * sections around the column already add 1.5rem on each side.
  */
 .notebook {
   --col-max: 50rem;
@@ -374,14 +369,13 @@ html:not([data-intro]) .hero-skip {
 
 @media (min-width: 1024px) {
   .notebook {
-    --col-max: 60rem;
-    --col-pad: 12rem;
-  }
-}
-
-@media (min-width: 1280px) {
-  .notebook {
-    --col-max: 86rem;
+    /* No maximum: the column starts at the left gutter. */
+    --col-max: 1000rem;
+    --col-pad: 8.5rem;
+    --col-in: calc(1.5rem + 1px);
+    max-width: none;
+    margin-inline: 0;
+    padding-right: 0.5rem;
   }
 }
 
@@ -844,7 +838,6 @@ html:not([data-intro]) .hero-skip {
     display: none;
   }
 
-  .theorem-card,
   .open-problem,
   figure,
   #references ol {
