@@ -216,7 +216,6 @@ export default function PlateStrip({
     const fit = () => {
       if (!pinned) return;
       wrap.style.setProperty("--pin-h", `${root.offsetHeight + travel()}px`);
-      wrap.style.setProperty("--pin-block", `${root.offsetHeight}px`);
       follow();
     };
     // The row moved by itself (drag, keys, focus): the page follows.
@@ -234,7 +233,6 @@ export default function PlateStrip({
       } else {
         delete el.dataset.free;
         wrap.style.removeProperty("--pin-h");
-        wrap.style.removeProperty("--pin-block");
       }
     };
     steer.current = (left, behavior) => {
