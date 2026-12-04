@@ -24,6 +24,7 @@ for Dimitar to approve).
 | Fact | Status |
 |---|---|
 | Mathematics high school "Academic Sergey Pavlovich Korolyov", Blagoevgrad, 2019–2024 | confirmed |
+| High school diploma grade: 5.96 / 6.00 (confirmed by Dimitar, December 2026) | confirmed |
 | SoftUni (Software University, private programming academy in Sofia): started 2021, alongside high school | confirmed |
 | SoftUni diploma "Software Engineer with C#", April 2024, Excellent (6.00/6.00). His first diploma. | confirmed |
 | SoftUni diploma "C# Full-Stack Developer", October 2026, Excellent (6.00/6.00) | confirmed |

@@ -30,8 +30,9 @@ export default function Definition() {
 
       <Statement kind="Remark" number="1.2" name="how I got here">
         I went to the mathematics high school “Academic Sergey Pavlovich
-        Korolyov” in Blagoevgrad, Bulgaria (2019 – 2024). In 2021 I started
-        SoftUni alongside high school; both gave me a diploma, each{" "}
+        Korolyov” in Blagoevgrad, Bulgaria (2019 – 2024), and finished with
+        5.96 / 6.00. In 2021 I started SoftUni alongside high school and
+        finished it with two diplomas, in 2024 and 2026, each{" "}
         <Circled>Excellent 6.00 / 6.00</Circled>. Since September 2024 I study
         for a Bachelor of ICT at Fontys in Eindhoven, with graduation expected
         in June 2028.
