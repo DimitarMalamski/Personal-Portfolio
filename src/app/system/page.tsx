@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import CitePreview from "@/components/CitePreview";
 import Footer from "@/components/Footer";
 import FrontMatter from "@/components/FrontMatter";
 import MarginDoodle from "@/components/MarginDoodle";
@@ -243,6 +244,22 @@ export default function SystemPage() {
                   it is not certain.
                 </p>
               </div>
+              <p className="text-[0.9375rem] text-graphite">
+                Cross-references cite like a paper: from{" "}
+                <CitePreview
+                  href="#statements"
+                  cited={{
+                    heading: "Theorem N.2 (example)",
+                    text: "A theorem states a lesson in one sentence, set in italics.",
+                    italic: true,
+                  }}
+                  className="cite underline decoration-rule underline-offset-4 hover:text-ink hover:decoration-ink"
+                >
+                  Theorem N.2
+                </CitePreview>{" "}
+                (example). Point at the reference, or focus it with the Tab
+                key, to see the cited statement on a slip.
+              </p>
               <p id="front-matter">
                 <i>Front matter.</i> Under the title page, like a
                 paper&apos;s byline: a few labelled fields that read in two

@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import Link from "next/link";
+import CitePreview, { type CitedStatement } from "@/components/CitePreview";
 import { Qed } from "@/components/Paper";
 import ProofChart from "@/components/ProofChart";
 import Marked from "@/components/Marked";
@@ -11,7 +11,13 @@ import { numberedProjects, type NumberedProject } from "@/data/projects";
  * All links are absolute so they work from either place.
  */
 
-type Citation = { label: string; title: string; href: string };
+type Citation = {
+  label: string;
+  title: string;
+  href: string;
+  /** The cited statement, shown on a slip on hover or focus. */
+  cited: CitedStatement;
+};
 
 /** Where a project's full write-up lives: its own page or its spot in §2. */
 export function proofHref(p: NumberedProject) {
@@ -21,11 +27,25 @@ export function proofHref(p: NumberedProject) {
 const citable = new Map<string, Citation>([
   ...axioms.map((a): [string, Citation] => [
     a.id,
-    { label: `Axiom ${a.number}`, title: a.label, href: "/#definition" },
+    {
+      label: `Axiom ${a.number}`,
+      title: a.label,
+      href: "/#definition",
+      cited: { heading: `Axiom ${a.number} (${a.label})`, text: a.detail },
+    },
   ]),
   ...numberedProjects.map((p): [string, Citation] => [
     p.slug,
-    { label: `${p.kind} ${p.number}`, title: p.title, href: proofHref(p) },
+    {
+      label: `${p.kind} ${p.number}`,
+      title: p.title,
+      href: proofHref(p),
+      cited: {
+        heading: `${p.kind} ${p.number} (${p.title})`,
+        text: p.theorem,
+        italic: true,
+      },
+    },
   ]),
 ]);
 
@@ -44,12 +64,13 @@ function CitationList({ lead, items }: { lead: string; items: Citation[] }) {
       {items.map((item, i) => (
         <Fragment key={item.label}>
           {i > 0 && (i === items.length - 1 ? " and " : ", ")}
-          <Link
+          <CitePreview
             href={item.href}
+            cited={item.cited}
             className="cite underline decoration-rule underline-offset-4 hover:text-ink hover:decoration-ink"
           >
             {item.label}
-          </Link>{" "}
+          </CitePreview>{" "}
           ({item.title})
         </Fragment>
       ))}
@@ -83,6 +104,12 @@ export function LeadsTo({ slug }: { slug: string }) {
       label: `${p.kind} ${p.number}`,
       title: p.name,
       href: "/#open-problems",
+      cited: {
+        heading: `${p.kind} ${p.number} (${p.name})`,
+        text: p.statement,
+        note: p.status,
+        italic: p.kind === "Conjecture",
+      },
     }));
   return (
     <>
