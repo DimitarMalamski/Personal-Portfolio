@@ -123,9 +123,12 @@ function Plate({ project: p }: { project: PlateProject }) {
 
 export default function PlateStrip({
   projects,
+  number = "1",
 }: {
   /** Newest first. */
   projects: PlateProject[];
+  /** The figure's number in its caption. */
+  number?: string;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const count = useRef<HTMLSpanElement>(null);
@@ -260,7 +263,7 @@ export default function PlateStrip({
         </ScrollFrame>
       </div>
       <figcaption className="mt-4 max-w-[38rem] text-[0.9375rem]">
-        <span className="font-bold">Figure 1.</span> The projects, newest
+        <span className="font-bold">Figure {number}.</span> The projects, newest
         first. Scroll sideways{ready && ", or use the buttons"}; select a plate
         to go to its statement below.
       </figcaption>

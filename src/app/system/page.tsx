@@ -8,10 +8,11 @@ import MarginNote from "@/components/MarginNote";
 import Marked from "@/components/Marked";
 import { ResultGraph, type GraphNode } from "@/components/LemmaGraph";
 import { NotebookColumn, Qed, Statement } from "@/components/Paper";
+import PlateStrip, { type PlateProject } from "@/components/PlateStrip";
 import ProofChart from "@/components/ProofChart";
 import { rosePath } from "@/components/RoseCurve";
 import TokenSwatches from "@/components/TokenSwatches";
-import { projects } from "@/data/projects";
+import { numberedProjects, projects } from "@/data/projects";
 
 /*
  * The living style guide: every token and building block of the design
@@ -141,12 +142,30 @@ function Part({
   );
 }
 
+/** Neutral example plates for the plate strip (N.6), newest first. */
+const PLATES: PlateProject[] = [
+  ["example-theorem", "Theorem", "N.9", "A main result", "The one-line lesson it proved.", "Mar – Jun 2026", 2026.17, "From Axiom N.1 (example)"],
+  ["example-lemma", "Lemma", "N.8", "A small result", "Smaller, and proved in place.", "Sep – Dec 2025", 2025.67, ""],
+  ["example-plate", "Theorem", "N.10", "An older result", "Plates run newest first.", "Feb – Jun 2025", 2025.08, "From Axiom N.1 (example)"],
+].map(([slug, kind, number, title, theorem, period, start, origin]) => ({
+  ...numberedProjects[0],
+  slug: slug as string,
+  kind: kind as PlateProject["kind"],
+  number: number as string,
+  title: title as string,
+  theorem: theorem as string,
+  period: period as string,
+  start: start as number,
+  uses: [],
+  origin: origin as string,
+}));
+
 export default function SystemPage() {
   const runway = projects.find((p) => p.chart);
 
   return (
     <>
-      <main id="main" tabIndex={-1} className="px-6 outline-none">
+      <main id="main" tabIndex={-1} className="px-6 outline-none @container">
         <article aria-labelledby="system-title">
           <NotebookColumn className="pb-16 pt-28 sm:pb-24">
             <p className="text-[0.9375rem] text-graphite">
@@ -388,12 +407,12 @@ export default function SystemPage() {
                   to see, and the buttons under it move along.
                 </figcaption>
               </figure>
-              <p data-statement="example-lemma">
+              <p id="theorem-example-lemma" data-statement="example-lemma">
                 <i>Lemma N.8 (a small result).</i> Point at this statement to
                 light its node in Figure N.2, and the other statement steps
                 back to graphite.
               </p>
-              <p data-statement="example-theorem">
+              <p id="theorem-example-theorem" data-statement="example-theorem">
                 <i>Theorem N.9 (a main result).</i> Pointing at its node in
                 the figure marks this statement the same way.
               </p>
@@ -402,6 +421,19 @@ export default function SystemPage() {
                 solid main series, with the takeaway in its caption.
               </p>
               {runway?.chart && <ProofChart chart={runway.chart} number="N.3" />}
+              <p>
+                The plate strip shows every result as a large plate with its
+                fingerprint, newest first, in a row that runs from window
+                edge to window edge. The ruler above maps the whole row; its
+                red window and the counter follow the scroll. The wheel,
+                a drag, a swipe, the arrow keys and the buttons all move it,
+                and each plate links to its statement.
+              </p>
+              <PlateStrip projects={PLATES} number="N.4" />
+              <p id="theorem-example-plate">
+                <i>Theorem N.10 (an older result).</i> The third plate links
+                here.
+              </p>
             </Part>
 
             <Part id="objects" number="N.7" title="Paper objects">
