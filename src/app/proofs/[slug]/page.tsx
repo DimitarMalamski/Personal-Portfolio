@@ -8,37 +8,37 @@ import { CameFrom, LeadsTo, ProofBody } from "@/components/Proof";
 import { numberedProjects } from "@/data/projects";
 
 /*
- * The appendix: one page per theorem with its full proof. §2 on the home
- * page states each theorem and links here. Lemmas stay in §2.
+ * The appendix: one page per project, theorems and lemmas alike, with its
+ * full proof. The plates in §2 on the home page link here.
  */
 
-const theorems = numberedProjects.filter((p) => p.kind === "Theorem");
+const projects = numberedProjects;
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return theorems.map((p) => ({ slug: p.slug }));
+  return projects.map((p) => ({ slug: p.slug }));
 }
 
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const p = theorems.find((t) => t.slug === slug);
+  const p = projects.find((t) => t.slug === slug);
   if (!p) return {};
   return {
-    title: `Theorem ${p.number}: ${p.title}`,
+    title: `${p.kind} ${p.number}: ${p.title}`,
     description: plainText(p.summary),
   };
 }
 
 export default async function ProofPage({ params }: Props) {
   const { slug } = await params;
-  const index = theorems.findIndex((t) => t.slug === slug);
+  const index = projects.findIndex((t) => t.slug === slug);
   if (index < 0) notFound();
-  const p = theorems[index];
-  const prev = theorems[index - 1];
-  const next = theorems[index + 1];
+  const p = projects[index];
+  const prev = projects[index - 1];
+  const next = projects[index + 1];
 
   return (
     <>
@@ -60,8 +60,8 @@ export default async function ProofPage({ params }: Props) {
               className="relative mt-6 text-[1.875rem] leading-tight sm:text-[2.875rem]"
             >
               {/* On wide screens the theorem number hangs in the margin. */}
-              <span className="block text-[1.1875rem] text-graphite lg:absolute lg:right-full lg:top-3 lg:mr-14 lg:w-40 lg:text-right">
-                Theorem {p.number}
+              <span className="block text-[1.1875rem] text-graphite lg:absolute lg:right-full lg:top-3 lg:mr-12 lg:w-[6.5rem] lg:text-right">
+                {p.kind} {p.number}
               </span>
               {p.title}
             </h1>
@@ -89,7 +89,7 @@ export default async function ProofPage({ params }: Props) {
                 <Link href={`/proofs/${prev.slug}`} className="group">
                   <span className="block text-graphite">Previous</span>
                   <span className="underline decoration-rule underline-offset-4 group-hover:decoration-ink">
-                    Theorem {prev.number}, {prev.title}
+                    {prev.kind} {prev.number}, {prev.title}
                   </span>
                 </Link>
               ) : (
@@ -99,7 +99,7 @@ export default async function ProofPage({ params }: Props) {
                 <Link href={`/proofs/${next.slug}`} className="group sm:text-right">
                   <span className="block text-graphite">Next</span>
                   <span className="underline decoration-rule underline-offset-4 group-hover:decoration-ink">
-                    Theorem {next.number}, {next.title}
+                    {next.kind} {next.number}, {next.title}
                   </span>
                 </Link>
               )}

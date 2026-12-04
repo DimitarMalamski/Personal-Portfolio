@@ -7,8 +7,8 @@ import { axioms, numberedOpenProblems } from "@/data/profile";
 import { numberedProjects, type NumberedProject } from "@/data/projects";
 
 /*
- * Pieces shared by §2 on the home page and the proof pages in the appendix.
- * All links are absolute so they work from either place.
+ * Pieces of the project pages in the appendix, some also used on the home
+ * page. All links are absolute so they work from either place.
  */
 
 type Citation = {
@@ -19,9 +19,9 @@ type Citation = {
   cited: CitedStatement;
 };
 
-/** Where a project's full write-up lives: its own page or its spot in §2. */
+/** Where a project's full write-up lives: its own page. */
 export function proofHref(p: NumberedProject) {
-  return p.kind === "Theorem" ? `/proofs/${p.slug}` : `/#theorem-${p.slug}`;
+  return `/proofs/${p.slug}`;
 }
 
 const citable = new Map<string, Citation>([

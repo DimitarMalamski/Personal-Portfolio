@@ -121,9 +121,8 @@ function buildNodes(projects: NumberedProject[]): GraphNode[] {
       kind: p.kind,
       number: p.number,
       title: p.title.length <= 18 ? p.title : p.short,
-      // Theorems have their own proof page; lemmas live in §2.
-      href:
-        p.kind === "Theorem" ? `/proofs/${p.slug}` : `#theorem-${p.slug}`,
+      // Every project has its own page.
+      href: `/proofs/${p.slug}`,
       uses: p.uses,
       start: p.start,
       when: p.period,
