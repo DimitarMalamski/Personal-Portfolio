@@ -17,7 +17,10 @@ export const now = [
     text: "Software Engineering Intern at Keenfinity Group (Inspiring Audio), Eindhoven, Sep 2026 – Feb 2027",
   },
   { label: "Learning", text: "Dutch (A1, starting A2)" },
-  { label: "Studying", text: "Calculus, for the TU Delft bridging programme" },
+  {
+    label: "Self-studying",
+    text: "Calculus, for the TU Delft bridging programme",
+  },
 ];
 
 /**
@@ -27,7 +30,7 @@ export const now = [
 export const frontMatter = [
   {
     label: "Now",
-    text: "Software Engineering Intern at Keenfinity Group, Eindhoven",
+    text: "Software Engineering Intern at Keenfinity Group, Eindhoven, until Feb 2027",
   },
   {
     label: "Studying",
