@@ -42,7 +42,7 @@ export default function Definition() {
         {/* A sticky note stuck on the page. */}
         <div className="sticky-note mt-1">
           <p className="sticky-title">right now</p>
-          <dl className="grid gap-x-5 gap-y-1 sm:grid-cols-[6rem_1fr]">
+          <dl className="grid gap-x-5 gap-y-1 sm:grid-cols-[8rem_1fr]">
             {now.map((item) => (
               <div key={item.label} className="contents">
                 <dt className="smallcaps mt-2 sm:mt-0">{item.label}</dt>
