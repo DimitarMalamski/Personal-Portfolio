@@ -458,7 +458,8 @@ html:not([data-intro]) .hero-skip {
 
   .plate-pin[data-pinned] > .bleed {
     position: sticky;
-    top: 5rem;
+    /* Centred in the window below the navbar (4rem), never above 5rem. */
+    top: max(5rem, calc((100vh + 4rem - var(--pin-block, 0px)) / 2));
   }
 }
 
