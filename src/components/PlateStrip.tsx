@@ -15,8 +15,9 @@ import type { NumberedProject } from "@/data/projects";
  *
  * Above the row, a ruler maps the whole row: a tick per year where its
  * projects begin, and a red window over the part in view. The mouse wheel
- * scrolls the row sideways while it can still move, and a mouse can drag
- * it. Without JavaScript it is a plain row of links that scrolls sideways.
+ * always scrolls the page down, never the row: the row moves with a
+ * sideways scroll (touchpad, Shift + wheel), a drag, a swipe, the arrow
+ * keys or the buttons. Without JavaScript it is a plain row of links that scrolls sideways.
  *
  * A plate with a screenshot shows it in pen ink on hover or focus, in
  * place of the rose; on touch screens as a small inset in the top right
@@ -188,19 +189,6 @@ export default function PlateStrip({
       if (ms) rest = window.setTimeout(() => delete el.dataset.free, ms);
     };
 
-    // The wheel scrolls the row sideways while it can still move; at
-    // either end the page scrolls as usual.
-    const onWheel = (e: WheelEvent) => {
-      if (e.ctrlKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
-      const dy = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaY;
-      const max = el.scrollWidth - el.clientWidth;
-      if ((dy > 0 && el.scrollLeft < max - 1) || (dy < 0 && el.scrollLeft > 1)) {
-        e.preventDefault();
-        free(200);
-        el.scrollLeft += dy;
-      }
-    };
-
     // Drag with a mouse (touch swipes natively). A drag is not a click.
     let drag: { x: number; left: number; moved: boolean } | null = null;
     const swallow = (e: Event) => {
@@ -237,7 +225,6 @@ export default function PlateStrip({
 
     update();
     el.addEventListener("scroll", update, { passive: true });
-    el.addEventListener("wheel", onWheel, { passive: false });
     el.addEventListener("pointerdown", onDown);
     window.addEventListener("pointermove", onMove);
     window.addEventListener("pointerup", onUp);
@@ -246,7 +233,6 @@ export default function PlateStrip({
     resize.observe(el);
     return () => {
       el.removeEventListener("scroll", update);
-      el.removeEventListener("wheel", onWheel);
       el.removeEventListener("pointerdown", onDown);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerup", onUp);

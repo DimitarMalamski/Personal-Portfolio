@@ -90,8 +90,8 @@ export default function Theorems() {
         Each project is a theorem: a one-line lesson, with its full proof in
         the appendix. Smaller results are lemmas, proved right here.
         <MarginNote arrow="down-left" className="top-2">
-          <span className="block whitespace-nowrap">scroll, drag or</span>
-          <span className="block whitespace-nowrap">pick a plate</span>
+          <span className="block whitespace-nowrap">drag it sideways,</span>
+          <span className="block whitespace-nowrap">or pick a plate</span>
         </MarginNote>
       </p>
 

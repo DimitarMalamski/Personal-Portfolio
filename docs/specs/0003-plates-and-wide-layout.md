@@ -184,3 +184,11 @@ projects. He wants scrolling there to move the plates left and right only.
   not an animation); smooth scrolling of the buttons becomes instant.
 - Without JavaScript: no pinning; the plain sideways row.
 - Print: as before (grid, no pin).
+
+## Amendment 3: the wheel scrolls the page, not the strip (Dimitar, December 4, 2026)
+
+Amendment 2 misread him and is dropped (reverted). What he wants: scrolling
+down always scrolls the page down, even over the strip. The strip moves
+only sideways: a sideways scroll (touchpad, Shift + wheel), a drag, a
+swipe, the arrow keys or the buttons. The wheel handler that turned
+vertical scrolling into sideways movement is removed. No pinning.
