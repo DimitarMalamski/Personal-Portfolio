@@ -891,6 +891,10 @@ html:not([data-intro]) .hero-skip {
   stroke: var(--graphite);
 }
 
+.build-diagram .build-node text {
+  transition: opacity 200ms ease;
+}
+
 .build-label {
   fill: var(--ink);
 }
@@ -945,7 +949,7 @@ html:not([data-intro]) .hero-skip {
 
 @media (prefers-reduced-motion: reduce) {
   .build-node,
-  .build-node :is(path, rect),
+  .build-node :is(path, rect, text),
   .build-edge,
   .build-edge path {
     transition: none !important;
