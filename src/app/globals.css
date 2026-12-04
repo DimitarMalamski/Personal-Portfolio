@@ -447,6 +447,22 @@ html:not([data-intro]) .hero-skip {
 }
 
 /*
+ * Pinned (set by PlateStrip with a fine pointer from `md` up): the block
+ * sticks just below the navbar (4rem) while the page scrolls through a
+ * wrapper as tall as the block plus the row's overflow (--pin-h).
+ */
+@media screen {
+  .plate-pin[data-pinned] {
+    height: var(--pin-h, auto);
+  }
+
+  .plate-pin[data-pinned] > .bleed {
+    position: sticky;
+    top: 5rem;
+  }
+}
+
+/*
  * A plate's screenshot, drawn in pen: greyscale, its darks turned --pen and
  * its lights --paper (--shot-* swap the blends per mode). On touch screens
  * a small inset in the top right corner; with a mouse it covers the drawing
