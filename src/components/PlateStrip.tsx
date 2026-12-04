@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { rosePath } from "@/components/RoseCurve";
 import ScrollFrame from "@/components/ScrollFrame";
@@ -16,6 +17,10 @@ import type { NumberedProject } from "@/data/projects";
  * projects begin, and a red window over the part in view. The mouse wheel
  * scrolls the row sideways while it can still move, and a mouse can drag
  * it. Without JavaScript it is a plain row of links that scrolls sideways.
+ *
+ * A plate with a screenshot shows it in pen ink on hover or focus, in
+ * place of the rose; on touch screens as a small inset in the top right
+ * corner (see .plate-shot in globals.css).
  */
 
 const noop = () => () => {};
@@ -75,6 +80,7 @@ function Plate({ project: p }: { project: PlateProject }) {
         href={`#theorem-${p.slug}`}
         aria-labelledby={`plate-${p.slug}-title plate-${p.slug}-number`}
         draggable={false}
+        data-shot={p.shot ? "" : undefined}
         className="plate group block w-[80vw] max-w-[25rem] md:w-[25rem]"
       >
         <span className="mb-1.5 flex justify-between gap-4 text-[0.8125rem] text-graphite">
@@ -88,7 +94,7 @@ function Plate({ project: p }: { project: PlateProject }) {
             viewBox="0 0 200 200"
             aria-hidden
             data-ink
-            className="ink-draw absolute inset-x-0 top-3 h-[52%] w-full md:h-[62%]"
+            className="plate-rose ink-draw absolute inset-x-0 top-3 h-[52%] w-full md:h-[62%]"
           >
             <path
               d={rosePath(p.slug, 100, 100, 92)}
@@ -99,6 +105,18 @@ function Plate({ project: p }: { project: PlateProject }) {
               strokeLinejoin="round"
             />
           </svg>
+          {p.shot && (
+            <span className={p.shotDark ? "plate-shot plate-shot-dark" : "plate-shot"}>
+              <Image
+                src={p.shot}
+                alt={`Screenshot of ${p.title}`}
+                fill
+                sizes="(hover: none) 128px, 400px"
+                draggable={false}
+              />
+              <span className="plate-shot-veil" />
+            </span>
+          )}
           <span className="absolute inset-x-5 bottom-4 block">
             <span
               id={`plate-${p.slug}-title`}
