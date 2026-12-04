@@ -6,59 +6,86 @@ import { useEffect, useRef } from "react";
  * Hovering over or focusing a node in the lemma graph lights up what led
  * to it (all its ancestors and the arrows between them) and dims the
  * rest. Without JavaScript the graph simply shows everything.
+ *
+ * With `scope` (the id of an element around the graph and its
+ * statements, §2), it works both ways: hovering or focusing a statement
+ * marked `data-statement="<node id>"` lights its node, and lighting a node
+ * marks its statement while the other statements step back to graphite.
  */
 export default function GraphHighlight({
   className,
+  scope,
   children,
 }: {
   className?: string;
+  scope?: string;
   children: React.ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const root = ref.current;
-    if (!root) return;
+    const graph = ref.current;
+    if (!graph) return;
+    const root = (scope && document.getElementById(scope)) || graph;
+
+    const statements = () =>
+      root.querySelectorAll<HTMLElement>("[data-statement]");
 
     const clear = () => {
-      delete root.dataset.active;
+      delete graph.dataset.active;
+      delete root.dataset.statementActive;
       root
         .querySelectorAll(".is-on")
         .forEach((el) => el.classList.remove("is-on"));
     };
 
-    const show = (target: EventTarget | null) => {
-      const node =
-        target instanceof Element ? target.closest("[data-node]") : null;
-      if (!node) return clear();
-
+    const light = (id: string) => {
       // Walk the arrows back to every ancestor.
       const usesOf = new Map<string, string[]>();
-      root.querySelectorAll("[data-node]").forEach((n) => {
+      graph.querySelectorAll("[data-node]").forEach((n) => {
         usesOf.set(
           n.getAttribute("data-node")!,
           (n.getAttribute("data-uses") ?? "").split(" ").filter(Boolean),
         );
       });
       const on = new Set<string>();
-      const stack = [node.getAttribute("data-node")!];
+      const stack = [id];
       while (stack.length) {
-        const id = stack.pop()!;
-        if (on.has(id)) continue;
-        on.add(id);
-        stack.push(...(usesOf.get(id) ?? []));
+        const next = stack.pop()!;
+        if (on.has(next)) continue;
+        on.add(next);
+        stack.push(...(usesOf.get(next) ?? []));
       }
 
       clear();
-      root.dataset.active = "";
-      root.querySelectorAll("[data-node]").forEach((n) => {
+      graph.dataset.active = "";
+      graph.querySelectorAll("[data-node]").forEach((n) => {
         if (on.has(n.getAttribute("data-node")!)) n.classList.add("is-on");
       });
-      root.querySelectorAll("[data-edge-to]").forEach((e) => {
+      graph.querySelectorAll("[data-edge-to]").forEach((e) => {
         const from = e.getAttribute("data-edge-from")!;
         const to = e.getAttribute("data-edge-to")!;
         if (on.has(from) && on.has(to)) e.classList.add("is-on");
       });
+      // Only the statement of the node itself is marked.
+      const own = [...statements()].find((s) => s.dataset.statement === id);
+      if (own) {
+        root.dataset.statementActive = "";
+        own.classList.add("is-on");
+      }
+    };
+
+    const show = (target: EventTarget | null) => {
+      if (!(target instanceof Element)) return clear();
+      const node = graph.contains(target)
+        ? target.closest<HTMLElement>("[data-node]")
+        : null;
+      const statement = scope
+        ? target.closest<HTMLElement>("[data-statement]")
+        : null;
+      const id = node?.dataset.node ?? statement?.dataset.statement;
+      if (id) light(id);
+      else clear();
     };
 
     const onOver = (e: Event) => show(e.target);
@@ -75,7 +102,7 @@ export default function GraphHighlight({
       root.removeEventListener("focusin", onOver);
       root.removeEventListener("focusout", onFocusOut);
     };
-  }, []);
+  }, [scope]);
 
   return (
     <div ref={ref} className={className}>

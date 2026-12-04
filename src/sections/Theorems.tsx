@@ -34,6 +34,7 @@ function TheoremCard({ project: p }: { project: NumberedProject }) {
   return (
     <article
       id={`theorem-${p.slug}`}
+      data-statement={p.slug}
       aria-labelledby={`theorem-${p.slug}-title`}
       className="theorem-card relative -mx-3 scroll-mt-20 px-3 py-7"
     >
@@ -62,6 +63,7 @@ function LemmaCard({ project: p }: { project: NumberedProject }) {
   return (
     <article
       id={`theorem-${p.slug}`}
+      data-statement={p.slug}
       aria-labelledby={`theorem-${p.slug}-title`}
       className="theorem-card relative -mx-3 scroll-mt-20 px-3 py-7 text-[1.0625rem]"
     >
@@ -83,7 +85,7 @@ export default function Theorems() {
         the appendix. Smaller results are lemmas, proved right here.
       </p>
 
-      <LemmaGraph projects={numberedProjects} />
+      <LemmaGraph projects={numberedProjects} linkedTo="projects" />
 
       <div className="max-w-[38rem] divide-y divide-rule">
         {theorems.map((p) => (

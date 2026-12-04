@@ -693,6 +693,7 @@ export function ResultGraph({
   className,
   note,
   frameLabel = "Figure, scrolls sideways",
+  linkedTo,
 }: {
   nodes: GraphNode[];
   lanes?: Record<string, number>;
@@ -701,6 +702,11 @@ export function ResultGraph({
   note?: { at: string; text: string };
   /** Name of the sideways-scrolling frame on wide screens. */
   frameLabel?: string;
+  /**
+   * Id of an element around the graph whose `data-statement` elements
+   * light their node on hover or focus, and the other way round.
+   */
+  linkedTo?: string;
 }) {
   const placed = place(nodes, lanes);
   const wide = wideLayout(placed);
@@ -708,7 +714,7 @@ export function ResultGraph({
   // The note's arrow tip is about 9 across and 117 down from its corner.
   const tip = target && wide.box(target);
   return (
-    <GraphHighlight className={className}>
+    <GraphHighlight className={className} scope={linkedTo}>
       {/*
         Drawn to scale, so wider than the page: it scrolls sideways in its
         own frame, which opens at the newest end (see ScrollFrame).
@@ -743,8 +749,11 @@ export function ResultGraph({
 
 export default function LemmaGraph({
   projects,
+  linkedTo,
 }: {
   projects: NumberedProject[];
+  /** Id of the section whose statements light their node (§2). */
+  linkedTo?: string;
 }) {
   return (
     <figure>
@@ -754,14 +763,15 @@ export default function LemmaGraph({
         className="wide-figure"
         note={{ at: "fontys", text: "point at a box: it lights up what led to it" }}
         frameLabel="Figure 1, scrolls sideways"
+        linkedTo={linkedTo}
       />
       <figcaption className="mt-4 max-w-[38rem] text-[0.9375rem]">
         <span className="font-bold">Figure 1.</span> What led to what.
         Results in time order, from 2019 to the open problems of §3, drawn to
         scale by month; quiet years are shortened (// on the axis). Scroll
         sideways to see it all: the newest results are on the right. An arrow from A to B means A leads to B; Fontys projects are grouped by semester, and dashed boxes are
-        still open. Point at a result to light up what led to it; select it to
-        go to its statement.
+        still open. Point at a result, or at its statement below, to light up
+        what led to it; select it to go to its statement.
       </figcaption>
     </figure>
   );

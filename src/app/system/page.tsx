@@ -348,7 +348,11 @@ export default function SystemPage() {
                 heading.
               </p>
               <figure>
-                <ResultGraph nodes={GRAPH} lanes={GRAPH_LANES} />
+                <ResultGraph
+                  nodes={GRAPH}
+                  lanes={GRAPH_LANES}
+                  linkedTo="figures"
+                />
                 <figcaption className="mt-3 text-[0.9375rem] text-graphite">
                   Figure N.2. A graph of results with one node of each kind
                   and one group. Point at one to light up what led to it. On
@@ -357,6 +361,15 @@ export default function SystemPage() {
                   to see, and the buttons under it move along.
                 </figcaption>
               </figure>
+              <p data-statement="example-lemma">
+                <i>Lemma N.2 (a small result).</i> Point at this statement to
+                light its node in Figure N.2, and the other statement steps
+                back to graphite.
+              </p>
+              <p data-statement="example-theorem">
+                <i>Theorem N.3 (a main result).</i> Pointing at its node in
+                the figure marks this statement the same way.
+              </p>
               <p>
                 A proof chart draws the dashed reference series against the
                 solid main series, with the takeaway in its caption.

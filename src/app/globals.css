@@ -450,6 +450,16 @@ html:not([data-intro]) .hero-skip {
   marker-end: url(#lemma-arrow-narrow-on);
 }
 
+/*
+ * §2 ↔ Figure 1: while a result is lit, the other statements step back to
+ * graphite (still AA). Only the colour changes, at once.
+ */
+[data-statement-active] [data-statement]:not(.is-on),
+[data-statement-active] [data-statement]:not(.is-on) * {
+  color: var(--graphite);
+  text-decoration-color: var(--rule);
+}
+
 .lemma-node:focus-visible {
   outline: none;
 }
