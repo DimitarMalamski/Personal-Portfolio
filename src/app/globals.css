@@ -395,6 +395,48 @@ html:not([data-intro]) .hero-skip {
 }
 
 /*
+ * The plate strip (PlateStrip): scroll snap to plate starts lined up with
+ * the text column, a crosshair pointer, and no scrollbar (the ruler, the
+ * fades and the buttons show where you are).
+ */
+.plate-scroll {
+  scroll-snap-type: x proximity;
+  scroll-padding-left: var(--bleed);
+  scrollbar-width: none;
+  cursor: crosshair;
+}
+
+.plate-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.plate-scroll a {
+  cursor: crosshair;
+}
+
+/* The frame runs to the window edges: keep its focus ring inside. */
+.plate-scroll:focus-visible {
+  outline-offset: -3px;
+}
+
+.plate-scroll[data-free] {
+  scroll-snap-type: none;
+}
+
+.plate-scroll[data-dragging] {
+  user-select: none;
+}
+
+.plate-window {
+  width: 33%;
+}
+
+.plate-strip .scroll-controls {
+  padding-left: var(--bleed);
+  padding-right: 1.5rem;
+}
+
+/*
  * Wide figures sit centred on the page, crossing the margin line, instead of
  * hanging off the text column (which is offset right by half the margin:
  * 8.5rem / 2 on tablets, 14.5rem / 2 on laptops; see NotebookColumn).
@@ -667,6 +709,40 @@ html:not([data-intro]) .hero-skip {
 
   .lemma-graph-narrow {
     display: none !important;
+  }
+
+  /* The plate strip wraps into a grid of plates, two per row, no ruler. */
+  .bleed {
+    width: auto !important;
+    margin-left: 0 !important;
+  }
+
+  .bleed-pad {
+    padding: 0 !important;
+  }
+
+  .plate-ruler,
+  .plate-count {
+    display: none !important;
+  }
+
+  .plate-scroll {
+    overflow: visible !important;
+  }
+
+  .plate-strip ol {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    width: auto !important;
+  }
+
+  .plate-strip .plate {
+    width: auto !important;
+    max-width: none !important;
+  }
+
+  .plate-strip li {
+    break-inside: avoid;
   }
 
   .theorem-card,

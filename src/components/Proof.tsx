@@ -80,6 +80,16 @@ function CitationList({ lead, items }: { lead: string; items: Citation[] }) {
 }
 
 /** Where a project came from: "From Axiom A.3 (Fontys ICT)." */
+/**
+ * CameFrom as plain text ("From Axiom A.3 (Fontys ICT)"), for places that
+ * are already a link themselves (a plate in PlateStrip). Empty if none.
+ */
+export function cameFromText(uses: string[]) {
+  const items = uses.flatMap((id) => citable.get(id) ?? []);
+  if (!items.length) return "";
+  return `From ${listInWords(items.map((c) => `${c.label} (${c.title})`))}`;
+}
+
 export function CameFrom({ uses }: { uses: string[] }) {
   return (
     <CitationList

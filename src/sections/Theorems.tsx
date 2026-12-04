@@ -1,9 +1,14 @@
 import Link from "next/link";
 import { PaperSection, StatementLabel } from "@/components/Paper";
-import LemmaGraph from "@/components/LemmaGraph";
 import MarginNote from "@/components/MarginNote";
 import Marked from "@/components/Marked";
-import { CameFrom, ProjectLinks, ProofBody } from "@/components/Proof";
+import PlateStrip from "@/components/PlateStrip";
+import {
+  CameFrom,
+  cameFromText,
+  ProjectLinks,
+  ProofBody,
+} from "@/components/Proof";
 import { numberedProjects, type NumberedProject } from "@/data/projects";
 
 function StatementHeader({ project: p }: { project: NumberedProject }) {
@@ -34,7 +39,6 @@ function TheoremCard({ project: p }: { project: NumberedProject }) {
   return (
     <article
       id={`theorem-${p.slug}`}
-      data-statement={p.slug}
       aria-labelledby={`theorem-${p.slug}-title`}
       className="theorem-card relative -mx-3 scroll-mt-20 px-3 py-7"
     >
@@ -63,7 +67,6 @@ function LemmaCard({ project: p }: { project: NumberedProject }) {
   return (
     <article
       id={`theorem-${p.slug}`}
-      data-statement={p.slug}
       aria-labelledby={`theorem-${p.slug}-title`}
       className="theorem-card relative -mx-3 scroll-mt-20 px-3 py-7 text-[1.0625rem]"
     >
@@ -76,16 +79,23 @@ function LemmaCard({ project: p }: { project: NumberedProject }) {
 export default function Theorems() {
   const theorems = numberedProjects.filter((p) => p.kind === "Theorem");
   const lemmas = numberedProjects.filter((p) => p.kind === "Lemma");
+  // Every project as a plate, newest first (ties keep the § order).
+  const plates = [...numberedProjects]
+    .sort((a, b) => b.start - a.start)
+    .map((p) => ({ ...p, origin: cameFromText(p.uses) }));
 
   return (
-    <PaperSection id="projects" number={2} title="Theorems" wide>
+    <PaperSection id="projects" number={2} title="Theorems" wide bleed>
       <p className="relative max-w-[38rem]">
-        {/* Low enough that the arrow reaches Theorem 2.1 in the figure. */}
         Each project is a theorem: a one-line lesson, with its full proof in
         the appendix. Smaller results are lemmas, proved right here.
+        <MarginNote arrow="down-left" className="top-2">
+          <span className="block whitespace-nowrap">scroll, drag or</span>
+          <span className="block whitespace-nowrap">pick a plate</span>
+        </MarginNote>
       </p>
 
-      <LemmaGraph projects={numberedProjects} linkedTo="projects" />
+      <PlateStrip projects={plates} />
 
       <div className="max-w-[38rem] divide-y divide-rule">
         {theorems.map((p) => (
