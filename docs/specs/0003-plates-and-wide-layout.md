@@ -127,3 +127,32 @@ All titles, theorem lines, periods and origins come from `projects.ts` and
 6. `npm run check` passes; visual baselines updated on purpose (win32
    locally; Linux later through the `update-baselines` label).
 7. `PlateStrip` is in `DESIGN_SYSTEM.md` §5 with an example on `/system`.
+
+## Amendment 1: screenshots on hover (Dimitar, December 4, 2026)
+
+Dimitar asked whether real pictures of the projects would be better than
+the roses. Agreed: keep the rose on every plate, and add a real screenshot
+for the projects that have one.
+
+- Images (made December 4, 2026, 960 × 720 WebP, in `public/plates/`):
+  - `runway.webp`: the live site's start page
+    (outfit-recommendation-project.vercel.app).
+  - `careerpath.webp`: the jobs page with match scores, from the
+    CareerPath repo's `docs/design/` folder.
+  - `eventflow.webp`: the calendar page, from the Eventflow repo's
+    documentation screenshots.
+- No screenshot for AI log diagnostics (confidential), Nanko (private
+  client app), Dropout Predictor (a model, no screen), SOFFT Dashboard
+  (client data) and Blooms & Bakes (none yet). They keep the rose only.
+- Behaviour: on hover or keyboard focus of a plate that has a screenshot,
+  the screenshot fades in over the drawing area of the plate (above the
+  title block, which stays readable), tinted like pen ink so it belongs on
+  the page: greyscale, then coloured with `--pen` (for example a
+  `mix-blend-mode` or `filter` treatment over a `--paper` base). It must
+  read in light and dark mode. The rose fades out while the screenshot
+  shows. On touch devices (no hover) the screenshot shows as a small inset
+  thumbnail in the plate's top-right corner instead.
+- Reduced motion: no fade, an instant swap.
+- Alt text: "Screenshot of <title>". Images are lazy-loaded, use
+  `next/image`, and must not slow Lighthouse below its budget.
+- Print: show the screenshot instead of the rose where there is one.
