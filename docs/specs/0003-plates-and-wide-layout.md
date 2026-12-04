@@ -156,3 +156,31 @@ for the projects that have one.
 - Alt text: "Screenshot of <title>". Images are lazy-loaded, use
   `next/image`, and must not slow Lighthouse below its budget.
 - Print: show the screenshot instead of the rose where there is one.
+
+## Amendment 2: pinned sideways scroll (Dimitar, December 4, 2026)
+
+Dimitar: the wheel moves the strip sideways, but a fast scroll reaches its
+end and carries straight on down the page, so a visitor can fly past the
+projects. He wants scrolling there to move the plates left and right only.
+
+- On screens with a fine pointer and at least `md` width, the strip is
+  **pinned**: when the strip block (header, ruler, strip, buttons) reaches
+  the top area of the window it stays in place (`position: sticky` inside
+  a taller wrapper), and further vertical scrolling moves the plates
+  sideways, from the newest to the oldest. When the last plate is in view
+  the pin releases and the page continues down. Scrolling up does the
+  reverse. The wrapper's height is the strip's overflow width plus one
+  window height, so the whole row has to pass before the page moves on;
+  a fast scroll goes through the plates, not past them.
+- The page's own scroll drives it (scroll-linked, no wheel hijacking), so
+  keyboard page scrolling, the scrollbar, touchpads and "Skip to content"
+  keep working. Remove the old wheel handler in this mode.
+- The ruler window and "n / 8" counter follow as before. The Earlier/Later
+  buttons scroll the page to the matching position. Clicking a plate still
+  goes to its statement.
+- Phones and touch screens (coarse pointer) and narrow screens: no
+  pinning; the strip stays a normal swipeable row, as now.
+- Reduced motion: keep the pinning (it follows the user's own scroll, it is
+  not an animation); smooth scrolling of the buttons becomes instant.
+- Without JavaScript: no pinning; the plain sideways row.
+- Print: as before (grid, no pin).
