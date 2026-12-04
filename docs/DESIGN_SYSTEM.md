@@ -76,7 +76,8 @@ white.
   separated by space, not boxes.
 - Breakpoints: phone (< 768px), tablet (≥ 768px), laptop (≥ 1024px), wide
   (≥ 1280px). The margin line and hanging labels appear from tablet up;
-  margin notes and doodles only on wide-enough screens.
+  margin notes and doodles only on wide-enough screens. From wide up the
+  page column grows (§3).
 - Durations: 200ms for state changes (hover, theme), 500–900ms for ink that
   draws itself. Easing is `ease` or the existing cubic-bezier for highlighter
   swipes. Nothing longer than 1s except the hero.
@@ -95,7 +96,7 @@ white.
 
  body = notebook page (left-aligned, one column)
   §1 │ Definition 1.1. ...
-  §2 │ Theorems   [ Figure: lemma graph ]   Theorem 2.1 ... Proof ... ∎
+  §2 │ Theorems   [ Figure: plate strip, edge to edge ]   Theorem 2.1 ... ∎
   §3 │ Open problems
   §4 │ References
      ^ red margin line; section numbers and labels hang in the margin
@@ -103,6 +104,14 @@ white.
 
 - The page is a single column (`NotebookColumn`). Section numbers and
   statement labels hang in the left margin, left of the red line.
+- From `xl` (1280px) the column grows to 86rem, so the margin line moves
+  outward and the side bands shrink to about the 24px gutter. **Reading
+  text keeps its 38rem measure**; the extra width goes to full-bleed
+  figures (the plate strip), margin notes in the right-hand space, the
+  front matter row and the navigation. Up to `lg` nothing changes.
+- A full-bleed figure (`.bleed`, inside a section marked `bleed`, which
+  makes it a size container) runs from window edge to window edge, with
+  its content (`.bleed-pad`) starting at the text column's left edge.
 - Wide figures (`.wide-figure`) are centred on the page and may cross the
   margin line.
 - Each main project has its own appendix page at `/proofs/<slug>` with the
@@ -134,8 +143,8 @@ here in the same branch.
 
 | Component | Use |
 |---|---|
-| `NotebookColumn` | The page column with the red margin line. Every body section sits in one. |
-| `PaperSection` | A numbered section (§1–§4) with its title hanging in the margin. |
+| `NotebookColumn` | The page column with the red margin line. Every body section sits in one. Its sizes are CSS variables on `.notebook` (globals.css), which `.bleed` reads. |
+| `PaperSection` | A numbered section (§1–§4) with its title hanging in the margin. `bleed` makes it the size container for a full-bleed figure. |
 | `StatementLabel` | "Definition 1.1.", "Theorem 2.3." in small caps, hanging in the margin on large screens. |
 | `Statement` | A labelled statement: label + body. In §3 each problem or conjecture is followed by a one-line status: "Status" in small caps, then 15px `--graphite` text, upright. |
 | `Qed` | The ∎ that ends a proof or the page. |
@@ -184,9 +193,10 @@ At most one or two marks per statement. Marks are emphasis, not decoration.
 
 | Component | Use |
 |---|---|
-| `LemmaGraph` + `GraphHighlight` | §2's figure, in time order and drawn to scale: one month is 30 units, so results months apart sit months apart. A quiet gap of more than 18 months is shortened (six months after the last result, a break `//` on the axis, then from January of the next result's year). The figure is wider than the page, so on wide screens it scrolls sideways in a `ScrollFrame` that opens at the newest end; in print it shrinks to the page. Year labels sit on each January, and it ends with the open problems of §3. An arrow from A to B means A leads to B (a school leads to its projects; no project leads to another). Dashed means not happened yet. Under the years, a thin `--graphite` curly brace groups the projects of each Fontys semester: it runs on the time axis from the semester's first month to its last, and a brace that would meet its neighbour drops one row lower. Its label has three 13px lines: "Semester 3", "Full-Stack", "Sep 2025 – Feb 2026". Braces are hidden from screen readers; each node's label names its group instead. When three or more arrows leave one box (Fontys), they share a trunk: down into the gap below the box, along it, then a branch up or down just before each result, so none cross. A target just past a box, above or below it, is reached by a quarter-curve from its top or bottom edge. Hover or focus a node to light up what led to it. It works both ways with §2: hovering or focusing a project statement (`data-statement`, linked through `GraphHighlight`'s `scope`) lights its node and what led to it, and lighting a node marks its statement; meanwhile the other statements step back to `--graphite` (AA in both modes) and their hand marks fade to 40% (only the strokes, never the words). If the lit node is outside the scroll frame, the frame does not move; the "Earlier" or "Later" button that would show it turns `--pen` instead. Only colour changes, at once. Phones get the same nodes as a list in time order, with the arrows as arcs on the left and each group (a semester, or "Volunteer work") as a small heading above its first project. The drawing itself is `ResultGraph` (same file), which `/system` shows with example nodes. |
-| `ScrollFrame` | The frame around a figure wider than the page (Figure 1). A named, focusable region ("Figure 1, scrolls sideways"), so arrow keys scroll it. With JavaScript it opens at the newest (right) end; a 3rem fade from `--paper` to transparent sits at each edge where more is hidden that way, and only there; under it, four 15px text buttons in sentence case, "Earliest", "Earlier", "Later", "Latest" (`--graphite` with a `--rule` underline; no underline when already at that end; `--pen` while a lit result is hidden that way). The buttons scroll smoothly, or jump with reduced motion, and the fades do not animate then. Without JavaScript it starts at the left with a fade on the right, and the buttons are hidden. Hidden in print. |
-| `RoseCurve` (`rosePath`) | Each project's fingerprint, a rose curve r = cos(k/d · θ) picked from a fixed set of eight clearly different roses by a hash of its slug; if an older project already has that rose, the next free one is used, so no two projects share a flower. Only on the graph. |
+| `PlateStrip` | §2's Figure 1: one plate per project, **newest first**, in a strip that runs edge to edge (`.bleed`) with its first plate on the text column's left edge. Above each plate a 13px `--graphite` line: "Theorem 2.1" left, the period right. The plate is `--paper` with a `--rule` hairline, 400 × 300px from tablets up (80% of the screen × 240px on phones); the project's rose in `--pen` fills its upper part, and at the bottom left sit the title (23px), the theorem (15px italic `--graphite`) and its origin in CameFrom's words (13px `--graphite`, plain text because the plate is a link). The rose draws itself the first time the plate is seen (InkReveal); on hover or focus the plate rises 6px and its hairline turns `--pen` (only transform and colour, 200ms; no rise with reduced motion). Each plate links to `#theorem-<slug>` and is named by its title and number. Above the strip: "Plates 1–8, newest first" and an "n / 8" counter (the first plate in view), then a ruler: small `--graphite` ticks, a longer tick and the year where each start year begins, and a `--margin` window over the part in view. The strip sits in a `ScrollFrame` (`newestFirst`): a focusable region "Projects, newest first", arrow keys, edge fades and the buttons. The mouse wheel scrolls it sideways while it can still move (at either end the page scrolls), a mouse can drag it (a drag is not a click), touch swipes; snap to plate starts is proximity, off while wheeling or dragging. The pointer is a crosshair; no scrollbar. A hand note "scroll, drag or / pick a plate" sits in the right-hand space on wide screens. Without JavaScript it is a plain row of links (caption without "or use the buttons"); in print a grid, two per row, no ruler. |
+| `LemmaGraph` + `GraphHighlight` | Formerly §2's figure (now only on `/system`, as `ResultGraph`), in time order and drawn to scale: one month is 30 units, so results months apart sit months apart. A quiet gap of more than 18 months is shortened (six months after the last result, a break `//` on the axis, then from January of the next result's year). The figure is wider than the page, so on wide screens it scrolls sideways in a `ScrollFrame` that opens at the newest end; in print it shrinks to the page. Year labels sit on each January, and it ends with the open problems of §3. An arrow from A to B means A leads to B (a school leads to its projects; no project leads to another). Dashed means not happened yet. Under the years, a thin `--graphite` curly brace groups the projects of each Fontys semester: it runs on the time axis from the semester's first month to its last, and a brace that would meet its neighbour drops one row lower. Its label has three 13px lines: "Semester 3", "Full-Stack", "Sep 2025 – Feb 2026". Braces are hidden from screen readers; each node's label names its group instead. When three or more arrows leave one box (Fontys), they share a trunk: down into the gap below the box, along it, then a branch up or down just before each result, so none cross. A target just past a box, above or below it, is reached by a quarter-curve from its top or bottom edge. Hover or focus a node to light up what led to it. It works both ways with §2: hovering or focusing a project statement (`data-statement`, linked through `GraphHighlight`'s `scope`) lights its node and what led to it, and lighting a node marks its statement; meanwhile the other statements step back to `--graphite` (AA in both modes) and their hand marks fade to 40% (only the strokes, never the words). If the lit node is outside the scroll frame, the frame does not move; the "Earlier" or "Later" button that would show it turns `--pen` instead. Only colour changes, at once. Phones get the same nodes as a list in time order, with the arrows as arcs on the left and each group (a semester, or "Volunteer work") as a small heading above its first project. The drawing itself is `ResultGraph` (same file), which `/system` shows with example nodes. |
+| `ScrollFrame` | The frame around a figure wider than the page (the graph, the plate strip). A named, focusable region ("Figure 1, scrolls sideways"), so arrow keys scroll it. With JavaScript it opens at the newest (right) end (with `newestFirst`, the newest end is on the left: it opens there and the buttons read "Latest", "Later" | "Earlier", "Earliest"); a 3rem fade from `--paper` to transparent sits at each edge where more is hidden that way, and only there; under it, four 15px text buttons in sentence case, "Earliest", "Earlier", "Later", "Latest" (`--graphite` with a `--rule` underline; no underline when already at that end; `--pen` while a lit result is hidden that way). The buttons scroll smoothly, or jump with reduced motion, and the fades do not animate then. Without JavaScript it starts at the left with a fade on the right, and the buttons are hidden. Hidden in print. |
+| `RoseCurve` (`rosePath`) | Each project's fingerprint, a rose curve r = cos(k/d · θ) picked from a fixed set of eight clearly different roses by a hash of its slug; if an older project already has that rose, the next free one is used, so no two projects share a flower. Only on the graph and the plates. |
 | `ProofChart` | Line chart in a proof: dashed reference series vs solid main series, drawn at real pixel width so labels stay 12px on phones, with a plain-language takeaway underneath. |
 | `.graph-paper` | Squared paper (20px squares). Only behind the hero and the graph. |
 
@@ -277,7 +287,7 @@ split across pages. New sections must keep this working.
 | `A · B · C` meta strings or tech-tag lists | Write sentences (the role line on the link-preview image is the one kept exception) |
 | `↓` `↗` arrows on links and buttons | Plain underlined links |
 | Rounded cards, boxes, drop shadows | The page is paper; use space and labels |
-| Rose curves or graph paper outside the graph and hero | Decoration loses meaning when repeated |
+| Rose curves or graph paper outside the graph, the plates and the hero | Decoration loses meaning when repeated |
 | Fourier dividers between sections | Tried; too repetitive |
 | Lines over 66 characters | Hard to read |
 
