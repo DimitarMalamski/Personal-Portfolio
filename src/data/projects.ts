@@ -54,6 +54,10 @@ export type Project = {
   uses: string[];
   /** Start as a decimal year (2025.67 = September 2025), for ordering. */
   start: number;
+  /** A 960 × 720 screenshot in public/plates/, shown on the project's plate. */
+  shot?: string;
+  /** The screenshot is light on dark: invert it so its text becomes ink. */
+  shotDark?: boolean;
   chart?: ProjectChart;
 };
 
@@ -86,6 +90,7 @@ export const projects: Project[] = [
   },
   {
     slug: "eventflow",
+    shot: "/plates/eventflow.webp",
     short: "Eventflow",
     uses: ["fontys"],
     title: "Eventflow",
@@ -110,6 +115,7 @@ export const projects: Project[] = [
   },
   {
     slug: "careerpath",
+    shot: "/plates/careerpath.webp",
     short: "CareerPath",
     uses: ["fontys"],
     title: "CareerPath",
@@ -191,6 +197,8 @@ export const projects: Project[] = [
   },
   {
     slug: "runway",
+    shot: "/plates/runway.webp",
+    shotDark: true,
     short: "Runway",
     uses: ["fontys"],
     title: "Runway AI Stylist",
