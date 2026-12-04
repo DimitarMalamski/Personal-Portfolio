@@ -5,6 +5,8 @@
  * itself when the note scrolls into view (see InkReveal).
  *
  * Place it inside a `relative` element; it sits just right of that element.
+ * With `free`, it sits wherever `style` puts it instead (used inside a
+ * figure that scrolls, so the note moves with what it points at).
  */
 
 type Arrow = "left" | "down-left";
@@ -30,10 +32,14 @@ export default function MarginNote({
   children,
   arrow = "left",
   className = "top-0",
+  free = false,
+  style,
 }: {
   children: React.ReactNode;
   arrow?: Arrow;
   className?: string;
+  free?: boolean;
+  style?: React.CSSProperties;
 }) {
   const a = arrows[arrow];
   const svg = (
@@ -62,7 +68,10 @@ export default function MarginNote({
     <span
       aria-hidden
       data-ink
-      className={`margin-note ink-draw pointer-events-none absolute left-[calc(100%+1.25rem)] hidden w-44 xl:flex ${
+      style={style}
+      className={`margin-note ink-draw pointer-events-none absolute hidden w-44 ${
+        free ? "md:flex" : "left-[calc(100%+1.25rem)] xl:flex"
+      } ${
         arrow === "left" ? "items-start gap-1" : "flex-col"
       } ${className}`}
     >

@@ -355,8 +355,8 @@ story yet, which stays a possible later step).
   keep the time-ordered list. In print it shrinks to the page.
 - The arrows out of Fontys share a trunk below it and branch to each
   result, so none cross. Keenfinity moves below the trunk (lane 3).
-- The §2 margin note now points at the Fontys box, which is visible
-  before any scrolling.
+- The §2 handwritten note lives inside the scrolling frame and points at
+  the Fontys box, so it moves with the graph.
 - The caption says the figure is drawn to scale, that quiet years are
   shortened, and to scroll sideways.
 

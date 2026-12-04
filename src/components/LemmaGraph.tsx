@@ -6,6 +6,7 @@ import {
 } from "@/data/profile";
 import type { NumberedProject } from "@/data/projects";
 import { rosePath } from "@/components/RoseCurve";
+import MarginNote from "@/components/MarginNote";
 import GraphHighlight from "@/components/GraphHighlight";
 
 /*
@@ -689,13 +690,19 @@ export function ResultGraph({
   nodes,
   lanes = {},
   className,
+  note,
 }: {
   nodes: GraphNode[];
   lanes?: Record<string, number>;
   className?: string;
+  /** A handwritten note pointing down at the top of node `at` (wide only). */
+  note?: { at: string; text: string };
 }) {
   const placed = place(nodes, lanes);
   const wide = wideLayout(placed);
+  const target = note && placed.find((n) => n.id === note.at);
+  // The note's arrow tip is about 9 across and 117 down from its corner.
+  const tip = target && wide.box(target);
   return (
     <GraphHighlight className={className}>
       {/*
@@ -703,12 +710,23 @@ export function ResultGraph({
         own frame (shift + wheel, a trackpad, or Tab through its results).
       */}
       <div className="graph-scroll hidden overflow-x-auto pb-2 md:block">
-        <Graph
-          nodes={placed}
-          layout={wide}
-          className="block"
-          width={wide.width}
-        />
+        <div className="relative" style={{ width: wide.width }}>
+          <Graph
+            nodes={placed}
+            layout={wide}
+            className="block"
+            width={wide.width}
+          />
+          {note && tip && (
+            <MarginNote
+              arrow="down-left"
+              free
+              style={{ left: tip.x + tip.w - 66, top: tip.y - 121 }}
+            >
+              {note.text}
+            </MarginNote>
+          )}
+        </div>
       </div>
       <Graph
         nodes={placed}
@@ -730,11 +748,12 @@ export default function LemmaGraph({
         nodes={buildNodes(projects)}
         lanes={LANES}
         className="wide-figure"
+        note={{ at: "fontys", text: "point at a box: it lights up what led to it" }}
       />
       <figcaption className="mt-4 max-w-[38rem] text-[0.9375rem]">
         <span className="font-bold">Figure 1.</span> What led to what.
         Results in time order, from 2019 to the open problems of §3, drawn to
-        scale by month; quiet years are shortened (≈ on the axis). Scroll
+        scale by month; quiet years are shortened (// on the axis). Scroll
         sideways to see it all. An arrow from A to B means A leads to B; Fontys projects are grouped by semester, and dashed boxes are
         still open. Point at a result to light up what led to it; select it to
         go to its statement.
