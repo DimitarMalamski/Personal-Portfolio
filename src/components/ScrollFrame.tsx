@@ -8,6 +8,10 @@ import { useEffect, useId, useRef, useSyncExternalStore } from "react";
  * the newest (right) end, fades the edges where more is hidden that way,
  * and shows four text buttons under it. Without JavaScript it starts at
  * the left, with a fade on the right, and the buttons stay hidden.
+ *
+ * With `newestFirst` (the plate strip) the newest end is on the left: it
+ * opens there, and the buttons read "Latest", "Later" | "Earlier",
+ * "Earliest".
  */
 
 const noop = () => () => {};
@@ -15,11 +19,17 @@ const noop = () => () => {};
 export default function ScrollFrame({
   label,
   className = "",
+  frameClassName = "graph-scroll overflow-x-auto pb-2",
+  newestFirst = false,
   children,
 }: {
   /** The region's name, read out when it gets focus. */
   label: string;
   className?: string;
+  /** Classes of the scrolling element itself. */
+  frameClassName?: string;
+  /** The newest end is on the left (and the frame opens there). */
+  newestFirst?: boolean;
   children: React.ReactNode;
 }) {
   const id = useId();
@@ -48,7 +58,7 @@ export default function ScrollFrame({
     };
 
     // Open at the newest end.
-    el.scrollLeft = el.scrollWidth;
+    if (!newestFirst) el.scrollLeft = el.scrollWidth;
     update();
     el.addEventListener("scroll", update, { passive: true });
     const resize = new ResizeObserver(update);
@@ -57,7 +67,7 @@ export default function ScrollFrame({
       el.removeEventListener("scroll", update);
       resize.disconnect();
     };
-  }, [ready]);
+  }, [ready, newestFirst]);
 
   const go = (to: "start" | "back" | "forward" | "end") => {
     const el = frame.current;
@@ -95,7 +105,7 @@ export default function ScrollFrame({
           role="region"
           aria-label={label}
           tabIndex={0}
-          className="graph-scroll overflow-x-auto pb-2"
+          className={frameClassName}
         >
           {children}
         </div>
@@ -109,12 +119,12 @@ export default function ScrollFrame({
           className="scroll-controls mt-2 flex justify-between text-[0.9375rem]"
         >
           <span className="flex gap-5">
-            {button("start", "Earliest")}
-            {button("back", "Earlier")}
+            {button("start", newestFirst ? "Latest" : "Earliest")}
+            {button("back", newestFirst ? "Later" : "Earlier")}
           </span>
           <span className="flex gap-5">
-            {button("forward", "Later")}
-            {button("end", "Latest")}
+            {button("forward", newestFirst ? "Earlier" : "Later")}
+            {button("end", newestFirst ? "Earliest" : "Latest")}
           </span>
         </div>
       )}
