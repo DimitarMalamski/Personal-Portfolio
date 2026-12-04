@@ -8,6 +8,7 @@ import type { NumberedProject } from "@/data/projects";
 import { rosePath } from "@/components/RoseCurve";
 import MarginNote from "@/components/MarginNote";
 import GraphHighlight from "@/components/GraphHighlight";
+import ScrollFrame from "@/components/ScrollFrame";
 
 /*
  * §2's figure: what led to what, in time order. An arrow from A to B means
@@ -691,12 +692,15 @@ export function ResultGraph({
   lanes = {},
   className,
   note,
+  frameLabel = "Figure, scrolls sideways",
 }: {
   nodes: GraphNode[];
   lanes?: Record<string, number>;
   className?: string;
   /** A handwritten note pointing down at the top of node `at` (wide only). */
   note?: { at: string; text: string };
+  /** Name of the sideways-scrolling frame on wide screens. */
+  frameLabel?: string;
 }) {
   const placed = place(nodes, lanes);
   const wide = wideLayout(placed);
@@ -707,9 +711,9 @@ export function ResultGraph({
     <GraphHighlight className={className}>
       {/*
         Drawn to scale, so wider than the page: it scrolls sideways in its
-        own frame (shift + wheel, a trackpad, or Tab through its results).
+        own frame, which opens at the newest end (see ScrollFrame).
       */}
-      <div className="graph-scroll hidden overflow-x-auto pb-2 md:block">
+      <ScrollFrame label={frameLabel} className="hidden md:block">
         <div className="relative" style={{ width: wide.width }}>
           <Graph
             nodes={placed}
@@ -727,7 +731,7 @@ export function ResultGraph({
             </MarginNote>
           )}
         </div>
-      </div>
+      </ScrollFrame>
       <Graph
         nodes={placed}
         layout={narrowLayout(placed)}
@@ -749,12 +753,13 @@ export default function LemmaGraph({
         lanes={LANES}
         className="wide-figure"
         note={{ at: "fontys", text: "point at a box: it lights up what led to it" }}
+        frameLabel="Figure 1, scrolls sideways"
       />
       <figcaption className="mt-4 max-w-[38rem] text-[0.9375rem]">
         <span className="font-bold">Figure 1.</span> What led to what.
         Results in time order, from 2019 to the open problems of §3, drawn to
         scale by month; quiet years are shortened (// on the axis). Scroll
-        sideways to see it all. An arrow from A to B means A leads to B; Fontys projects are grouped by semester, and dashed boxes are
+        sideways to see it all: the newest results are on the right. An arrow from A to B means A leads to B; Fontys projects are grouped by semester, and dashed boxes are
         still open. Point at a result to light up what led to it; select it to
         go to its statement.
       </figcaption>

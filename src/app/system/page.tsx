@@ -332,7 +332,10 @@ export default function SystemPage() {
                 <ResultGraph nodes={GRAPH} lanes={GRAPH_LANES} />
                 <figcaption className="mt-3 text-[0.9375rem] text-graphite">
                   Figure N.2. A graph of results with one node of each kind
-                  and one group. Point at one to light up what led to it.
+                  and one group. Point at one to light up what led to it. On
+                  wide screens it sits in a frame that scrolls sideways and
+                  opens at the newest end: a fade marks each side with more
+                  to see, and the buttons under it move along.
                 </figcaption>
               </figure>
               <p>

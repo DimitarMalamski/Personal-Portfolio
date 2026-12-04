@@ -372,6 +372,60 @@ html:not([data-intro]) .hero-skip {
   }
 }
 
+/*
+ * A frame for a figure wider than the page (ScrollFrame). A paper-coloured
+ * fade at an edge says more is hidden that way; it shows only on that side.
+ */
+.scroll-fade {
+  position: absolute;
+  top: 0;
+  bottom: var(--bar, 0px);
+  width: 3rem;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.scroll-fade-left {
+  left: 0;
+  background: linear-gradient(to right, var(--paper), transparent);
+}
+
+.scroll-fade-right {
+  right: 0;
+  background: linear-gradient(to left, var(--paper), transparent);
+}
+
+[data-more-left] .scroll-fade-left,
+[data-more-right] .scroll-fade-right {
+  opacity: 1;
+}
+
+.scroll-control {
+  color: var(--pen);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--pen) 40%, transparent);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.scroll-control:hover {
+  text-decoration-color: var(--pen);
+}
+
+/* At that end already: graphite, no underline. */
+.scroll-control[aria-disabled="true"] {
+  color: var(--graphite);
+  text-decoration: none;
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-fade {
+    transition: none;
+  }
+}
+
 /* §2 lemma graph: hovering a result dims everything that didn't lead to it. */
 .lemma-node,
 .lemma-edge {
@@ -470,9 +524,15 @@ html:not([data-intro]) .hero-skip {
 
   /* The paper is narrower than a laptop: use the left-to-right graph anyway,
      shrunk to the page instead of scrolling. */
+  .scroll-frame,
   .graph-scroll {
     display: block !important;
     overflow: visible !important;
+  }
+
+  .scroll-fade,
+  .scroll-controls {
+    display: none !important;
   }
 
   .lemma-graph-wide {
