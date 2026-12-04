@@ -132,7 +132,7 @@ function Part({
         id={`${id}-title`}
         className="relative mb-6 mt-16 text-[1.4375rem] leading-tight sm:text-[1.875rem]"
       >
-        <span className="mr-3 text-graphite md:absolute md:right-full md:mr-14">
+        <span className="mr-3 text-graphite md:absolute md:right-full md:mr-14 lg:mr-12">
           {number}
         </span>
         {title}
@@ -427,9 +427,14 @@ export default function SystemPage() {
                 edge to window edge. The ruler above maps the whole row; its
                 red window and the counter follow the scroll. The wheel,
                 a drag, a swipe, the arrow keys and the buttons all move it,
-                and each plate links to its statement.
+                and each plate links to its project page (here, to the
+                statement below).
               </p>
-              <PlateStrip projects={PLATES} number="N.4" />
+              <PlateStrip
+                projects={PLATES}
+                number="N.4"
+                linkPrefix="#theorem-"
+              />
               <p id="theorem-example-plate">
                 <i>Theorem N.10 (an older result).</i> The third plate links
                 here.

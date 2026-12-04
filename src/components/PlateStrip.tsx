@@ -11,7 +11,7 @@ import type { NumberedProject } from "@/data/projects";
  * runs from window edge to window edge and scrolls sideways (see
  * ScrollFrame for focus, fades and buttons). Each plate shows the
  * project's own rose, which draws itself the first time the plate is seen
- * (InkReveal), and links to its statement below.
+ * (InkReveal), and links to its project page (`/proofs/<slug>`).
  *
  * Above the row, a ruler maps the whole row: a tick per year where its
  * projects begin, and a red window over the part in view. The mouse wheel
@@ -74,11 +74,17 @@ function Ruler({ projects }: { projects: PlateProject[] }) {
   );
 }
 
-function Plate({ project: p }: { project: PlateProject }) {
+function Plate({
+  project: p,
+  href,
+}: {
+  project: PlateProject;
+  href: string;
+}) {
   return (
     <li data-plate className="shrink-0 snap-start">
       <a
-        href={`#theorem-${p.slug}`}
+        href={href}
         aria-labelledby={`plate-${p.slug}-title plate-${p.slug}-number`}
         draggable={false}
         data-shot={p.shot ? "" : undefined}
@@ -143,11 +149,15 @@ function Plate({ project: p }: { project: PlateProject }) {
 export default function PlateStrip({
   projects,
   number = "1",
+  linkPrefix = "/proofs/",
 }: {
   /** Newest first. */
   projects: PlateProject[];
   /** The figure's number in its caption. */
   number?: string;
+  /** A plate links to this plus its slug: its project page by default
+   * (/system links its example plates to anchors). */
+  linkPrefix?: string;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const count = useRef<HTMLSpanElement>(null);
@@ -261,7 +271,7 @@ export default function PlateStrip({
         >
           <ol className="bleed-pad relative flex w-max gap-5">
             {projects.map((p) => (
-              <Plate key={p.slug} project={p} />
+              <Plate key={p.slug} project={p} href={`${linkPrefix}${p.slug}`} />
             ))}
           </ol>
         </ScrollFrame>
@@ -269,7 +279,7 @@ export default function PlateStrip({
       <figcaption className="mt-4 max-w-[38rem] text-[0.9375rem]">
         <span className="font-bold">Figure {number}.</span> The projects, newest
         first. Scroll sideways{ready && ", or use the buttons"}; select a plate
-        to go to its statement below.
+        to open its project.
       </figcaption>
     </figure>
   );
