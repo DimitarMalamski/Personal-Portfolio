@@ -64,14 +64,30 @@ export const axioms = [
 
 /** The Fontys semesters that have projects on the site (semester 1 has none). */
 export const fontysSemesters = [
-  { number: 2, name: "Software", projects: ["eventflow"] },
-  { number: 3, name: "Full-Stack", projects: ["careerpath", "sofft-dashboard"] },
+  {
+    number: 2,
+    name: "Software",
+    dates: "Feb – Jun 2025",
+    projects: ["eventflow"],
+  },
+  {
+    number: 3,
+    name: "Full-Stack",
+    dates: "Sep 2025 – Feb 2026",
+    projects: ["careerpath", "sofft-dashboard"],
+  },
   {
     number: 4,
     name: "Machine Learning",
+    dates: "Feb – Jun 2026",
     projects: ["dropout-predictor", "runway"],
   },
-  { number: 5, name: "Internship", projects: ["keenfinity"] },
+  {
+    number: 5,
+    name: "Internship",
+    dates: "Sep 2026 – Feb 2027",
+    projects: ["keenfinity"],
+  },
 ];
 
 /** Work that is neither SoftUni nor Fontys, labelled on its own in §2. */

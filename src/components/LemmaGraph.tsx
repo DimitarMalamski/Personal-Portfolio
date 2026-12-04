@@ -51,7 +51,7 @@ export type GraphNode = {
    * phones. Groups with `brace` (the Fontys semesters) also get a brace
    * under the years on wide screens.
    */
-  group?: { name: string; detail?: string; brace?: boolean };
+  group?: { name: string; detail?: string; dates?: string; brace?: boolean };
 };
 
 /** Row of each node on wide screens (0 = top). */
@@ -81,7 +81,13 @@ const label = (n: GraphNode) => `${n.kind} ${n.number}`;
 /** A project's Fontys semester (with a brace), or other work it was. */
 function groupOf(slug: string): GraphNode["group"] {
   const s = fontysSemesters.find((s) => s.projects.includes(slug));
-  if (s) return { name: `Semester ${s.number}`, detail: s.name, brace: true };
+  if (s)
+    return {
+      name: `Semester ${s.number}`,
+      detail: s.name,
+      dates: s.dates,
+      brace: true,
+    };
   const o = otherWork.find((o) => o.projects.includes(slug));
   return o && { name: o.name };
 }
@@ -198,6 +204,29 @@ function groupsOf(nodes: Placed[]): Group[] {
 /* Wide: boxes 168 × 52, slots 104 apart, lanes 88 apart. */
 const W = { w: 168, h: 52, step: 104, lane: 88, x0: 6, y0: 16 };
 
+/** Height of one row of braces with its two-line label. */
+const BRACE_ROW = 50;
+
+/**
+ * Each semester's brace runs under the full width of its boxes, from the
+ * first box's left edge to the last box's right edge. Boxes of neighbouring
+ * slots overlap side by side, so a brace that would meet the one before it
+ * drops to the next row.
+ */
+function braceRows(nodes: Placed[]) {
+  const ends: number[] = [];
+  return groupsOf(nodes)
+    .filter((g) => g.brace)
+    .map((g) => {
+      const x1 = W.x0 + g.first.slot * W.step;
+      const x2 = W.x0 + g.last.slot * W.step + W.w;
+      let row = 0;
+      while (ends[row] !== undefined && ends[row] + 12 > x1) row += 1;
+      ends[row] = x2;
+      return { g, x1, x2, row };
+    });
+}
+
 function wideLayout(nodes: Placed[]): Layout {
   const slots = Math.max(...nodes.map((n) => n.slot));
   const lanes = Math.max(...nodes.map((n) => n.lane));
@@ -208,8 +237,9 @@ function wideLayout(nodes: Placed[]): Layout {
     h: W.h,
   });
   const axis = W.y0 + lanes * W.lane + W.h + 20;
-  // Years under the axis, then the braces and their two-line labels.
-  const below = groupsOf(nodes).some((g) => g.brace) ? 74 : 28;
+  // Years under the axis, then the rows of braces with two-line labels.
+  const rows = Math.max(0, ...braceRows(nodes).map((b) => b.row + 1));
+  const below = rows ? 30 + rows * BRACE_ROW : 28;
   // Arrows out of each node, to spread the ones that leave the same box.
   const outOf = (n: Placed) => nodes.filter((m) => m.uses.includes(n.id));
   const side = (a: Placed, b: Placed) => Math.sign(b.lane - a.lane);
@@ -433,13 +463,13 @@ function Graph({
             );
           }
           if (!g.brace) return null;
-          // A brace under the years, from the left edge of the group's
-          // first box (on its year tick) to just before the next slot, so
-          // it lines up with the boxes and never meets the next brace.
-          const x1 = layout.box(g.first).x;
-          const x2 = layout.box(g.last).x + W.step - 8;
+          // A brace under the years, under the full width of the group's
+          // boxes; one that would meet its neighbour sits a row lower.
+          const b = braceRows(nodes).find((b) => b.g.name === g.name);
+          if (!b) return null;
+          const { x1, x2 } = b;
           const mid = (x1 + x2) / 2;
-          const top = axisY + 30;
+          const top = axisY + 30 + b.row * BRACE_ROW;
           const h = 8;
           const r = 6;
           const m = top + h / 2;
@@ -452,10 +482,10 @@ function Graph({
                 strokeWidth={1}
               />
               <text x={mid} y={top + h + 15}>
-                {g.name}
+                {groupName(g)}
               </text>
               <text x={mid} y={top + h + 31}>
-                {g.detail}
+                {g.dates}
               </text>
             </g>
           );
