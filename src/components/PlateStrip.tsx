@@ -14,17 +14,9 @@ import type { NumberedProject } from "@/data/projects";
  * (InkReveal), and links to its statement below.
  *
  * Above the row, a ruler maps the whole row: a tick per year where its
- * projects begin, and a red window over the part in view. A mouse can drag
- * the row. Without JavaScript it is a plain row of links that scrolls
- * sideways.
- *
- * With a fine pointer from `md` up the block is pinned: it sticks below
- * the navbar inside a wrapper as tall as the block plus the row's
- * overflow, and the page's own scroll moves the row sideways, one pixel
- * for one pixel, so a fast scroll goes through the plates, not past them.
- * Moving the row itself (drag, arrow keys, Tab, a sideways swipe) scrolls
- * the page to match, and the buttons scroll the page. Otherwise (touch,
- * narrow) the wheel scrolls the row while it can still move.
+ * projects begin, and a red window over the part in view. The mouse wheel
+ * scrolls the row sideways while it can still move, and a mouse can drag
+ * it. Without JavaScript it is a plain row of links that scrolls sideways.
  *
  * A plate with a screenshot shows it in pen ink on hover or focus, in
  * place of the rose; on touch screens as a small inset in the top right
@@ -32,9 +24,6 @@ import type { NumberedProject } from "@/data/projects";
  */
 
 const noop = () => () => {};
-
-/** When the strip is pinned (see above). */
-const PIN = "(pointer: fine) and (min-width: 768px)";
 
 /** A project with its origin as plain text ("From Axiom A.3 (Fontys ICT)"). */
 export type PlateProject = NumberedProject & { origin: string };
@@ -159,23 +148,17 @@ export default function PlateStrip({
   /** The figure's number in its caption. */
   number?: string;
 }) {
-  const pin = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const count = useRef<HTMLSpanElement>(null);
-  // Set while pinned: moves the row by scrolling the page.
-  const steer = useRef<((left: number, b: ScrollBehavior) => boolean) | null>(
-    null,
-  );
   // False on the server and during hydration, true afterwards.
   const ready = useSyncExternalStore(noop, () => true, () => false);
   const n = projects.length;
 
   useEffect(() => {
-    const wrap = pin.current;
     const root = box.current;
     const el = root?.querySelector<HTMLElement>('[role="region"]');
     const win = root?.querySelector<HTMLElement>("[data-window]");
-    if (!wrap || !root || !el || !win) return;
+    if (!root || !el || !win) return;
     const plates = [...el.querySelectorAll<HTMLElement>("[data-plate]")];
     if (!plates.length) return;
 
@@ -196,69 +179,19 @@ export default function PlateStrip({
       if (count.current) count.current.textContent = String((i < 0 ? n - 1 : i) + 1);
     };
 
-    // Pinned: the page's scroll drives the row (see the comment above).
-    const media = window.matchMedia(PIN);
-    let pinned = false;
-    let last = -1; // the row's position as last set from the page
-    const travel = () => el.scrollWidth - el.clientWidth;
-    // The page's scroll position at which the row is at `left`.
-    const pageAt = (left: number) =>
-      window.scrollY +
-      wrap.getBoundingClientRect().top -
-      (parseFloat(getComputedStyle(root).top) || 0) +
-      left;
-    const follow = () => {
-      if (!pinned) return;
-      const x = Math.min(Math.max(window.scrollY - pageAt(0), 0), travel());
-      if (Math.abs(el.scrollLeft - x) >= 0.5) el.scrollLeft = x;
-      last = el.scrollLeft;
-    };
-    const fit = () => {
-      if (!pinned) return;
-      wrap.style.setProperty("--pin-h", `${root.offsetHeight + travel()}px`);
-      follow();
-    };
-    // The row moved by itself (drag, keys, focus): the page follows.
-    const lead = () => {
-      if (!pinned || Math.abs(el.scrollLeft - last) < 1) return;
-      last = el.scrollLeft;
-      window.scrollTo({ top: pageAt(last), behavior: "instant" });
-    };
-    const setPinned = () => {
-      pinned = media.matches;
-      wrap.toggleAttribute("data-pinned", pinned);
-      if (pinned) {
-        el.dataset.free = "";
-        fit();
-      } else {
-        delete el.dataset.free;
-        wrap.style.removeProperty("--pin-h");
-      }
-    };
-    steer.current = (left, behavior) => {
-      if (!pinned) return false;
-      window.scrollTo({ top: pageAt(left), behavior });
-      return true;
-    };
-
     // Scroll snap would pull every small wheel or drag step back to the
-    // plate it started from, so it is off while the row is being moved
-    // (and always while pinned).
+    // plate it started from, so it is off while the row is being moved.
     let rest = 0;
     const free = (ms?: number) => {
       el.dataset.free = "";
       clearTimeout(rest);
-      if (ms)
-        rest = window.setTimeout(() => {
-          if (!pinned) delete el.dataset.free;
-        }, ms);
+      if (ms) rest = window.setTimeout(() => delete el.dataset.free, ms);
     };
 
-    // Not pinned: the wheel scrolls the row sideways while it can still
-    // move; at either end the page scrolls as usual.
+    // The wheel scrolls the row sideways while it can still move; at
+    // either end the page scrolls as usual.
     const onWheel = (e: WheelEvent) => {
-      if (pinned || e.ctrlKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX))
-        return;
+      if (e.ctrlKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
       const dy = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaY;
       const max = el.scrollWidth - el.clientWidth;
       if ((dy > 0 && el.scrollLeft < max - 1) || (dy < 0 && el.scrollLeft > 1)) {
@@ -302,29 +235,17 @@ export default function PlateStrip({
       }
     };
 
-    setPinned();
     update();
-    media.addEventListener("change", setPinned);
-    window.addEventListener("scroll", follow, { passive: true });
     el.addEventListener("scroll", update, { passive: true });
-    el.addEventListener("scroll", lead, { passive: true });
     el.addEventListener("wheel", onWheel, { passive: false });
     el.addEventListener("pointerdown", onDown);
     window.addEventListener("pointermove", onMove);
     window.addEventListener("pointerup", onUp);
     window.addEventListener("pointercancel", onUp);
-    const resize = new ResizeObserver(() => {
-      fit();
-      update();
-    });
+    const resize = new ResizeObserver(update);
     resize.observe(el);
-    resize.observe(root);
     return () => {
-      steer.current = null;
-      media.removeEventListener("change", setPinned);
-      window.removeEventListener("scroll", follow);
       el.removeEventListener("scroll", update);
-      el.removeEventListener("scroll", lead);
       el.removeEventListener("wheel", onWheel);
       el.removeEventListener("pointerdown", onDown);
       window.removeEventListener("pointermove", onMove);
@@ -337,30 +258,27 @@ export default function PlateStrip({
 
   return (
     <figure className="plate-strip">
-      <div ref={pin} className="plate-pin">
-        <div ref={box} className="bleed">
-          <div className="bleed-pad">
-            <p className="mb-2 flex justify-between gap-4 text-[0.9375rem] text-graphite">
-              <span>Plates 1–{n}, newest first</span>
-              <span className="tabular plate-count">
-                <span ref={count}>1</span> / {n}
-              </span>
-            </p>
-            <Ruler projects={projects} />
-          </div>
-          <ScrollFrame
-            label="Projects, newest first"
-            newestFirst
-            frameClassName="plate-scroll overflow-x-auto pt-2 pb-6"
-            onScrollTo={(left, b) => steer.current?.(left, b) ?? false}
-          >
-            <ol className="bleed-pad relative flex w-max gap-5">
-              {projects.map((p) => (
-                <Plate key={p.slug} project={p} />
-              ))}
-            </ol>
-          </ScrollFrame>
+      <div ref={box} className="bleed">
+        <div className="bleed-pad">
+          <p className="mb-2 flex justify-between gap-4 text-[0.9375rem] text-graphite">
+            <span>Plates 1–{n}, newest first</span>
+            <span className="tabular plate-count">
+              <span ref={count}>1</span> / {n}
+            </span>
+          </p>
+          <Ruler projects={projects} />
         </div>
+        <ScrollFrame
+          label="Projects, newest first"
+          newestFirst
+          frameClassName="plate-scroll overflow-x-auto pt-2 pb-6"
+        >
+          <ol className="bleed-pad relative flex w-max gap-5">
+            {projects.map((p) => (
+              <Plate key={p.slug} project={p} />
+            ))}
+          </ol>
+        </ScrollFrame>
       </div>
       <figcaption className="mt-4 max-w-[38rem] text-[0.9375rem]">
         <span className="font-bold">Figure {number}.</span> The projects, newest
