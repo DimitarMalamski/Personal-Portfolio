@@ -12,9 +12,6 @@ import { useEffect, useId, useRef, useSyncExternalStore } from "react";
  * With `newestFirst` (the plate strip) the newest end is on the left: it
  * opens there, and the buttons read "Latest", "Later" | "Earlier",
  * "Earliest".
- *
- * `onScrollTo` lets the owner move the row another way (the pinned plate
- * strip scrolls the page instead); it returns true when it did.
  */
 
 const noop = () => () => {};
@@ -24,7 +21,6 @@ export default function ScrollFrame({
   className = "",
   frameClassName = "graph-scroll overflow-x-auto pb-2",
   newestFirst = false,
-  onScrollTo,
   children,
 }: {
   /** The region's name, read out when it gets focus. */
@@ -34,8 +30,6 @@ export default function ScrollFrame({
   frameClassName?: string;
   /** The newest end is on the left (and the frame opens there). */
   newestFirst?: boolean;
-  /** Moves the row to `left` itself; returns false to let the frame do it. */
-  onScrollTo?: (left: number, behavior: ScrollBehavior) => boolean;
   children: React.ReactNode;
 }) {
   const id = useId();
@@ -82,19 +76,10 @@ export default function ScrollFrame({
       "(prefers-reduced-motion: reduce)",
     ).matches;
     const behavior: ScrollBehavior = reduced ? "auto" : "smooth";
-    const max = el.scrollWidth - el.clientWidth;
     const step = el.clientWidth * 0.8;
-    const left =
-      to === "start"
-        ? 0
-        : to === "end"
-          ? max
-          : Math.min(
-              Math.max(el.scrollLeft + (to === "back" ? -step : step), 0),
-              max,
-            );
-    if (onScrollTo?.(left, behavior)) return;
-    el.scrollTo({ left, behavior });
+    if (to === "start") el.scrollTo({ left: 0, behavior });
+    else if (to === "end") el.scrollTo({ left: el.scrollWidth, behavior });
+    else el.scrollBy({ left: to === "back" ? -step : step, behavior });
   };
 
   const button = (to: "start" | "back" | "forward" | "end", text: string) => (
