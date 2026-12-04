@@ -17,7 +17,7 @@ for Dimitar to approve).
 | Tagline: "I build software where art meets math." | confirmed |
 | As a kid he wanted to be an artist and took drawing lessons for a few years; he also loved math and wanted to combine the two, which led him to computers | confirmed |
 | Personal side: gym (mornings), fashion, mathematics, music | confirmed |
-| Languages: Bulgarian (native), English (fluent, IELTS), Dutch (learning, A2), Russian (A2) | confirmed |
+| Languages: Bulgarian (native), English (fluent, IELTS), Dutch (A1 done, starting A2 in December 2026), Russian (A2) | confirmed |
 
 ## Education
 
@@ -59,7 +59,7 @@ for Dimitar to approve).
 |---|---|
 | Software Engineering Intern at Keenfinity Group (Inspiring Audio), Eindhoven, September 2026 – February 2027 | confirmed |
 | The Keenfinity internship counts toward the Fontys Bachelor of ICT (confirmed by Dimitar, December 2026) | confirmed |
-| Learning Dutch (A2) | confirmed |
+| Learning Dutch: A1 done, starting A2 in December 2026 | confirmed |
 | Member of the IT committee of PROXY (Fontys ICT international student association) since July 2026 | confirmed |
 
 ## Work and projects

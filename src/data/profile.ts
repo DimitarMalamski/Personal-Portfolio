@@ -16,7 +16,7 @@ export const now = [
     label: "Working",
     text: "Software Engineering Intern at Keenfinity Group (Inspiring Audio), Eindhoven, Sep 2026 – Feb 2027",
   },
-  { label: "Learning", text: "Dutch (A2)" },
+  { label: "Learning", text: "Dutch (A1, starting A2)" },
   { label: "Studying", text: "Calculus, for the TU Delft bridging programme" },
 ];
 
