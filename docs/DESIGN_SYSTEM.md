@@ -205,7 +205,7 @@ the email, LinkedIn and GitHub entries of §4). Labels are 15px small caps in
 `--graphite`, text is 15px `--ink`, links `--pen`. Three columns from
 `sm` up; on phones, one row per field with the label on the left. It must
 stay in the first screen at 1280×800 and on a phone, so the drawing is
-`clamp(160px, 33vh, 340px)` tall, and on phones at most 26svh (so it all fits at 360×640). The front matter replaced the old role line ("Software engineering student · Eindhoven"), which now appears only on the link-preview image. Quiet on purpose: the drawing stays the
+`clamp(160px, 33vh, 340px)` tall, and on phones `clamp(96px, 70svh − 352px, 340px)`: about 26svh on a tall phone (375×812), shorter on a small one, so it all fits at 360×640. The front matter replaced the old role line ("Software engineering student · Eindhoven"), which now appears only on the link-preview image. Quiet on purpose: the drawing stays the
 one bold thing. It prints; the buttons do not.
 
 ### 5.7 Interface pieces
