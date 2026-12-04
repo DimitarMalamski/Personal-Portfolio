@@ -197,7 +197,7 @@ export default function Hero() {
       />
 
       <div className="relative w-full max-w-2xl">
-        <div className="relative h-[clamp(160px,30vh,340px)] w-full">
+        <div className="relative h-[clamp(120px,26svh,340px)] w-full md:h-[clamp(160px,33vh,340px)]">
           <svg
             className="hero-final absolute inset-0 h-full w-full transition-opacity duration-500"
             viewBox={`${-VIEW} ${-VIEW} ${2 * VIEW} ${2 * VIEW}`}
@@ -228,14 +228,13 @@ export default function Hero() {
           </button>
         </div>
 
-        <div className="mt-6 text-center">
+        <div className="mt-4 text-center md:mt-6">
           <h1 className="text-5xl font-medium tracking-tight text-ink sm:text-6xl">
             {profile.name}
           </h1>
           <p className="mt-4 text-xl italic text-ink/80 sm:text-2xl">
             {profile.tagline}
           </p>
-          <p className="mt-3 text-sm text-graphite">{profile.role}</p>
 
           <div className="hero-actions mt-6 flex justify-center gap-3">
             <a
@@ -255,7 +254,7 @@ export default function Hero() {
           </div>
 
           <FrontMatter
-            className="mx-auto mt-8 max-w-2xl"
+            className="mx-auto mt-6 max-w-2xl md:mt-8"
             fields={[
               ...frontMatter,
               { label: "Contact", links: contact },

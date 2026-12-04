@@ -59,7 +59,7 @@ Use at most one or two per statement, only on the words that carry the point.
 
 - **Write sentences, not lists of tags.** "Internship at Keenfinity, Sep 2026
   – Feb 2027." not "Keenfinity · Intern · 2026".
-- No middle-dot meta strings, except the fixed hero role line.
+- No middle-dot meta strings, except the fixed role line on the link-preview image.
 - No arrows on links; link text says where it goes ("View the code").
 - Dates: "Sep 2025 – Feb 2026" (short month, en dash with spaces). A single
   year when that's all that's known.

@@ -88,7 +88,6 @@ white.
           ~ drawing traced by circles ~
                Dimitar Malamski
      I build software where art meets math.
-   Software engineering student · Eindhoven
           [ View projects ]  [ CV ]
    ───────────────────────────────────────
    Now          Studying        Contact
@@ -194,7 +193,7 @@ At most one or two marks per statement. Marks are emphasis, not decoration.
 ### 5.6 Hero (`components/Hero.tsx`, `lib/fourier.ts`, `lib/heroPath.ts`)
 
 Fourier epicycles redraw Dimitar's own drawing, then the finished line
-stays. The text (name, tagline, role, buttons, front matter) is **always
+stays. The text (name, tagline, buttons, front matter) is **always
 visible immediately**; the animation plays only on wide screens without reduced
 motion, pauses off screen, and has a skip control. The same path generates
 the link-preview image and the Apple touch icon.
@@ -206,7 +205,7 @@ the email, LinkedIn and GitHub entries of §4). Labels are 15px small caps in
 `--graphite`, text is 15px `--ink`, links `--pen`. Three columns from
 `sm` up; on phones, one row per field with the label on the left. It must
 stay in the first screen at 1280×800 and on a phone, so the drawing is
-`clamp(160px, 30vh, 340px)` tall. Quiet on purpose: the drawing stays the
+`clamp(160px, 33vh, 340px)` tall, and on phones at most 26svh (so it all fits at 360×640). The front matter replaced the old role line ("Software engineering student · Eindhoven"), which now appears only on the link-preview image. Quiet on purpose: the drawing stays the
 one bold thing. It prints; the buttons do not.
 
 ### 5.7 Interface pieces
@@ -275,7 +274,7 @@ split across pages. New sections must keep this working.
 | Warm cream, generic serif + terracotta "portfolio" look | Generic; replaced by the notebook (see 0001) |
 | A second typeface (sans, mono) for UI | STIX does everything; Caveat is only the hand |
 | ALL CAPS labels | Use small caps |
-| `A · B · C` meta strings or tech-tag lists | Write sentences (the hero's role line is the one kept exception) |
+| `A · B · C` meta strings or tech-tag lists | Write sentences (the role line on the link-preview image is the one kept exception) |
 | `↓` `↗` arrows on links and buttons | Plain underlined links |
 | Rounded cards, boxes, drop shadows | The page is paper; use space and labels |
 | Rose curves or graph paper outside the graph and hero | Decoration loses meaning when repeated |
