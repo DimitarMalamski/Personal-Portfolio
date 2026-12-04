@@ -45,6 +45,11 @@ system exactly.
 - Never push, merge, deploy, or change git history that is already shared.
 - Never edit `docs/FACTS.md` (only Dimitar confirms facts).
 - Never touch secrets or files outside this repository.
+- **Never wait without a limit.** Give every long command a timeout (10
+  minutes at most). If a command hangs, or a server or browser does not
+  exit, stop it, run nothing else long, and report what hung. A round that
+  takes more than about 30 minutes is a problem to report, not to push
+  through.
 
 ## Report
 
