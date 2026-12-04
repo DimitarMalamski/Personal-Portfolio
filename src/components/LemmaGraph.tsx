@@ -699,7 +699,7 @@ export function ResultGraph({
   lanes?: Record<string, number>;
   className?: string;
   /** A handwritten note pointing down at the top of node `at` (wide only). */
-  note?: { at: string; text: string };
+  note?: { at: string; text: React.ReactNode };
   /** Name of the sideways-scrolling frame on wide screens. */
   frameLabel?: string;
   /**
@@ -761,16 +761,27 @@ export default function LemmaGraph({
         nodes={buildNodes(projects)}
         lanes={LANES}
         className="wide-figure"
-        note={{ at: "graduation", text: "point at a box: it lights up what led to it" }}
+        note={{
+          at: "graduation",
+          text: (
+            <>
+              <span className="block whitespace-nowrap">point at a box</span>
+              <span className="block whitespace-nowrap">
+                to see what led to it
+              </span>
+            </>
+          ),
+        }}
         frameLabel="Figure 1, scrolls sideways"
         linkedTo={linkedTo}
       />
       <figcaption className="mt-4 max-w-[38rem] text-[0.9375rem]">
         <span className="font-bold">Figure 1.</span> What led to what.
         Results in time order, from 2019 to the open problems of §3, drawn to
-        scale by month; quiet years are shortened (// on the axis). Scroll
-        sideways to see it all: the newest results are on the right. An arrow from A to B means A leads to B; Fontys projects are grouped by semester, and dashed boxes are
-        still open. Point at a result, or at its statement below, to light up
+        scale by month; quiet years are shortened (// on the axis). It
+        opens at the newest results; scroll left, or use the buttons, for
+        earlier ones. An arrow from A to B means A leads to B; Fontys
+        projects are grouped by semester, and dashed boxes are still open. Point at a result, or at its statement below, to light up
         what led to it; select it to go to its statement.
       </figcaption>
     </figure>

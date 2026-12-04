@@ -80,7 +80,7 @@ export default function ScrollFrame({
       onClick={(e) => {
         if (e.currentTarget.getAttribute("aria-disabled") !== "true") go(to);
       }}
-      className="scroll-control smallcaps"
+      className="scroll-control"
     >
       {text}
     </button>
@@ -109,12 +109,12 @@ export default function ScrollFrame({
           className="scroll-controls mt-2 flex justify-between text-[0.9375rem]"
         >
           <span className="flex gap-5">
-            {button("start", "earliest")}
-            {button("back", "earlier")}
+            {button("start", "Earliest")}
+            {button("back", "Earlier")}
           </span>
           <span className="flex gap-5">
-            {button("forward", "later")}
-            {button("end", "newest")}
+            {button("forward", "Later")}
+            {button("end", "Latest")}
           </span>
         </div>
       )}
