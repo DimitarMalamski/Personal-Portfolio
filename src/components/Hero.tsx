@@ -254,7 +254,7 @@ export default function Hero() {
           </div>
 
           <FrontMatter
-            className="mx-auto mt-5 max-w-2xl md:mt-8"
+            className="mx-auto mt-5 max-w-2xl md:mt-8 xl:max-w-4xl"
             fields={[
               ...frontMatter,
               { label: "Contact", links: contact },

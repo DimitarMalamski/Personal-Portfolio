@@ -341,6 +341,60 @@ html:not([data-intro]) .hero-skip {
 }
 
 /*
+ * The page column (NotebookColumn). From `xl` it grows so the side bands
+ * shrink to about the gutter; reading text keeps its own 38rem measure.
+ * --col-in is the margin line plus the gap after it, so --bleed (below)
+ * is the distance from the window's left edge to the text column.
+ */
+.notebook {
+  --col-max: 50rem;
+  --col-pad: 0rem;
+  --col-in: 0rem;
+  max-width: var(--col-max);
+  margin-inline: auto;
+  padding-left: var(--col-pad);
+}
+
+@media (min-width: 768px) {
+  .notebook {
+    --col-pad: 6rem;
+    --col-in: calc(2.5rem + 1px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .notebook {
+    --col-max: 60rem;
+    --col-pad: 12rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .notebook {
+    --col-max: 86rem;
+  }
+}
+
+/*
+ * A full-bleed figure inside the column (PlateStrip): it runs from window
+ * edge to window edge, and its content starts at the text column's left
+ * edge. Needs a size container around the section (PaperSection `bleed`).
+ */
+.bleed {
+  --bleed: calc(
+    1.5rem + max(0px, (100cqw - var(--col-max)) / 2) + var(--col-pad) +
+      var(--col-in)
+  );
+  width: calc(100cqw + 3rem);
+  margin-left: calc(-1 * var(--bleed));
+}
+
+.bleed-pad {
+  padding-left: var(--bleed);
+  padding-right: 1.5rem;
+}
+
+/*
  * Wide figures sit centred on the page, crossing the margin line, instead of
  * hanging off the text column (which is offset right by half the margin:
  * 8.5rem / 2 on tablets, 14.5rem / 2 on laptops; see NotebookColumn).

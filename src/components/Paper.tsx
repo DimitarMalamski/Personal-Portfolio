@@ -6,7 +6,10 @@
 /**
  * The page column with the notebook's red margin line on its left (on wide
  * screens). Stacked columns join into one continuous line. On large screens
- * the margin widens to hold section numbers and statement labels.
+ * the margin widens to hold section numbers and statement labels, and from
+ * `xl` the column grows to use a big screen (text keeps its own measure).
+ * Its sizes live in globals.css (`.notebook`), so a full-bleed figure can
+ * reach the window edges from inside it (see PlateStrip).
  */
 export function NotebookColumn({
   className = "",
@@ -16,7 +19,7 @@ export function NotebookColumn({
   children: React.ReactNode;
 }) {
   return (
-    <div className="mx-auto max-w-[50rem] md:pl-24 lg:max-w-[60rem] lg:pl-48">
+    <div className="notebook">
       <div
         className={`notebook-col md:border-l md:border-margin/50 md:pl-10 ${className}`}
       >
@@ -31,6 +34,8 @@ type PaperSectionProps = {
   number: number;
   title: string;
   wide?: boolean;
+  /** Holds a full-bleed figure: the section becomes its size container. */
+  bleed?: boolean;
   children: React.ReactNode;
 };
 
@@ -39,13 +44,14 @@ export function PaperSection({
   number,
   title,
   wide,
+  bleed,
   children,
 }: PaperSectionProps) {
   return (
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className="scroll-mt-16 px-6"
+      className={`scroll-mt-16 px-6 ${bleed ? "@container" : ""}`}
     >
       <NotebookColumn className="py-16 sm:py-24">
         <h2
