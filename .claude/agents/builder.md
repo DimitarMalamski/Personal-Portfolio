@@ -22,8 +22,8 @@ system exactly.
   `redesign/drawn-by-math` (the integration branch). Never work on `main`
   or on the integration branch directly.
 - Small commits in Conventional Commits form (`feat(graph): ...`,
-  `content(facts): ...`), one logical change each, ending with the
-  co-author line used in this repo.
+  `content(facts): ...`), one logical change each. No "Co-Authored-By" or
+  "Generated with" lines: Dimitar does not want them.
 - **Only tokens** for colour, only the type scale for sizes, existing
   components first. Never hard-code a colour.
 - A new component gets its entry in `docs/DESIGN_SYSTEM.md` §5 and an
