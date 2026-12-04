@@ -6,18 +6,25 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "playwright test",
+    "test:update": "playwright test --grep @visual --update-snapshots",
+    "lighthouse": "npx --yes @lhci/cli@0.15.1 autorun",
+    "check": "npm run lint && npm run typecheck && npm run build && npm test",
+    "shots": "node scripts/shots.mjs"
   },
   "dependencies": {
     "framer-motion": "^12.30.0",
     "gsap": "^3.14.2",
     "lucide-react": "^0.563.0",
-    "mapbox-gl": "^3.18.1",
     "next": "16.1.4",
     "react": "19.2.3",
     "react-dom": "19.2.3"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.11.0",
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",

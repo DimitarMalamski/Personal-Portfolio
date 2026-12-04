@@ -1,89 +1,644 @@
 @import "tailwindcss";
+/* Scan all of src explicitly; automatic detection skipped new folders. */
+@source "../";
 
+/*
+ * Design tokens (see docs/DESIGN_SYSTEM.md §2). Light is a school math notebook,
+ * dark is a classroom blackboard. Every text colour passes WCAG AA (>= 4.5:1)
+ * on --paper; the chart pair passes the dataviz palette validator per mode.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-
-  --olive: #606c38;
-  --forest: #283618;
-  --cream: #fefae0;
-  --amber: #dda15e;
-  --burnt: #bc6c25;
-
-  --bg-hero: #fefae0;
-  --bg-projects: #fbf6e8;
-  --bg-journey: #f3f7f1;
-  --bg-about: #f8f5ec;
-  --bg-contact: #283618;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --paper: #fbfbf8;
+  --ink: #1a2238;
+  --graphite: #5d6472;
+  --pen: #2a4bb0;
+  --margin: #c73a3a;
+  --rule: rgb(26 34 56 / 0.14);
+  --grid: rgb(42 75 176 / 0.1);
+  --chart-1: #c73a3a;
+  --chart-2: #2a4bb0;
+  --marker: rgb(250 204 21 / 0.5);
+  color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    /* --background: #0a0a0a; */
-    --foreground: #ededed;
+  :root:not([data-theme="light"]) {
+    --paper: #1f2725;
+    --ink: #ecefe9;
+    --graphite: #a9b3ad;
+    --pen: #8fb4ff;
+    --margin: #ff8a80;
+    --rule: rgb(236 239 233 / 0.16);
+    --grid: rgb(236 239 233 / 0.06);
+    --chart-1: #e0645c;
+    --chart-2: #5f8ae6;
+    --marker: rgb(250 204 21 / 0.28);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --paper: #1f2725;
+  --ink: #ecefe9;
+  --graphite: #a9b3ad;
+  --pen: #8fb4ff;
+  --margin: #ff8a80;
+  --rule: rgb(236 239 233 / 0.16);
+  --grid: rgb(236 239 233 / 0.06);
+  --chart-1: #e0645c;
+  --chart-2: #5f8ae6;
+  --marker: rgb(250 204 21 / 0.28);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-graphite: var(--graphite);
+  --color-pen: var(--pen);
+  --color-margin: var(--margin);
+  --color-rule: var(--rule);
+  --font-serif: var(--font-stix), "Times New Roman", serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--cream);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-stix), "Times New Roman", serif;
+  font-size: 1.1875rem; /* 19px body, the scale's base step */
+  line-height: 1.6;
+  font-variant-numeric: oldstyle-nums proportional-nums;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
 }
 
-/* html {
-  scroll-behavior: smooth;
-} */
-
-.mapboxgl-ctrl-group {
-  border-radius: 0.75rem;
-  overflow: hidden;
+::selection {
+  background: color-mix(in srgb, var(--pen) 22%, transparent);
 }
 
-.mapboxgl-ctrl button {
-  background-color: var(--cream);
+:focus-visible {
+  outline: 2px solid var(--margin);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
-.mapboxgl-ctrl button:hover {
-  background-color: var(--forest);
-  color: var(--cream);
+/* Labels in small caps, as LaTeX's \textsc, instead of tracked ALL CAPS. */
+.smallcaps {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.04em;
 }
 
-@keyframes scrollHint {
-  0% {
-    transform: translateY(0);
-    opacity: 0.4;
+/*
+ * Notebook ink: highlighter marks on key results and handwritten margin
+ * notes. InkReveal adds .ink-wait to marks below the screen and removes it
+ * when they scroll in, which plays the swipe / draw-on once.
+ */
+.ink-mark {
+  /* Drop the browser's default solid yellow <mark>; only the stroke shows. */
+  background-color: transparent;
+  color: inherit;
+  background-image: linear-gradient(
+    100deg,
+    transparent 0.2em,
+    var(--marker) 0.2em,
+    var(--marker) calc(100% - 0.2em),
+    transparent calc(100% - 0.2em)
+  );
+  background-size: 100% 0.62em;
+  background-position: 0 88%;
+  background-repeat: no-repeat;
+  padding: 0 0.15em;
+  margin: 0 -0.15em;
+  border-radius: 0.2em;
+  transition: background-size 900ms cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+.ink-mark.ink-wait {
+  background-size: 0% 0.62em;
+}
+
+.margin-note {
+  font-family: var(--font-hand), cursive;
+  font-size: 1.45rem;
+  line-height: 1.05;
+  color: var(--pen);
+  transform: rotate(-3deg);
+  /* Above wide figures, whose paper background would hide an arrow tip. */
+  z-index: 10;
+}
+
+/* Anything drawn in pen (note arrows, margin doodles) draws itself on. */
+.ink-draw path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 900ms ease 150ms;
+}
+
+.ink-draw.ink-wait path {
+  stroke-dashoffset: 1;
+}
+
+.ink-draw .note-text,
+.ink-draw text {
+  transition: opacity 400ms ease 300ms;
+}
+
+.ink-draw.ink-wait .note-text,
+.ink-draw.ink-wait text {
+  opacity: 0;
+}
+
+/* Short handwritten replies, like "copied!". */
+.hand-note {
+  font-family: var(--font-hand), cursive;
+}
+
+/* ((circled)): a red pen loop around a short phrase. */
+.ink-circle {
+  position: relative;
+  white-space: nowrap;
+  /* Room so the loop doesn't touch the neighbouring words. */
+  margin: 0 0.2em;
+}
+
+.ink-circle svg {
+  position: absolute;
+  left: -0.3em;
+  top: -0.28em;
+  width: calc(100% + 0.6em);
+  height: calc(100% + 0.56em);
+  overflow: visible;
+  pointer-events: none;
+  transform: rotate(-1.5deg);
+}
+
+.ink-circle ellipse {
+  fill: none;
+  stroke: var(--margin);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 800ms ease;
+}
+
+/* Only a short arc of the second loop shows: the pen overshooting. */
+.ink-circle .overshoot {
+  stroke-dasharray: 0.22 0.78;
+  stroke-dashoffset: 0.62;
+  transition: opacity 200ms ease 750ms;
+}
+
+.ink-circle.ink-wait ellipse {
+  stroke-dashoffset: 1;
+}
+
+.ink-circle.ink-wait .overshoot {
+  stroke-dashoffset: 0.62;
+  opacity: 0;
+}
+
+/* ~~struck~~: something replaced, crossed out in red pen. */
+.ink-strike {
+  position: relative;
+  text-decoration: none;
+  color: var(--graphite);
+}
+
+.ink-strike::after {
+  content: "";
+  position: absolute;
+  left: -0.12em;
+  right: -0.12em;
+  top: 55%;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--margin);
+  transform: rotate(-4deg) scaleX(1);
+  transform-origin: left center;
+  transition: transform 500ms ease 150ms;
+}
+
+.ink-strike.ink-wait::after {
+  transform: rotate(-4deg) scaleX(0);
+}
+
+/* __underlined__: a wavy pen line under the words. */
+.ink-underline {
+  position: relative;
+  white-space: nowrap;
+}
+
+.ink-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.32em;
+  height: 0.42em;
+  background: var(--pen);
+  --wave: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='8'><path d='M0 4 Q 5 0.5 10 4 T 20 4' fill='none' stroke='black' stroke-width='1.6'/></svg>");
+  -webkit-mask: var(--wave) repeat-x left center / 20px 100%;
+  mask: var(--wave) repeat-x left center / 20px 100%;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 700ms ease 100ms;
+}
+
+.ink-underline.ink-wait::after {
+  clip-path: inset(0 100% 0 0);
+}
+
+/* Notebook objects: a taped polaroid and a sticky note. Like real paper,
+   they keep their own colours in dark mode. */
+.polaroid {
+  position: relative;
+  background: #fbfbf8;
+  padding: 7px 7px 0;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.18),
+    0 8px 18px -10px rgb(0 0 0 / 0.35);
+  transform: rotate(2.5deg);
+}
+
+.polaroid figcaption {
+  font-family: var(--font-hand), cursive;
+  font-size: 1.35rem;
+  line-height: 1;
+  color: #2a4bb0;
+  text-align: center;
+  padding: 7px 0 9px;
+}
+
+.tape {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 62px;
+  height: 20px;
+  background: rgb(232 214 160 / 0.75);
+  transform: translateX(-50%) rotate(-4deg);
+}
+
+.sticky-note {
+  background: #fde68a;
+  color: #3b2f0a;
+  padding: 0.9rem 1.2rem 1.1rem;
+  max-width: 30rem;
+  transform: rotate(-1deg);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.15),
+    0 10px 18px -12px rgb(0 0 0 / 0.4);
+}
+
+.sticky-note .sticky-title {
+  font-family: var(--font-hand), cursive;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: #2a4bb0;
+  margin-bottom: 0.4rem;
+}
+
+.sticky-note dt {
+  color: #6b5418;
+}
+
+/* Figures inside tables and charts line up. */
+.tabular {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/*
+ * Hero intro. While html[data-intro] is set, the canvas animation plays and
+ * the finished SVG drawing is hidden. The text is always visible.
+ */
+html[data-intro] .hero-final {
+  opacity: 0;
+}
+
+html:not([data-intro]) .hero-canvas,
+html:not([data-intro]) .hero-skip {
+  display: none;
+}
+
+/* §2: a theorem reached from the graph is briefly highlighted. */
+.theorem-card {
+  transition: background-color 600ms ease;
+}
+
+.theorem-card:target {
+  background: color-mix(in srgb, var(--pen) 7%, transparent);
+}
+
+/*
+ * Wide figures sit centred on the page, crossing the margin line, instead of
+ * hanging off the text column (which is offset right by half the margin:
+ * 8.5rem / 2 on tablets, 14.5rem / 2 on laptops; see NotebookColumn).
+ */
+.wide-figure {
+  position: relative;
+  background: var(--paper);
+}
+
+@media (min-width: 768px) {
+  .wide-figure {
+    --figure-w: min(100vw - 3rem, 56rem);
+    width: var(--figure-w);
+    margin-left: calc(50% - var(--figure-w) / 2 - 4.25rem);
+    padding-block: 1rem;
   }
-  50% {
-    transform: translateY(6px);
-    opacity: 0.8;
-  }
-  100% {
-    transform: translateY(0);
-    opacity: 0.4;
+}
+
+@media (min-width: 1024px) {
+  .wide-figure {
+    --figure-w: min(100vw - 3rem, 62rem);
+    margin-left: calc(50% - var(--figure-w) / 2 - 7.25rem);
   }
 }
 
-.scroll-cue {
-  font-size: 1.25rem;
-  color: var(--forest);
-  opacity: 0.5;
-  animation: scrollHint 2.5s ease-in-out infinite;
-  user-select: none;
+@media (min-width: 1280px) {
+  .wide-figure {
+    --figure-w: min(100vw - 3rem, 76rem);
+  }
+}
+
+/*
+ * A frame for a figure wider than the page (ScrollFrame). A paper-coloured
+ * fade at an edge says more is hidden that way; it shows only on that side.
+ */
+.scroll-fade {
+  position: absolute;
+  top: 0;
+  bottom: var(--bar, 0px);
+  width: 3rem;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.scroll-fade-left {
+  left: 0;
+  background: linear-gradient(to right, var(--paper), transparent);
+}
+
+.scroll-fade-right {
+  right: 0;
+  background: linear-gradient(to left, var(--paper), transparent);
+}
+
+[data-more-left] .scroll-fade-left,
+[data-more-right] .scroll-fade-right {
+  opacity: 1;
+}
+
+.scroll-control {
+  color: var(--graphite);
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.scroll-control:hover {
+  color: var(--ink);
+  text-decoration-color: var(--ink);
+}
+
+/* A lit result is hidden that way (GraphHighlight): the button turns to pen. */
+.scroll-control[data-hint] {
+  color: var(--pen);
+  text-decoration-color: var(--pen);
+}
+
+/* At that end already: graphite, no underline. */
+.scroll-control[aria-disabled="true"] {
+  color: var(--graphite);
+  text-decoration: none;
+  cursor: default;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scroll-cue {
-    animation: none;
+  .scroll-fade {
+    transition: none;
   }
 }
 
-.serif {
-  font-family: "Times New Roman", Times, serif;
+/* §2 lemma graph: hovering a result dims everything that didn't lead to it. */
+.lemma-node,
+.lemma-edge {
+  transition: opacity 200ms ease;
+}
+
+[data-active] .lemma-node:not(.is-on),
+[data-active] .lemma-edge:not(.is-on) {
+  opacity: 0.2;
+}
+
+.lemma-edge.is-on {
+  stroke: var(--pen);
+  stroke-width: 2;
+}
+
+.lemma-graph-wide .lemma-edge.is-on {
+  marker-end: url(#lemma-arrow-wide-on);
+}
+
+.lemma-graph-narrow .lemma-edge.is-on {
+  marker-end: url(#lemma-arrow-narrow-on);
+}
+
+/*
+ * §2 ↔ Figure 1: while a result is lit, the other statements step back to
+ * graphite (still AA). Only the colour changes, at once.
+ */
+[data-statement-active] [data-statement]:not(.is-on),
+[data-statement-active] [data-statement]:not(.is-on) * {
+  color: var(--graphite);
+  text-decoration-color: var(--rule);
+}
+
+/*
+ * Their hand marks step back too: only the pen and highlighter strokes
+ * fade, so the words under them stay graphite at full AA contrast.
+ */
+[data-statement-active] [data-statement]:not(.is-on) .ink-circle svg,
+[data-statement-active] [data-statement]:not(.is-on) .ink-strike::after,
+[data-statement-active] [data-statement]:not(.is-on) .ink-underline::after {
+  opacity: 0.4;
+}
+
+[data-statement-active] [data-statement]:not(.is-on) .ink-mark {
+  background-image: linear-gradient(
+    100deg,
+    transparent 0.2em,
+    color-mix(in srgb, var(--marker) 40%, transparent) 0.2em,
+    color-mix(in srgb, var(--marker) 40%, transparent) calc(100% - 0.2em),
+    transparent calc(100% - 0.2em)
+  );
+}
+
+.lemma-node:focus-visible {
+  outline: none;
+}
+
+.lemma-node:focus-visible rect {
+  stroke: var(--margin);
+  stroke-width: 2;
+}
+
+/*
+ * Cross-reference preview (CitePreview): the cited statement on a small
+ * paper slip under the link. The transparent top padding lets the pointer
+ * move onto the slip without closing it.
+ */
+.cite-slip {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  z-index: 30;
+  width: max-content;
+  max-width: min(22rem, calc(100vw - 3rem));
+  padding-top: 0.375rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  text-align: left;
+  white-space: normal;
+}
+
+.cite-slip[hidden] {
+  display: none;
+}
+
+.cite-slip-paper {
+  display: block;
+  padding: 0.5rem 0.75rem 0.625rem;
+  background: var(--paper);
+  /* A pencil hairline, no shadow: it would glow on the blackboard. */
+  border: 1px solid var(--graphite);
+  border-radius: 2px;
+}
+
+/* Squared notebook paper: 5 mm squares are about 20 px. */
+.graph-paper {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/*
+ * Printing (or "Save as PDF") gives a clean paper: light colours whatever
+ * the screen theme, no navigation or animation controls, link addresses
+ * written out, and no theorem split across two pages.
+ */
+@media print {
+  :root,
+  :root[data-theme="dark"],
+  :root:not([data-theme="light"]) {
+    --paper: #ffffff;
+    --ink: #1a2238;
+    --graphite: #5d6472;
+    --pen: #2a4bb0;
+    --margin: #c73a3a;
+    --rule: rgb(26 34 56 / 0.2);
+    --grid: transparent;
+    --chart-1: #c73a3a;
+    --chart-2: #2a4bb0;
+    color-scheme: light;
+  }
+
+  @page {
+    margin: 16mm 18mm;
+  }
+
+  body {
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+
+  nav,
+  .margin-note,
+  #references button,
+  a[href="#main"],
+  .hero-canvas,
+  .hero-skip,
+  #top .hero-actions,
+  #top details {
+    display: none !important;
+  }
+
+  #top {
+    min-height: auto !important;
+    padding: 0 0 1rem !important;
+  }
+
+  .hero-final {
+    opacity: 1 !important;
+  }
+
+  .notebook-col {
+    padding-top: 1.25rem !important;
+    padding-bottom: 1.25rem !important;
+  }
+
+  /* The paper is narrower than a laptop: use the left-to-right graph anyway,
+     shrunk to the page instead of scrolling. */
+  .scroll-frame,
+  .graph-scroll {
+    display: block !important;
+    overflow: visible !important;
+  }
+
+  .scroll-fade,
+  .scroll-controls,
+  .cite-slip {
+    display: none !important;
+  }
+
+  .lemma-graph-wide {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  .lemma-graph-narrow {
+    display: none !important;
+  }
+
+  .theorem-card,
+  .open-problem,
+  figure,
+  #references ol {
+    break-inside: avoid;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  main a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    color: var(--graphite);
+    word-break: break-all;
+  }
+
+  /* Cross-references ("From Axiom A.3") stay short, like in a paper. */
+  main a[href^="/proofs/"]:not(.cite)::after,
+  main a[href$=".pdf"]::after {
+    content: " (dimitarmalamski.com" attr(href) ")";
+    font-size: 0.85em;
+    color: var(--graphite);
+  }
 }

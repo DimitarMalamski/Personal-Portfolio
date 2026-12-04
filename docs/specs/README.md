@@ -1,0 +1,45 @@
+# Specs
+
+One spec per design change, written by the design director (or a person)
+before anything is built. Numbered in order: `0001-short-title.md`. A spec
+is approved when Dimitar says so; the date goes in its status line.
+
+| # | Change | Status |
+|---|---|---|
+| [0001](0001-open-problems-and-time-ordered-graph.md) | §3 becomes Open problems; the lemma graph is ordered by time | approved |
+| [0002](0002-ux-round-1.md) | UX round 1: Figure 1 scroll frame, front matter, two-way highlight, previews | approved |
+
+## Template
+
+```markdown
+# 00NN. Title in plain words
+
+- **Status:** draft | approved by Dimitar (Month D, YYYY) | built | dropped
+- **Pages:** which pages and sections change
+- **Inspiration:** links to docs/inspiration/ notes, if any
+
+## Goal
+One sentence, from the visitor's side.
+
+## Design
+What it looks like and how it behaves. Existing components and tokens it
+uses (DESIGN_SYSTEM.md §5). A new component only if nothing fits, and why.
+
+## States
+- Laptop (1280px):
+- Phone (375px):
+- Light and dark:
+- Reduced motion:
+- Without JavaScript:
+- Keyboard and screen reader:
+- Print:
+
+## Text
+Every new or changed sentence, each fact with its FACTS.md entry.
+
+## Acceptance criteria
+What the visual critic checks, and which automatic checks must pass.
+
+## Decisions for Dimitar
+Each open question, with a recommendation.
+```

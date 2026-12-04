@@ -1,0 +1,36 @@
+import { expect, test } from "@playwright/test";
+import { THEMES } from "./routes";
+
+/*
+ * Visual snapshots: a picture of key pages is compared with an approved
+ * baseline, so an unintended change anywhere on them fails the check.
+ * After an intended change, update the baselines (see docs/CHECKS.md).
+ */
+
+const PAGES = [
+  { name: "home", path: "/" },
+  { name: "proof-runway", path: "/proofs/runway" },
+  { name: "system", path: "/system" },
+];
+
+for (const theme of THEMES) {
+  test.describe(`${theme} mode`, { tag: "@visual" }, () => {
+    test.use({
+      colorScheme: theme,
+      contextOptions: { reducedMotion: "reduce" },
+    });
+
+    for (const p of PAGES) {
+      test(`${p.name} looks as approved`, async ({ page }) => {
+        await page.goto(p.path);
+        await page.evaluate(() => document.fonts.ready);
+        if (p.name === "system") {
+          await expect(page.locator("#colour table")).not.toContainText("…");
+        }
+        await expect(page).toHaveScreenshot(`${p.name}-${theme}.png`, {
+          fullPage: true,
+        });
+      });
+    }
+  });
+}

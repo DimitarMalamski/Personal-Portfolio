@@ -1,0 +1,300 @@
+# Design system: "Drawn by math"
+
+The rules for how the site looks and behaves. The concept and its history are
+in [decision 0001](decisions/0001-drawn-by-math-notebook.md); this document is
+the current, binding version.
+
+**See it live:** the page `/system` ("Appendix N. Notation and conventions")
+renders every token and component below with the real code. When this
+document and that page disagree, fix the page.
+
+## 1. Principles
+
+1. **A math paper in a school notebook.** Light mode is notebook paper with
+   ballpoint ink; dark mode is a classroom blackboard with chalk. Every
+   element should feel like it belongs in one of those two places.
+2. **One bold thing: the drawing.** The hero's Fourier drawing is the loudest
+   element. Everything else stays quiet.
+3. **Every mark means something.** Section numbers, statement labels
+   (Definition, Theorem, Lemma), Proof and ∎ come from the paper format; the
+   red margin line is the notebook. Nothing is purely decorative except the
+   margin doodles, which are explicitly the owner's hand.
+4. **Content first, in 30–60 seconds.** Recruiters must see who Dimitar is and
+   what he built without waiting for any animation.
+5. **Plain words in full sentences.** See [CONTENT_STYLE.md](CONTENT_STYLE.md).
+
+## 2. Design tokens
+
+Defined once in `src/app/globals.css` as CSS variables, and exposed to
+Tailwind as `bg-paper`, `text-ink`, `text-graphite`, `text-pen`,
+`border-margin`, `border-rule` and so on. **Never hard-code a colour** in a
+component; use a token. The only exceptions are the paper objects (§5.8),
+which keep their real-world colours in both modes.
+
+### Colour
+
+| Token | Light: notebook | Dark: blackboard | Role |
+|---|---|---|---|
+| `--paper` | `#fbfbf8` | `#1f2725` | Page background |
+| `--ink` | `#1a2238` | `#ecefe9` | Body text |
+| `--graphite` | `#5d6472` | `#a9b3ad` | Secondary text, axes, struck-through text |
+| `--pen` | `#2a4bb0` | `#8fb4ff` | The hero drawing, links, margin notes, the data that matters |
+| `--margin` | `#c73a3a` | `#ff8a80` | The margin line, focus rings, red-pen marks. Nothing else. |
+| `--rule` | ink at 14% | chalk at 16% | Hairlines and borders |
+| `--grid` | pen at 10% | chalk at 6% | Squared paper: only in the hero and the graph |
+| `--chart-1` | `#c73a3a` | `#e0645c` | Chart reference series (dashed) |
+| `--chart-2` | `#2a4bb0` | `#5f8ae6` | Chart main series (solid) |
+| `--marker` | yellow at 50% | yellow at 28% | Highlighter strokes |
+
+Contrast on `--paper` (WCAG AA needs 4.5): ink 15.2, graphite 5.7, pen 7.4,
+margin 5.0 in light; 13.2, 7.1, 7.4, 6.7 in dark. A new text colour must
+reach 4.5 in both modes. Charts pair the dashed red reference with the solid
+blue main series, so colour is never the only difference.
+
+The theme follows the system setting unless the visitor picks one with the
+toggle (`data-theme` on `<html>`). Printing always uses the light colours on
+white.
+
+### Typography
+
+| Role | Face | Use |
+|---|---|---|
+| Everything typeset | **STIX Two Text** (`--font-stix`) | Body, headings, labels, figures. Regular, italic, bold. |
+| The owner's hand | **Caveat** (`--font-hand`) | Only margin notes, paper objects and short handwritten replies ("copied!"). Never for content that must be read. |
+
+- No sans-serif and no monospace faces.
+- **Scale** (Bringhurst's classical scale, px): 13 · 15 · **19 (body)** · 23 ·
+  30 · 46 · 60. Use only these sizes.
+- Body: 19px, line-height 1.6, at most **66 characters** per line.
+- Labels use small caps (`.smallcaps`), never tracked-out ALL CAPS.
+- Numbers: old-style figures in text; `.tabular` (lining, tabular) in charts
+  and tables.
+
+### Spacing, breakpoints and motion timing
+
+- Spacing uses the Tailwind scale (multiples of 0.25rem). Statements are
+  separated by space, not boxes.
+- Breakpoints: phone (< 768px), tablet (≥ 768px), laptop (≥ 1024px), wide
+  (≥ 1280px). The margin line and hanging labels appear from tablet up;
+  margin notes and doodles only on wide-enough screens.
+- Durations: 200ms for state changes (hover, theme), 500–900ms for ink that
+  draws itself. Easing is `ease` or the existing cubic-bezier for highlighter
+  swipes. Nothing longer than 1s except the hero.
+
+## 3. Layout
+
+```
+ hero = title page (centred, like LaTeX's \maketitle)
+          ~ drawing traced by circles ~
+               Dimitar Malamski
+     I build software where art meets math.
+          [ View projects ]  [ CV ]
+   ───────────────────────────────────────
+   Now          Studying        Contact
+   ...          ...             ...
+
+ body = notebook page (left-aligned, one column)
+  §1 │ Definition 1.1. ...
+  §2 │ Theorems   [ Figure: lemma graph ]   Theorem 2.1 ... Proof ... ∎
+  §3 │ Open problems
+  §4 │ References
+     ^ red margin line; section numbers and labels hang in the margin
+```
+
+- The page is a single column (`NotebookColumn`). Section numbers and
+  statement labels hang in the left margin, left of the red line.
+- Wide figures (`.wide-figure`) are centred on the page and may cross the
+  margin line.
+- Each main project has its own appendix page at `/proofs/<slug>` with the
+  full proof; §2 states the theorem and links there. Lemmas stay in §2.
+- **No cards, boxes or shadows** (except the paper objects). Figures get a
+  caption underneath: "Figure 2. …".
+
+## 4. Content model
+
+Content lives in data files, never inside components:
+
+| File | Holds |
+|---|---|
+| `src/data/profile.ts` | Name, tagline, "Now" note, axioms, Fontys semesters, open problems, skills, personal side, references |
+| `src/data/projects.ts` | Every project: theorem line, proof, summary, links, chart, where it came from |
+| `src/data/drawing.ts` | The hero drawing's points (recorded on `/draw`, dev only) |
+
+Adding a project means adding an entry to `projects.ts`; the home page,
+graph, proof page, sitemap and numbering follow automatically. Every fact
+must come from [FACTS.md](FACTS.md).
+
+## 5. Components
+
+Use these building blocks. A new section combines existing components; a new
+component is only added when nothing here fits, and then it is documented
+here in the same branch.
+
+### 5.1 Paper structure (`components/Paper.tsx`)
+
+| Component | Use |
+|---|---|
+| `NotebookColumn` | The page column with the red margin line. Every body section sits in one. |
+| `PaperSection` | A numbered section (§1–§4) with its title hanging in the margin. |
+| `StatementLabel` | "Definition 1.1.", "Theorem 2.3." in small caps, hanging in the margin on large screens. |
+| `Statement` | A labelled statement: label + body. In §3 each problem or conjecture is followed by a one-line status: "Status" in small caps, then 15px `--graphite` text, upright. |
+| `Qed` | The ∎ that ends a proof or the page. |
+
+### 5.2 Proofs (`components/Proof.tsx`)
+
+`ProofBody` (the full proof), `ProjectLinks` (GitHub/live links),
+`CameFrom` ("From Axiom A.3 (Fontys ICT).") and `LeadsTo` ("Leads to …", or "Counts toward Problem 3.1 (graduation)." for an open problem), cross-references like a paper citing a lemma,
+`proofHref` (where a project's write-up lives).
+
+Each cross-reference is a `CitePreview` (`components/CitePreview.tsx`): on
+hover or keyboard focus it shows the cited statement on a small paper slip
+under the link, like flipping back in a paper. The slip holds the label
+("Axiom A.3 (Fontys ICT)") in 13px small caps `--graphite`, the statement
+in 15px `--ink` (italic for a theorem or conjecture) and, for an open
+problem, its status in 13px `--graphite`. It is `--paper` with a 1px
+`--graphite` pencil hairline and no shadow, the one floating paper slip on
+the site.
+It closes on Escape, when focus leaves and when the pointer leaves (the
+pointer may rest on the slip). The slip is always in the page, hidden, and
+describes the link, so screen readers get the cited text. Without
+JavaScript, or on touch, it is a plain link; it never prints. Use it only
+for statement-to-statement references, not ordinary links.
+
+### 5.3 Hand marks (`components/Marked.tsx`)
+
+Written inline in content strings:
+
+| Syntax | Mark | Use for |
+|---|---|---|
+| `==text==` | Yellow highlighter | The key number or result of a statement |
+| `((text))` | Red pen circle | One standout figure per section at most |
+| `~~text~~` | Red strike-through | Something replaced by something better |
+| `__text__` | Wavy blue underline | A phrase to stress in a summary |
+
+At most one or two marks per statement. Marks are emphasis, not decoration.
+
+### 5.4 Margin (`components/MarginNote.tsx`, `components/MarginDoodle.tsx`)
+
+- `MarginNote`: a handwritten note with a hand-drawn arrow in the **right**
+  margin. Decorative, hidden from screen readers, wide screens only.
+- `MarginDoodle`: a pen doodle in the **left** margin under the labels (the
+  art ∩ math Venn in §1, the curve heading to TU Delft in §3). Same rules.
+
+### 5.5 Figures
+
+| Component | Use |
+|---|---|
+| `LemmaGraph` + `GraphHighlight` | §2's figure, in time order and drawn to scale: one month is 30 units, so results months apart sit months apart. A quiet gap of more than 18 months is shortened (six months after the last result, a break `//` on the axis, then from January of the next result's year). The figure is wider than the page, so on wide screens it scrolls sideways in a `ScrollFrame` that opens at the newest end; in print it shrinks to the page. Year labels sit on each January, and it ends with the open problems of §3. An arrow from A to B means A leads to B (a school leads to its projects; no project leads to another). Dashed means not happened yet. Under the years, a thin `--graphite` curly brace groups the projects of each Fontys semester: it runs on the time axis from the semester's first month to its last, and a brace that would meet its neighbour drops one row lower. Its label has three 13px lines: "Semester 3", "Full-Stack", "Sep 2025 – Feb 2026". Braces are hidden from screen readers; each node's label names its group instead. When three or more arrows leave one box (Fontys), they share a trunk: down into the gap below the box, along it, then a branch up or down just before each result, so none cross. A target just past a box, above or below it, is reached by a quarter-curve from its top or bottom edge. Hover or focus a node to light up what led to it. It works both ways with §2: hovering or focusing a project statement (`data-statement`, linked through `GraphHighlight`'s `scope`) lights its node and what led to it, and lighting a node marks its statement; meanwhile the other statements step back to `--graphite` (AA in both modes) and their hand marks fade to 40% (only the strokes, never the words). If the lit node is outside the scroll frame, the frame does not move; the "Earlier" or "Later" button that would show it turns `--pen` instead. Only colour changes, at once. Phones get the same nodes as a list in time order, with the arrows as arcs on the left and each group (a semester, or "Volunteer work") as a small heading above its first project. The drawing itself is `ResultGraph` (same file), which `/system` shows with example nodes. |
+| `ScrollFrame` | The frame around a figure wider than the page (Figure 1). A named, focusable region ("Figure 1, scrolls sideways"), so arrow keys scroll it. With JavaScript it opens at the newest (right) end; a 3rem fade from `--paper` to transparent sits at each edge where more is hidden that way, and only there; under it, four 15px text buttons in sentence case, "Earliest", "Earlier", "Later", "Latest" (`--graphite` with a `--rule` underline; no underline when already at that end; `--pen` while a lit result is hidden that way). The buttons scroll smoothly, or jump with reduced motion, and the fades do not animate then. Without JavaScript it starts at the left with a fade on the right, and the buttons are hidden. Hidden in print. |
+| `RoseCurve` (`rosePath`) | Each project's fingerprint, a rose curve r = cos(k/d · θ) picked from a fixed set of eight clearly different roses by a hash of its slug; if an older project already has that rose, the next free one is used, so no two projects share a flower. Only on the graph. |
+| `ProofChart` | Line chart in a proof: dashed reference series vs solid main series, drawn at real pixel width so labels stay 12px on phones, with a plain-language takeaway underneath. |
+| `.graph-paper` | Squared paper (20px squares). Only behind the hero and the graph. |
+
+### 5.6 Hero (`components/Hero.tsx`, `lib/fourier.ts`, `lib/heroPath.ts`)
+
+Fourier epicycles redraw Dimitar's own drawing, then the finished line
+stays. The text (name, tagline, buttons, front matter) is **always
+visible immediately**; the animation plays only on wide screens without reduced
+motion, pauses off screen, and has a skip control. The same path generates
+the link-preview image and the Apple touch icon.
+
+Under the buttons sits the **front matter** (`components/FrontMatter.tsx`),
+like a paper's byline: a hairline `--rule`, then three labelled fields,
+Now, Studying and Contact (`frontMatter` in `profile.ts`; Contact reuses
+the email, LinkedIn and GitHub entries of §4). Labels are 15px small caps in
+`--graphite`, text is 15px `--ink`, links `--pen`. Three columns from
+`sm` up; on phones, one row per field with the label on the left. It must
+stay in the first screen at 1280×800 and on a phone, so the drawing is
+`clamp(160px, 33vh, 340px)` tall, and on phones `clamp(96px, 70svh − 352px, 340px)`: about 26svh on a tall phone (375×812), shorter on a small one, so it all fits at 360×640. The front matter replaced the old role line ("Software engineering student · Eindhoven"), which now appears only on the link-preview image. Quiet on purpose: the drawing stays the
+one bold thing. It prints; the buttons do not.
+
+### 5.7 Interface pieces
+
+`Navbar` (links to §1–§4, active-section marker), `ThemeToggle`,
+`CopyButton` (answers with a handwritten "copied!", announced to screen
+readers), `Footer`, `InkReveal` (plays ink marks once as they scroll in).
+
+### 5.8 Paper objects (CSS classes)
+
+`.polaroid` + `.tape` (a taped photo with a handwritten caption) and
+`.sticky-note`. They keep their real-world colours in dark mode, like real
+paper on a blackboard. Use sparingly: one or two on the whole site.
+The cross-reference slip (§5.2) is not one of them: it uses the theme's
+`--paper` and a pencil hairline, with no shadow, because it is a page of
+the paper itself.
+
+### 5.9 Living style guide (`app/system/page.tsx`, `components/TokenSwatches.tsx`)
+
+`/system` shows the whole system with the real components, written as an
+appendix to the paper (Appendix N, parts N.1–N.8). It is public but
+`noindex`, and is not linked from the navigation or the sitemap.
+
+- `TokenSwatches` reads each colour token **live** from the stylesheet (never
+  a copied value), shows it as hex, and computes the WCAG contrast of every
+  text colour against `--paper`. Anything below 4.5 to 1 is flagged in red
+  pen. It re-reads when the theme changes.
+- Example text on the page is neutral; it states no facts about Dimitar.
+- **When a token or component is added or changed, add or update its example
+  on `/system` in the same branch.**
+
+## 6. Motion
+
+- **Content never waits for motion.** Everything is readable before, during
+  and without any animation.
+- Ink (marks, margin arrows, doodles) draws itself **once**, when it scrolls
+  into view. Anything already on screen at load simply shows.
+- **Reduced motion:** with `prefers-reduced-motion`, nothing animates and
+  smooth scrolling is off. Use the `useReducedMotion` hook, which assumes
+  reduced motion during server rendering.
+- Without JavaScript, everything shows in its final state.
+- No sound (tried and removed), no autoplaying media, no scroll-jacking.
+
+## 7. Accessibility
+
+- Text contrast at least 4.5:1 in both modes (§2).
+- Focus ring: 2px `--margin` outline with 3px offset on every interactive
+  element, including graph nodes.
+- Everything works with a keyboard; graph nodes are focusable and highlight
+  on focus like on hover.
+- Decorative elements (margin notes, doodles, the hero canvas) are hidden
+  from screen readers; content never lives only in them.
+- A skip-to-content link is the first focusable element.
+- Charts have a text takeaway; colour is never the only signal.
+
+## 8. Print
+
+Printing (or "Save as PDF") gives a clean paper: light colours on white, no
+navigation or animation controls, link addresses written out, no theorem
+split across pages. New sections must keep this working.
+
+## 9. Do not
+
+| Don't | Because |
+|---|---|
+| Warm cream, generic serif + terracotta "portfolio" look | Generic; replaced by the notebook (see 0001) |
+| A second typeface (sans, mono) for UI | STIX does everything; Caveat is only the hand |
+| ALL CAPS labels | Use small caps |
+| `A · B · C` meta strings or tech-tag lists | Write sentences (the role line on the link-preview image is the one kept exception) |
+| `↓` `↗` arrows on links and buttons | Plain underlined links |
+| Rounded cards, boxes, drop shadows | The page is paper; use space and labels |
+| Rose curves or graph paper outside the graph and hero | Decoration loses meaning when repeated |
+| Fourier dividers between sections | Tried; too repetitive |
+| Lines over 66 characters | Hard to read |
+
+## Review checklist
+
+Run through this before any change is reviewed (and agents run it too):
+
+- [ ] Every fact is in [FACTS.md](FACTS.md); text follows
+      [CONTENT_STYLE.md](CONTENT_STYLE.md).
+- [ ] Only tokens are used for colour; only scale sizes for type.
+- [ ] Built from existing components, or the new component is documented in §5
+      and shown on `/system`.
+- [ ] `/system` shows no contrast below AA, in light and dark mode.
+- [ ] Looks right on a phone (375px) and a laptop (1280px), in light and
+      dark mode.
+- [ ] With reduced motion on, nothing animates and nothing is hidden.
+- [ ] Keyboard only: everything reachable, focus ring always visible.
+- [ ] Print preview still gives a clean page.
+- [ ] `npm run check` passes (lint, types, build, accessibility, pages and
+      visual snapshots; see [CHECKS.md](CHECKS.md)).
