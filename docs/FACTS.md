@@ -121,6 +121,9 @@ for Dimitar to approve).
 - Hardcoded secrets were cleaned from the repository in October 2026.
   *(confirmed)*
 - Code: https://github.com/DimitarMalamski/CareerPath
+- The screenshots in the repo's `docs/design/` folder are of the real,
+  working app, not mockups (confirmed by Dimitar, 4 Dec 2026). The site's
+  plate uses the jobs page.
 
 ### SOFFT Dashboard (team, Sep 2025 – Feb 2026)
 
