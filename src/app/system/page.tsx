@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Footer from "@/components/Footer";
+import FrontMatter from "@/components/FrontMatter";
 import MarginDoodle from "@/components/MarginDoodle";
 import MarginNote from "@/components/MarginNote";
 import Marked from "@/components/Marked";
@@ -242,6 +243,24 @@ export default function SystemPage() {
                   it is not certain.
                 </p>
               </div>
+              <p id="front-matter">
+                <i>Front matter.</i> Under the title page, like a
+                paper&apos;s byline: a few labelled fields that read in two
+                seconds.
+              </p>
+              <FrontMatter
+                fields={[
+                  { label: "Now", text: "What is happening at the moment" },
+                  { label: "Studying", text: "A degree, and when it ends" },
+                  {
+                    label: "Contact",
+                    links: [
+                      { text: "One link", href: "#front-matter" },
+                      { text: "another", href: "#front-matter" },
+                    ],
+                  },
+                ]}
+              />
             </Part>
 
             <Part id="marks" number="N.4" title="Hand marks">

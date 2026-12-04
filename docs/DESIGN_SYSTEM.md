@@ -90,6 +90,9 @@ white.
      I build software where art meets math.
    Software engineering student · Eindhoven
           [ View projects ]  [ CV ]
+   ───────────────────────────────────────
+   Now          Studying        Contact
+   ...          ...             ...
 
  body = notebook page (left-aligned, one column)
   §1 │ Definition 1.1. ...
@@ -177,10 +180,20 @@ At most one or two marks per statement. Marks are emphasis, not decoration.
 ### 5.6 Hero (`components/Hero.tsx`, `lib/fourier.ts`, `lib/heroPath.ts`)
 
 Fourier epicycles redraw Dimitar's own drawing, then the finished line
-stays. The text (name, tagline, role, buttons) is **always visible
-immediately**; the animation plays only on wide screens without reduced
+stays. The text (name, tagline, role, buttons, front matter) is **always
+visible immediately**; the animation plays only on wide screens without reduced
 motion, pauses off screen, and has a skip control. The same path generates
 the link-preview image and the Apple touch icon.
+
+Under the buttons sits the **front matter** (`components/FrontMatter.tsx`),
+like a paper's byline: a hairline `--rule`, then three labelled fields,
+Now, Studying and Contact (`frontMatter` in `profile.ts`; Contact reuses
+the email, LinkedIn and GitHub entries of §4). Labels are 15px small caps in
+`--graphite`, text is 15px `--ink`, links `--pen`. Three columns from
+`sm` up; on phones, one row per field with the label on the left. It must
+stay in the first screen at 1280×800 and on a phone, so the drawing is
+`clamp(160px, 30vh, 340px)` tall. Quiet on purpose: the drawing stays the
+one bold thing. It prints; the buttons do not.
 
 ### 5.7 Interface pieces
 

@@ -503,7 +503,7 @@ html:not([data-intro]) .hero-skip {
   a[href="#main"],
   .hero-canvas,
   .hero-skip,
-  #top a,
+  #top .hero-actions,
   #top details {
     display: none !important;
   }

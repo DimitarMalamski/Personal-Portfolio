@@ -21,6 +21,21 @@ export const now = [
 ];
 
 /**
+ * The front matter under the hero, like a paper's byline: the key facts at
+ * a glance. Contact uses the email, LinkedIn and GitHub entries of §4.
+ */
+export const frontMatter = [
+  {
+    label: "Now",
+    text: "Software Engineering Intern at Keenfinity Group, Eindhoven",
+  },
+  {
+    label: "Studying",
+    text: "Bachelor of ICT at Fontys, graduation expected June 2028",
+  },
+];
+
+/**
  * The starting points the projects came from, shown as axioms in the §2
  * figure. Their ids are what projects list in `uses`; an axiom's own `uses`
  * says where it came from (high school led to Fontys). `start` (a decimal

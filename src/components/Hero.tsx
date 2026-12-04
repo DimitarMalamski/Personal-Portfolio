@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { profile } from "@/data/profile";
+import FrontMatter from "@/components/FrontMatter";
+import { frontMatter, profile, references } from "@/data/profile";
 import {
   heroCycles as cycles,
   heroPathD,
@@ -17,6 +18,13 @@ const SAMPLES = 900;
 const VIEW = 1.12;
 
 type Mode = "play" | "replay";
+
+// Contact, as in §4: the email address, LinkedIn and GitHub.
+const contact = ["Email", "LinkedIn", "GitHub"].flatMap((label) =>
+  references
+    .filter((r) => r.label === label)
+    .map((r) => ({ text: label === "Email" ? r.text : label, href: r.href })),
+);
 
 // Read once, before React touches the page: the boot script in layout.tsx
 // sets data-intro="play" on wide screens without reduced motion.
@@ -181,7 +189,7 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="relative flex min-h-svh flex-col items-center justify-center overflow-hidden px-6 pb-16 pt-24"
+      className="relative flex min-h-svh flex-col items-center justify-center overflow-hidden px-6 pb-12 pt-20"
     >
       <div
         aria-hidden
@@ -189,7 +197,7 @@ export default function Hero() {
       />
 
       <div className="relative w-full max-w-2xl">
-        <div className="relative h-[clamp(200px,38vh,360px)] w-full">
+        <div className="relative h-[clamp(160px,30vh,340px)] w-full">
           <svg
             className="hero-final absolute inset-0 h-full w-full transition-opacity duration-500"
             viewBox={`${-VIEW} ${-VIEW} ${2 * VIEW} ${2 * VIEW}`}
@@ -220,7 +228,7 @@ export default function Hero() {
           </button>
         </div>
 
-        <div className="mt-8 text-center">
+        <div className="mt-6 text-center">
           <h1 className="text-5xl font-medium tracking-tight text-ink sm:text-6xl">
             {profile.name}
           </h1>
@@ -229,7 +237,7 @@ export default function Hero() {
           </p>
           <p className="mt-3 text-sm text-graphite">{profile.role}</p>
 
-          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+          <div className="hero-actions mt-6 flex justify-center gap-3">
             <a
               href="#projects"
               className="inline-flex items-center justify-center rounded-sm bg-ink px-6 py-2.5 text-paper transition-opacity hover:opacity-85"
@@ -246,7 +254,15 @@ export default function Hero() {
             </a>
           </div>
 
-          <details className="group mx-auto mt-10 max-w-md text-sm text-graphite">
+          <FrontMatter
+            className="mx-auto mt-8 max-w-2xl"
+            fields={[
+              ...frontMatter,
+              { label: "Contact", links: contact },
+            ]}
+          />
+
+          <details className="group mx-auto mt-6 max-w-md text-sm text-graphite">
             <summary className="cursor-pointer list-none transition-colors hover:text-ink [&::-webkit-details-marker]:hidden">
               <span className="italic">How is this drawn?</span>
             </summary>
