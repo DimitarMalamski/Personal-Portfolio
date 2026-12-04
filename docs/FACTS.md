@@ -104,6 +104,16 @@ for Dimitar to approve).
 - Live: https://outfit-recommendation-project.vercel.app (the backend on
   Hugging Face may need to wake up). Code:
   https://github.com/DimitarMalamski/outfit-recommendation-project
+- Build, *(sourced: the GitHub repo)*: a Next.js frontend
+  (`app/frontend/runway-ai-stylist/`) calls a FastAPI backend
+  (`app/backend/main.py`, `POST /recommend`). The backend first checks with
+  CLIP that the photo shows a supported garment
+  (`validate_clip_supported_garment`), then predicts the garment type
+  (ResNet34, `type_resnet34_extra_data.pth`) and style (MobileNetV3,
+  `style_mobilenet_v3_large_*.pth`; both in `app/backend/src/config.py`),
+  then recommends with a style filter and CLIP ranking
+  (`"multi_label_style_filter_with_clip_ranking"`) over catalogue CLIP
+  embeddings (`app/backend/data/catalogue_embeddings.pt`).
 
 ### Student Dropout Predictor (Fontys, Feb – Apr 2026)
 
@@ -124,6 +134,24 @@ for Dimitar to approve).
 - The screenshots in the repo's `docs/design/` folder are of the real,
   working app, not mockups (confirmed by Dimitar, 4 Dec 2026). The site's
   plate uses the jobs page.
+- Build (for the project page's diagram), *(sourced: the project's code,
+  `backend/src/main/java/com/careerpath/`)*:
+  - The domain holds the model and 5 ports (`domain/port/`: AiJobMatcherPort,
+    JobListingRepositoryPort, JobSkillRepositoryPort, ProfilePersistencePort,
+    UserOnboardingPort).
+  - 6 application services (`application/service/`).
+  - REST API: JobController (`/api/jobs`) and ProfileController
+    (`/api/profile`) (`interfaces/api/`).
+  - JWT security: a filter on each request (`security/jwt/JwtAuthFilter.java`,
+    a OncePerRequestFilter) that uses the onboarding port.
+  - 3 JPA repository adapters implement the persistence ports
+    (`infrastructure/persistence/jpa/adapter/`); the database is PostgreSQL
+    (`backend/src/main/resources/application-*.properties`).
+  - The AI adapter implements the AI matcher port and calls the OpenAI API
+    (`infrastructure/ai/AiJobMatcherAdapter.java`, `OpenAiHttpClientConfig.java`).
+  - WebSocket: new job listings are sent live on `/topic/jobs`
+    (`application/event/JobListingEventListener.java`,
+    `infrastructure/websocket/WebSocketConfig.java`).
 
 ### SOFFT Dashboard (team, Sep 2025 – Feb 2026)
 
@@ -141,6 +169,18 @@ for Dimitar to approve).
   *(sourced: text carried over from the previous site; confirm before
   adding new claims)*
 - Code: https://github.com/DimitarMalamski/Eventflow
+- Build, *(sourced: the `.csproj` files of the solution in
+  `D:\Fontys\Year 1\Semester 2\Individual project\Individual project - Codebase`)*:
+  seven projects: Eventflow (ASP.NET MVC web app, .NET 8), ViewModels,
+  DTOs, Application, Domain, Infrastructure, Tests. References: Eventflow →
+  Application, Domain, DTOs, Infrastructure, ViewModels; Application →
+  Domain, DTOs; Infrastructure → Domain, DTOs; Tests → Application,
+  Domain, DTOs, ViewModels. Domain, DTOs and ViewModels reference nothing.
+  Tests use MSTest and Moq.
+- Data access uses SQL Server through Microsoft.Data.SqlClient, **not**
+  Entity Framework (no EF package or DbContext in the code;
+  `Eventflow.Infrastructure/Data/DbHelper.cs`). *(sourced)* The site no
+  longer lists Entity Framework.
 
 ### Blooms & Bakes Boutique (SoftUni, Sep 2023 – Feb 2024)
 
@@ -149,6 +189,10 @@ for Dimitar to approve).
 - C# / ASP.NET web application. *(sourced: GitHub repository description)*
 - Dates Sep 2023 – Feb 2024. *(sourced: LinkedIn)*
 - Code: https://github.com/DimitarMalamski/Blooms-Bakes-Boutique
+- Build, *(sourced: the `.csproj` files and `Program.cs` in the GitHub
+  repo)*: four projects: the web app (ASP.NET MVC with areas and ASP.NET
+  Core Identity) → Core → Infrastructure (Entity Framework Core,
+  SQL Server); Tests (NUnit) reference all three.
 
 ## Skills
 
