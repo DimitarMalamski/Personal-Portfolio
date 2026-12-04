@@ -39,11 +39,20 @@ const MARKS = [
 ];
 
 /* A neutral example of the time-ordered graph: one of each kind of node. */
+const GROUP = {
+  name: "Part 1",
+  detail: "A group",
+  // Its brace, under the results it groups.
+  from: 2005.2,
+  to: 2005.55,
+  brace: true,
+};
+
 const GRAPH: GraphNode[] = [
   {
     id: "example-axiom",
     kind: "Axiom",
-    number: "N.1",
+    number: "N.7",
     title: "A starting point",
     href: "#figures",
     uses: [],
@@ -53,39 +62,40 @@ const GRAPH: GraphNode[] = [
   {
     id: "example-lemma",
     kind: "Lemma",
-    number: "N.2",
+    number: "N.8",
     title: "A small result",
     href: "#figures",
     uses: ["example-axiom"],
-    start: 2002,
-    when: "2002",
-    group: { name: "Part 1", detail: "A group", brace: true },
+    // Late enough that its group's brace shows at the newest end.
+    start: 2005.25,
+    when: "Apr 2005",
+    group: GROUP,
   },
   {
     id: "example-theorem",
     kind: "Theorem",
-    number: "N.3",
+    number: "N.9",
     title: "A main result",
     href: "#figures",
     uses: ["example-axiom"],
-    start: 2003,
-    when: "2003",
-    group: { name: "Part 1", detail: "A group", brace: true },
+    start: 2005.5,
+    when: "Jul 2005",
+    group: GROUP,
   },
   {
     id: "example-problem",
     kind: "Problem",
-    number: "N.4",
+    number: "N.10",
     title: "Still to do",
     href: "#figures",
     uses: ["example-theorem"],
-    start: 2005,
-    when: "expected 2005",
+    start: 2005.75,
+    when: "expected Oct 2005",
   },
   {
     id: "example-conjecture",
     kind: "Conjecture",
-    number: "N.5",
+    number: "N.11",
     title: "A hope",
     href: "#figures",
     uses: ["example-problem"],
@@ -379,12 +389,12 @@ export default function SystemPage() {
                 </figcaption>
               </figure>
               <p data-statement="example-lemma">
-                <i>Lemma N.2 (a small result).</i> Point at this statement to
+                <i>Lemma N.8 (a small result).</i> Point at this statement to
                 light its node in Figure N.2, and the other statement steps
                 back to graphite.
               </p>
               <p data-statement="example-theorem">
-                <i>Theorem N.3 (a main result).</i> Pointing at its node in
+                <i>Theorem N.9 (a main result).</i> Pointing at its node in
                 the figure marks this statement the same way.
               </p>
               <p>
