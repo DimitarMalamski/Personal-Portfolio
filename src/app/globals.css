@@ -402,14 +402,21 @@ html:not([data-intro]) .hero-skip {
 }
 
 .scroll-control {
-  color: var(--pen);
+  color: var(--graphite);
   text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--pen) 40%, transparent);
+  text-decoration-color: var(--rule);
   text-underline-offset: 4px;
   cursor: pointer;
 }
 
 .scroll-control:hover {
+  color: var(--ink);
+  text-decoration-color: var(--ink);
+}
+
+/* A lit result is hidden that way (GraphHighlight): the button turns to pen. */
+.scroll-control[data-hint] {
+  color: var(--pen);
   text-decoration-color: var(--pen);
 }
 
@@ -458,6 +465,26 @@ html:not([data-intro]) .hero-skip {
 [data-statement-active] [data-statement]:not(.is-on) * {
   color: var(--graphite);
   text-decoration-color: var(--rule);
+}
+
+/*
+ * Their hand marks step back too: only the pen and highlighter strokes
+ * fade, so the words under them stay graphite at full AA contrast.
+ */
+[data-statement-active] [data-statement]:not(.is-on) .ink-circle svg,
+[data-statement-active] [data-statement]:not(.is-on) .ink-strike::after,
+[data-statement-active] [data-statement]:not(.is-on) .ink-underline::after {
+  opacity: 0.4;
+}
+
+[data-statement-active] [data-statement]:not(.is-on) .ink-mark {
+  background-image: linear-gradient(
+    100deg,
+    transparent 0.2em,
+    color-mix(in srgb, var(--marker) 40%, transparent) 0.2em,
+    color-mix(in srgb, var(--marker) 40%, transparent) calc(100% - 0.2em),
+    transparent calc(100% - 0.2em)
+  );
 }
 
 .lemma-node:focus-visible {

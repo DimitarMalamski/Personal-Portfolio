@@ -36,7 +36,9 @@ export default function GraphHighlight({
       delete root.dataset.statementActive;
       root
         .querySelectorAll(".is-on")
-        .forEach((el) => el.classList.remove("is-on"));
+        .forEach((el) => el.classList.remove("is-on"));      graph
+        .querySelectorAll("[data-hint]")
+        .forEach((el) => el.removeAttribute("data-hint"));
     };
 
     const light = (id: string) => {
@@ -67,6 +69,19 @@ export default function GraphHighlight({
         const to = e.getAttribute("data-edge-to")!;
         if (on.has(from) && on.has(to)) e.classList.add("is-on");
       });
+      // A lit node outside the scroll frame: no scrolling, but the button
+      // that would bring it into view turns to pen.
+      const frame = graph.querySelector(".graph-scroll");
+      const box = graph
+        .querySelector(`.lemma-graph-wide [data-node="${id}"]`)
+        ?.getBoundingClientRect();
+      if (frame && box && box.width) {
+        const f = frame.getBoundingClientRect();
+        const mid = box.left + box.width / 2;
+        const to = mid < f.left ? "back" : mid > f.right ? "forward" : null;
+        if (to)
+          graph.querySelector(`[data-to="${to}"]`)?.setAttribute("data-hint", "");
+      }
       // Only the statement of the node itself is marked.
       const own = [...statements()].find((s) => s.dataset.statement === id);
       if (own) {
