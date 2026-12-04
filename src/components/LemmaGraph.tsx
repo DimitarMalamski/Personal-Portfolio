@@ -761,7 +761,7 @@ export default function LemmaGraph({
         nodes={buildNodes(projects)}
         lanes={LANES}
         className="wide-figure"
-        note={{ at: "fontys", text: "point at a box: it lights up what led to it" }}
+        note={{ at: "graduation", text: "point at a box: it lights up what led to it" }}
         frameLabel="Figure 1, scrolls sideways"
         linkedTo={linkedTo}
       />
