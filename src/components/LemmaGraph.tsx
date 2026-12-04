@@ -51,13 +51,20 @@ export type GraphNode = {
    * phones. Groups with `brace` (the Fontys semesters) also get a brace
    * under the years on wide screens.
    */
-  group?: { name: string; detail?: string; dates?: string; brace?: boolean };
+  group?: {
+    name: string;
+    detail?: string;
+    dates?: string;
+    /** First and last day, as decimal years, for the brace. */
+    from?: number;
+    to?: number;
+    brace?: boolean;
+  };
 };
 
 /** Row of each node on wide screens (0 = top). */
-// Fontys sits in the middle lane so its arrows fan out above and below:
-// the nearer a result, the farther its lane from Fontys, so no two arrows
-// cross. Checked by trying every lane: four lanes cannot do it.
+// Fontys sits in the middle lane; its arrows share a trunk in the gap below
+// it and branch up or down to each result, so none cross or pass a box.
 const LANES: Record<string, number> = {
   "high-school": 2,
   softuni: 0,
@@ -68,9 +75,10 @@ const LANES: Record<string, number> = {
   "sofft-dashboard": 1,
   "dropout-predictor": 3,
   runway: 2,
-  // Top lane, so no semester brace sits right under it.
+  // Top lane, away from the semester braces under the axis.
   nanko: 0,
-  keenfinity: 1,
+  // Below the trunk out of Fontys, so its branch misses Runway.
+  keenfinity: 3,
   graduation: 2,
   masters: 3,
 };
@@ -86,6 +94,8 @@ function groupOf(slug: string): GraphNode["group"] {
       name: `Semester ${s.number}`,
       detail: s.name,
       dates: s.dates,
+      from: s.from,
+      to: s.to,
       brace: true,
     };
   const o = otherWork.find((o) => o.projects.includes(slug));
@@ -179,6 +189,11 @@ type Layout = {
   edge: (a: Placed, b: Placed) => string;
   /** Wide only: where the year axis runs. */
   axisY?: number;
+  /** Wide only: the time axis, its year labels, breaks and braces. */
+  xOf?: (t: number) => number;
+  years?: number[];
+  breaks?: number[];
+  braces?: Brace[];
 };
 
 type Group = NonNullable<GraphNode["group"]> & { first: Placed; last: Placed };
@@ -201,95 +216,169 @@ function groupsOf(nodes: Placed[]): Group[] {
   return groups;
 }
 
-/* Wide: boxes 168 × 52, slots 104 apart, lanes 88 apart. */
-const W = { w: 168, h: 52, step: 104, lane: 88, x0: 6, y0: 16 };
+/*
+ * Wide: drawn to scale in time. Boxes 168 × 52, lanes 88 apart; one month
+ * is PX units wide, so results months apart sit months apart. A quiet gap
+ * of more than 18 months is shortened: six months after the last result,
+ * a break (≈) on the axis, then from January of the next result's year.
+ */
+const W = { w: 168, h: 52, lane: 88, x0: 6, y0: 16 };
+const PX = 30;
+const YEAR = PX * 12;
+/** Width of a shortened gap, drawn as a break on the axis. */
+const BREAK = 40;
 
-/** Height of one row of braces with its two-line label. */
-const BRACE_ROW = 50;
+type Piece = { t0: number; t1: number; x0: number };
+
+/** The time axis: linear pieces, with breaks between them. */
+function timeScale(nodes: Placed[]) {
+  const starts = [
+    ...new Set(nodes.flatMap((n) => (n.start === undefined ? [] : [n.start]))),
+  ].sort((a, b) => a - b);
+  const pieces: Piece[] = [];
+  let piece: Piece = { t0: starts[0], t1: starts[0], x0: W.x0 };
+  starts.forEach((t, i) => {
+    const prev = starts[i - 1];
+    if (prev !== undefined && t - prev > 1.5) {
+      piece.t1 = prev + 0.5;
+      pieces.push(piece);
+      const x = piece.x0 + (piece.t1 - piece.t0) * YEAR + BREAK;
+      piece = { t0: Math.floor(t), t1: t, x0: x };
+    }
+    piece.t1 = Math.max(piece.t1, t);
+  });
+  // Room after the last result for its box and its semester.
+  piece.t1 += 0.5;
+  pieces.push(piece);
+
+  const xOf = (t: number) => {
+    const i = pieces.findLastIndex((p) => p.t0 <= t);
+    const p = pieces[Math.max(i, 0)];
+    if (t <= p.t1 || i === pieces.length - 1)
+      return p.x0 + (t - p.t0) * YEAR;
+    // Inside a break: squeeze it into its gap.
+    const end = p.x0 + (p.t1 - p.t0) * YEAR;
+    const next = pieces[i + 1];
+    return end + ((t - p.t1) / (next.t0 - p.t1)) * BREAK;
+  };
+  const last = pieces[pieces.length - 1];
+  const end = last.x0 + (last.t1 - last.t0) * YEAR;
+  // Januaries that fall on a linear piece get a year label.
+  const years = pieces.flatMap((p) => {
+    const out: number[] = [];
+    for (let y = Math.ceil(p.t0); y <= p.t1; y += 1) out.push(y);
+    return out;
+  });
+  const breaks = pieces
+    .slice(0, -1)
+    .map((p) => p.x0 + (p.t1 - p.t0) * YEAR + BREAK / 2);
+  return { xOf, end, years, breaks };
+}
+
+/** Height of one row of braces with its three-line label. */
+const BRACE_ROW = 66;
+
+type Brace = {
+  name: string;
+  detail?: string;
+  dates?: string;
+  x1: number;
+  x2: number;
+  row: number;
+};
 
 /**
- * Each semester's brace runs under the full width of its boxes, from the
- * first box's left edge to the last box's right edge. Boxes of neighbouring
- * slots overlap side by side, so a brace that would meet the one before it
- * drops to the next row.
+ * Each semester's brace runs from its first day to its last on the time
+ * axis. A brace (or label) that would meet the one before it drops a row.
  */
-function braceRows(nodes: Placed[]) {
+function bracesOf(
+  nodes: Placed[],
+  xOf: (t: number) => number,
+): Brace[] {
   const ends: number[] = [];
   return groupsOf(nodes)
     .filter((g) => g.brace)
     .map((g) => {
-      const x1 = W.x0 + g.first.slot * W.step;
-      const x2 = W.x0 + g.last.slot * W.step + W.w;
+      const from = g.from ?? g.first.start ?? 0;
+      const to = g.to ?? g.last.start ?? from;
+      const x1 = xOf(from) + 3;
+      const x2 = xOf(to) - 3;
+      // Labels are about 130 units wide, centred under the brace.
+      const mid = (x1 + x2) / 2;
+      const left = Math.min(x1, mid - 66);
       let row = 0;
-      while (ends[row] !== undefined && ends[row] + 12 > x1) row += 1;
-      ends[row] = x2;
-      return { g, x1, x2, row };
+      while (ends[row] !== undefined && ends[row] > left) row += 1;
+      ends[row] = Math.max(x2, mid + 66) + 2;
+      return { ...g, x1, x2, row };
     });
 }
 
 function wideLayout(nodes: Placed[]): Layout {
-  const slots = Math.max(...nodes.map((n) => n.slot));
   const lanes = Math.max(...nodes.map((n) => n.lane));
+  const { xOf, end, years, breaks } = timeScale(nodes);
+  // A plan without a date sits just after the last dated result.
+  const undated = end + 32;
   const box = (n: Placed) => ({
-    x: W.x0 + n.slot * W.step,
+    x: n.start === undefined ? undated : xOf(n.start),
     y: W.y0 + n.lane * W.lane,
     w: W.w,
     h: W.h,
   });
   const axis = W.y0 + lanes * W.lane + W.h + 20;
-  // Years under the axis, then the rows of braces with two-line labels.
-  const rows = Math.max(0, ...braceRows(nodes).map((b) => b.row + 1));
+  const braces = bracesOf(nodes, xOf);
+  const rows = Math.max(0, ...braces.map((b) => b.row + 1));
   const below = rows ? 30 + rows * BRACE_ROW : 28;
-  // Arrows out of each node, to spread the ones that leave the same box.
   const outOf = (n: Placed) => nodes.filter((m) => m.uses.includes(n.id));
-  const side = (a: Placed, b: Placed) => Math.sign(b.lane - a.lane);
-  // A target that starts within 60 units of A's right edge, above or below
-  // it, is reached by a quarter-curve out of A's top or bottom edge.
-  const close = (a: Placed, b: Placed) =>
-    Math.abs(b.slot - a.slot) >= 2 &&
-    side(a, b) !== 0 &&
-    box(b).x - (box(a).x + W.w) < 60;
+  const r = 6;
   return {
     name: "wide",
-    width: W.x0 * 2 + slots * W.step + W.w,
+    width: Math.max(undated, ...nodes.map((n) => box(n).x)) + W.w + W.x0,
     height: axis + below,
     axisY: axis,
+    xOf,
+    years,
+    breaks,
+    braces,
     box,
     edge: (from, to) => {
       const a = box(from);
       const b = box(to);
-      const s = side(from, to);
       const y2 = b.y + b.h / 2;
-      if (close(from, to)) {
-        // The farther its lane, the farther left it leaves, so these never
-        // cross: 12 units in from the corner, then 16 more for each.
-        const k = outOf(from)
-          .filter((m) => close(from, m) && side(from, m) === s)
-          .filter((m) => Math.abs(m.lane - from.lane) < Math.abs(to.lane - from.lane))
-          .length;
-        const x = a.x + a.w - 12 - 16 * k;
-        const y1 = s < 0 ? a.y : a.y + a.h;
-        return `M${x} ${y1} C${x} ${y2} ${x} ${y2} ${b.x - 4} ${y2}`;
+      const down = b.y > a.y;
+      // Boxes that overlap in x: a straight arrow down (or up).
+      if (b.x < a.x + a.w) {
+        const x = Math.min(a.x + a.w - 12, b.x + b.w - 12);
+        return down
+          ? `M${x} ${a.y + a.h} L${x} ${b.y - 4}`
+          : `M${x} ${a.y} L${x} ${b.y + b.h + 4}`;
       }
-      if (Math.abs(to.slot - from.slot) >= 2) {
-        // An S-curve from the right edge of A to the left edge of B. When
-        // several leave A's right edge, those going up start a little
-        // higher and those going down a little lower.
-        const fan = outOf(from).filter(
-          (m) => Math.abs(m.slot - from.slot) >= 2 && !close(from, m),
+      // Many arrows out of one box (Fontys) share a trunk: down from the
+      // box into the gap below it, along the gap, then a branch up or down
+      // just before each result, into its left edge. No two can cross.
+      if (outOf(from).length >= 3) {
+        const x0 = a.x + a.w - 12;
+        const yT = a.y + a.h + (W.lane - W.h) / 2;
+        const xb = b.x - 14;
+        const v = y2 > yT ? 1 : -1;
+        return (
+          `M${x0} ${a.y + a.h} L${x0} ${yT - r} Q${x0} ${yT} ${x0 + r} ${yT} ` +
+          `L${xb - r} ${yT} Q${xb} ${yT} ${xb} ${yT + r * v} ` +
+          `L${xb} ${y2 - r * v} Q${xb} ${y2} ${xb + r} ${y2} L${b.x - 4} ${y2}`
         );
-        const x1 = a.x + a.w;
-        const y1 = a.y + a.h / 2 + (fan.length > 1 ? 10 * s : 0);
-        const x2 = b.x - 4;
-        const mid = (x1 + x2) / 2;
-        return `M${x1} ${y1} C${mid} ${y1} ${mid} ${y2} ${x2} ${y2}`;
       }
-      // Neighbours overlap in x: a short straight arrow down (or up) in the
-      // middle of the range they share.
-      const x = (Math.max(a.x, b.x) + Math.min(a.x, b.x) + W.w) / 2;
-      return b.y > a.y
-        ? `M${x} ${a.y + a.h} L${x} ${b.y - 4}`
-        : `M${x} ${a.y} L${x} ${b.y + b.h + 4}`;
+      const x1 = a.x + a.w;
+      const y1 = a.y + a.h / 2;
+      // A target just past the box, above or below: a quarter-curve out of
+      // the box's top or bottom edge.
+      if (b.y !== a.y && b.x - x1 < 60) {
+        const x = x1 - 12;
+        const yA = down ? a.y + a.h : a.y;
+        return `M${x} ${yA} C${x} ${y2} ${x} ${y2} ${b.x - 4} ${y2}`;
+      }
+      // Otherwise an S-curve from the right edge of A to the left edge of B.
+      const x2 = b.x - 4;
+      const mid = (x1 + x2) / 2;
+      return `M${x1} ${y1} C${mid} ${y1} ${mid} ${y2} ${x2} ${y2}`;
     },
   };
 }
@@ -354,23 +443,26 @@ function Graph({
   nodes,
   layout,
   className,
+  width,
 }: {
   nodes: Placed[];
   layout: Layout;
   className: string;
+  /** A fixed width in pixels (one unit each); otherwise it fills its box. */
+  width?: number;
 }) {
   const byId = new Map(nodes.map((n) => [n.id, n]));
   const wide = layout.name === "wide";
   const marker = `lemma-arrow-${layout.name}`;
   const years = firstOfYear(nodes);
-  const last = nodes[nodes.length - 1];
   const axisY = layout.axisY ?? 0;
   const groups = groupsOf(nodes);
 
   return (
     <svg
       viewBox={`0 0 ${layout.width} ${layout.height}`}
-      className={`lemma-graph lemma-graph-${layout.name} w-full ${className}`}
+      width={width}
+      className={`lemma-graph lemma-graph-${layout.name} ${width ? "max-w-none" : "w-full"} ${className}`}
       role="group"
       aria-label="What led to what, in time order: each link is a result with its dates and what led to it"
     >
@@ -422,36 +514,49 @@ function Graph({
         {wide && (
           <line
             x1={W.x0}
-            x2={layout.box(last).x + W.w}
+            x2={layout.width - W.x0}
             y1={axisY}
             y2={axisY}
             stroke="var(--rule)"
             strokeWidth={1}
           />
         )}
-        {years.map((n) => {
-          const { x, y } = layout.box(n);
-          const year = Math.floor(n.start!);
-          return wide ? (
-            <g key={year}>
-              <line
-                x1={x}
-                x2={x}
-                y1={axisY}
-                y2={axisY + 6}
-                stroke="var(--graphite)"
-                strokeWidth={1}
-              />
-              <text x={x} y={axisY + 21}>
-                {year}
-              </text>
-            </g>
-          ) : (
-            <text key={year} x={0} y={y + 20}>
-              {year}
+        {wide &&
+          layout.years!.map((year) => {
+            const x = layout.xOf!(year);
+            return (
+              <g key={year}>
+                <line
+                  x1={x}
+                  x2={x}
+                  y1={axisY}
+                  y2={axisY + 6}
+                  stroke="var(--graphite)"
+                  strokeWidth={1}
+                />
+                <text x={x} y={axisY + 21}>
+                  {year}
+                </text>
+              </g>
+            );
+          })}
+        {wide &&
+          // A shortened stretch of quiet time: a break on the axis.
+          layout.breaks!.map((x) => (
+            <path
+              key={x}
+              d={`M${x - 7} ${axisY + 5} L${x - 1} ${axisY - 5} M${x + 1} ${axisY + 5} L${x + 7} ${axisY - 5}`}
+              stroke="var(--graphite)"
+              strokeWidth={1}
+              fill="none"
+            />
+          ))}
+        {!wide &&
+          years.map((n) => (
+            <text key={n.start} x={0} y={layout.box(n).y + 20}>
+              {Math.floor(n.start!)}
             </text>
-          );
-        })}
+          ))}
         {groups.map((g) => {
           if (!wide) {
             // A small heading above the first result of the group.
@@ -462,34 +567,38 @@ function Graph({
               </text>
             );
           }
-          if (!g.brace) return null;
-          // A brace under the years, under the full width of the group's
-          // boxes; one that would meet its neighbour sits a row lower.
-          const b = braceRows(nodes).find((b) => b.g.name === g.name);
-          if (!b) return null;
-          const { x1, x2 } = b;
-          const mid = (x1 + x2) / 2;
-          const top = axisY + 30 + b.row * BRACE_ROW;
-          const h = 8;
-          const r = 6;
-          const m = top + h / 2;
-          return (
-            <g key={g.name} textAnchor="middle">
-              <path
-                d={`M${x1} ${top} Q${x1} ${m} ${x1 + r} ${m} L${mid - r} ${m} Q${mid} ${m} ${mid} ${top + h} Q${mid} ${m} ${mid + r} ${m} L${x2 - r} ${m} Q${x2} ${m} ${x2} ${top}`}
-                fill="none"
-                stroke="var(--graphite)"
-                strokeWidth={1}
-              />
-              <text x={mid} y={top + h + 15}>
-                {groupName(g)}
-              </text>
-              <text x={mid} y={top + h + 31}>
-                {g.dates}
-              </text>
-            </g>
-          );
+          return null;
         })}
+        {wide &&
+          layout.braces!.map((b) => {
+            // A brace under the years, from the semester's first day to
+            // its last; one that would meet its neighbour sits a row lower.
+            const { x1, x2 } = b;
+            const mid = (x1 + x2) / 2;
+            const top = axisY + 30 + b.row * BRACE_ROW;
+            const h = 8;
+            const m = top + h / 2;
+            const c = 6;
+            return (
+              <g key={b.name} textAnchor="middle">
+                <path
+                  d={`M${x1} ${top} Q${x1} ${m} ${x1 + c} ${m} L${mid - c} ${m} Q${mid} ${m} ${mid} ${top + h} Q${mid} ${m} ${mid + c} ${m} L${x2 - c} ${m} Q${x2} ${m} ${x2} ${top}`}
+                  fill="none"
+                  stroke="var(--graphite)"
+                  strokeWidth={1}
+                />
+                <text x={mid} y={top + h + 15}>
+                  {b.name}
+                </text>
+                <text x={mid} y={top + h + 31}>
+                  {b.detail}
+                </text>
+                <text x={mid} y={top + h + 47}>
+                  {b.dates}
+                </text>
+              </g>
+            );
+          })}
       </g>
 
       {nodes.map((n) => {
@@ -586,13 +695,21 @@ export function ResultGraph({
   className?: string;
 }) {
   const placed = place(nodes, lanes);
+  const wide = wideLayout(placed);
   return (
     <GraphHighlight className={className}>
-      <Graph
-        nodes={placed}
-        layout={wideLayout(placed)}
-        className="hidden md:block"
-      />
+      {/*
+        Drawn to scale, so wider than the page: it scrolls sideways in its
+        own frame (shift + wheel, a trackpad, or Tab through its results).
+      */}
+      <div className="graph-scroll hidden overflow-x-auto pb-2 md:block">
+        <Graph
+          nodes={placed}
+          layout={wide}
+          className="block"
+          width={wide.width}
+        />
+      </div>
       <Graph
         nodes={placed}
         layout={narrowLayout(placed)}
@@ -616,9 +733,9 @@ export default function LemmaGraph({
       />
       <figcaption className="mt-4 max-w-[38rem] text-[0.9375rem]">
         <span className="font-bold">Figure 1.</span> What led to what.
-        Results run in order of start date, from 2019 to the open problems of
-        §3 (the spacing is not to scale). An arrow from A to B means A leads
-        to B; Fontys projects are grouped by semester, and dashed boxes are
+        Results in time order, from 2019 to the open problems of §3, drawn to
+        scale by month; quiet years are shortened (≈ on the axis). Scroll
+        sideways to see it all. An arrow from A to B means A leads to B; Fontys projects are grouped by semester, and dashed boxes are
         still open. Point at a result to light up what led to it; select it to
         go to its statement.
       </figcaption>

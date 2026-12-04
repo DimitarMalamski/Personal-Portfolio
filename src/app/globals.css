@@ -468,9 +468,17 @@ html:not([data-intro]) .hero-skip {
     padding-bottom: 1.25rem !important;
   }
 
-  /* The paper is narrower than a laptop: use the left-to-right graph anyway. */
+  /* The paper is narrower than a laptop: use the left-to-right graph anyway,
+     shrunk to the page instead of scrolling. */
+  .graph-scroll {
+    display: block !important;
+    overflow: visible !important;
+  }
+
   .lemma-graph-wide {
     display: block !important;
+    width: 100% !important;
+    height: auto !important;
   }
 
   .lemma-graph-narrow {

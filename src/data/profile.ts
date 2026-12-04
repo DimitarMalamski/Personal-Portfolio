@@ -68,24 +68,36 @@ export const fontysSemesters = [
     number: 2,
     name: "Software",
     dates: "Feb – Jun 2025",
+    // Decimal years, for the brace on the time axis.
+    from: 2025.083,
+    to: 2025.5,
     projects: ["eventflow"],
   },
   {
     number: 3,
     name: "Full-Stack",
     dates: "Sep 2025 – Feb 2026",
+    // Decimal years, for the brace on the time axis.
+    from: 2025.667,
+    to: 2026.083,
     projects: ["careerpath", "sofft-dashboard"],
   },
   {
     number: 4,
     name: "Machine Learning",
     dates: "Feb – Jun 2026",
+    // Decimal years, for the brace on the time axis.
+    from: 2026.083,
+    to: 2026.5,
     projects: ["dropout-predictor", "runway"],
   },
   {
     number: 5,
     name: "Internship",
     dates: "Sep 2026 – Feb 2027",
+    // Decimal years, for the brace on the time axis.
+    from: 2026.667,
+    to: 2027.125,
     projects: ["keenfinity"],
   },
 ];

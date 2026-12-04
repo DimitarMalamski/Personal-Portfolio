@@ -339,6 +339,27 @@ and lanes in the Design section; everything else stands.
   left to right, no crossing arrows on the wide graph, no arrow through a
   box, Conjecture 3.2 last.
 
+## Amendment 2: drawn to scale, scrolling sideways (December 2026)
+
+Dimitar saw that with every result in its own evenly spaced slot, the
+semester braces seemed to overlap although the semesters were months
+apart. Decided with him: draw the wide graph to scale by month and let it
+scroll sideways, the simple way (a frame that scrolls; no pinned scroll
+story yet, which stays a possible later step).
+
+- One month is 30 units. Gaps of more than 18 months (2019–2021,
+  2021–2023, 2027–2028) are shortened, with a break `//` on the axis.
+- Year labels sit on each January; braces run from each semester's first
+  month to its last, with a three-line label: number, name, dates.
+- The figure scrolls sideways in its own frame on tablets and up; phones
+  keep the time-ordered list. In print it shrinks to the page.
+- The arrows out of Fontys share a trunk below it and branch to each
+  result, so none cross. Keenfinity moves below the trunk (lane 3).
+- The §2 margin note now points at the Fontys box, which is visible
+  before any scrolling.
+- The caption says the figure is drawn to scale, that quiet years are
+  shortened, and to scroll sideways.
+
 ## Decisions for Dimitar
 
 1. **What does Problem 3.1 (graduation) build on in the graph?**
