@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import BuildDiagram from "@/components/BuildDiagram";
 import CitePreview from "@/components/CitePreview";
 import Footer from "@/components/Footer";
 import FrontMatter from "@/components/FrontMatter";
+import InkShot from "@/components/InkShot";
 import MarginDoodle from "@/components/MarginDoodle";
 import MarginNote from "@/components/MarginNote";
 import Marked from "@/components/Marked";
@@ -12,6 +14,7 @@ import PlateStrip, { type PlateProject } from "@/components/PlateStrip";
 import ProofChart from "@/components/ProofChart";
 import { rosePath } from "@/components/RoseCurve";
 import TokenSwatches from "@/components/TokenSwatches";
+import type { Diagram } from "@/data/builds";
 import { numberedProjects, projects } from "@/data/projects";
 
 /*
@@ -141,6 +144,26 @@ function Part({
     </section>
   );
 }
+
+/** A neutral example for BuildDiagram (N.6). */
+const EXAMPLE_BUILD: Diagram = {
+  width: 1000,
+  height: 200,
+  nodes: [
+    { id: "user", label: "A visitor", x: 10, y: 20, w: 180, h: 56, outside: true },
+    { id: "web", label: "Web app", sub: "built by the owner", x: 280, y: 20, w: 200, h: 56 },
+    { id: "core", label: "Core", sub: "built by a team", x: 560, y: 20, w: 180, h: 56, team: true },
+    { id: "db", label: "A database", x: 820, y: 20, w: 170, h: 56, outside: true },
+    { id: "page", label: "A page", x: 280, y: 130, w: 200, h: 56 },
+  ],
+  edges: [
+    { from: "user", to: "web" },
+    { from: "web", to: "core" },
+    { from: "core", to: "db" },
+    { from: "page", to: "web", plain: true },
+  ],
+  caption: "",
+};
 
 /** Neutral example plates for the plate strip (N.6), newest first. */
 const PLATES: PlateProject[] = [
@@ -439,6 +462,35 @@ export default function SystemPage() {
                 <i>Theorem N.10 (an older result).</i> The third plate links
                 here.
               </p>
+              <p>
+                A project page draws how the project is built. The
+                project&rsquo;s own parts are in pen, a team&rsquo;s in
+                pencil, and anything outside the project is dashed. Point at
+                or focus a part to light it and what it connects to.
+              </p>
+              <figure>
+                <BuildDiagram diagram={EXAMPLE_BUILD} title="an example" />
+                <figcaption className="mt-3 text-[0.9375rem]">
+                  <span className="font-bold">Figure N.5.</span> How it is
+                  built (BuildDiagram).
+                </figcaption>
+              </figure>
+              <p>
+                Its screenshots are drawn in pen ink, like a plate&rsquo;s,
+                and show their real colours on hover, focus or a tap.
+              </p>
+              <figure className="max-w-[32rem]">
+                <InkShot
+                  shot={{ src: "/plates/eventflow.webp", page: "a project", width: 960, height: 720 }}
+                  alt="Screenshot of a project page"
+                  sizes="32rem"
+                  tag
+                />
+                <figcaption className="mt-3 text-[0.9375rem]">
+                  <span className="font-bold">Figure N.6.</span> A screenshot in
+                  ink (InkShot).
+                </figcaption>
+              </figure>
             </Part>
 
             <Part id="objects" number="N.7" title="Paper objects">
