@@ -172,7 +172,9 @@ CI/CD. *(confirmed)*
 
 ## Drafts awaiting approval
 
-- The one-line theorem for each project (`theorem` in `projects.ts`).
+None. The one-line theorem for each project (`theorem` in `projects.ts`)
+was approved by Dimitar as written, December 2026; a new or changed one
+is a draft again until he approves it.
 
 ## Known differences between the code and these facts
 
