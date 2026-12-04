@@ -152,8 +152,9 @@ hover or keyboard focus it shows the cited statement on a small paper slip
 under the link, like flipping back in a paper. The slip holds the label
 ("Axiom A.3 (Fontys ICT)") in 13px small caps `--graphite`, the statement
 in 15px `--ink` (italic for a theorem or conjecture) and, for an open
-problem, its status in 13px `--graphite`. It is `--paper` with a `--rule`
-border and a faint ink shadow, the one floating paper slip on the site.
+problem, its status in 13px `--graphite`. It is `--paper` with a 1px
+`--graphite` pencil hairline and no shadow, the one floating paper slip on
+the site.
 It closes on Escape, when focus leaves and when the pointer leaves (the
 pointer may rest on the slip). The slip is always in the page, hidden, and
 describes the link, so screen readers get the cited text. Without
@@ -219,8 +220,9 @@ readers), `Footer`, `InkReveal` (plays ink marks once as they scroll in).
 `.polaroid` + `.tape` (a taped photo with a handwritten caption) and
 `.sticky-note`. They keep their real-world colours in dark mode, like real
 paper on a blackboard. Use sparingly: one or two on the whole site.
-The cross-reference slip (§5.2) is the exception in the other direction: it
-uses the theme's `--paper`, because it is a page of the paper itself.
+The cross-reference slip (§5.2) is not one of them: it uses the theme's
+`--paper` and a pencil hairline, with no shadow, because it is a page of
+the paper itself.
 
 ### 5.9 Living style guide (`app/system/page.tsx`, `components/TokenSwatches.tsx`)
 

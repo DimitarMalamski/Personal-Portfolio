@@ -496,9 +496,9 @@ html:not([data-intro]) .hero-skip {
   display: block;
   padding: 0.5rem 0.75rem 0.625rem;
   background: var(--paper);
-  border: 1px solid var(--rule);
+  /* A pencil hairline, no shadow: it would glow on the blackboard. */
+  border: 1px solid var(--graphite);
   border-radius: 2px;
-  box-shadow: 0 8px 18px -12px color-mix(in srgb, var(--ink) 45%, transparent);
 }
 
 /* Squared notebook paper: 5 mm squares are about 20 px. */
