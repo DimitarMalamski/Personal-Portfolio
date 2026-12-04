@@ -433,11 +433,11 @@ function Graph({
             );
           }
           if (!g.brace) return null;
-          // A brace under the years, its tip under the middle of the
-          // group's boxes and one slot wide per box, so it never reaches
-          // under the middle of a box outside the group.
-          const x1 = layout.box(g.first).x + W.w / 2 - W.step / 2 + 4;
-          const x2 = layout.box(g.last).x + W.w / 2 + W.step / 2 - 4;
+          // A brace under the years, from the left edge of the group's
+          // first box (on its year tick) to just before the next slot, so
+          // it lines up with the boxes and never meets the next brace.
+          const x1 = layout.box(g.first).x;
+          const x2 = layout.box(g.last).x + W.step - 8;
           const mid = (x1 + x2) / 2;
           const top = axisY + 30;
           const h = 8;
