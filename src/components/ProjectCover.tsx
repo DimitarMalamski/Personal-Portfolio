@@ -20,6 +20,7 @@ export default function ProjectCover({
   titleId,
   backHref = "/#projects",
   next = "#proof",
+  example = false,
 }: {
   /** Picks the project's rose. */
   slug: string;
@@ -31,9 +32,12 @@ export default function ProjectCover({
   backHref?: string;
   /** Where "scroll to read" goes. */
   next?: string;
+  /** On /system: not window tall, and the title is not the page's h1. */
+  example?: boolean;
 }) {
+  const Title = example ? "p" : "h1";
   return (
-    <header className="project-cover">
+    <header className={`project-cover ${example ? "project-cover-example" : ""}`}>
       <Link
         href={backHref}
         className="cover-back self-start text-[0.9375rem] text-pen underline decoration-pen/40 underline-offset-4 hover:decoration-pen"
@@ -54,12 +58,12 @@ export default function ProjectCover({
         </svg>
         <div className="cover-text">
           <p className="text-[1.1875rem] text-graphite">{label}</p>
-          <h1
+          <Title
             id={titleId}
             className="mt-1 text-[2.875rem] leading-tight lg:text-[3.75rem]"
           >
             {title}
-          </h1>
+          </Title>
           <p className="mx-auto mt-3 max-w-[38rem] text-[1.4375rem] italic leading-snug text-graphite">
             {theorem}
           </p>

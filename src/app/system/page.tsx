@@ -11,7 +11,9 @@ import Marked from "@/components/Marked";
 import { ResultGraph, type GraphNode } from "@/components/LemmaGraph";
 import { NotebookColumn, Qed, Statement } from "@/components/Paper";
 import PlateStrip, { type PlateProject } from "@/components/PlateStrip";
+import ProjectCover from "@/components/ProjectCover";
 import ProofChart from "@/components/ProofChart";
+import ProofSteps from "@/components/ProofSteps";
 import { rosePath } from "@/components/RoseCurve";
 import TokenSwatches from "@/components/TokenSwatches";
 import type { Diagram } from "@/data/builds";
@@ -492,6 +494,63 @@ export default function SystemPage() {
                   ink (InkShot).
                 </figcaption>
               </figure>
+              <p>
+                A project page opens with a cover, like the first page of a
+                chapter: its rose draws itself, then its label, title and
+                theorem fade in. On the real page it is about one window
+                tall and the title is the page&rsquo;s only h1.
+              </p>
+              <ProjectCover
+                slug="example-theorem"
+                label="Theorem N.9"
+                title="A main result"
+                theorem="The one-line lesson it proved."
+                titleId="cover-example-title"
+                backHref="#figures"
+                next="#proof-example"
+                example
+              />
+              <p>
+                Its proof follows as numbered steps. A step with evidence
+                opens and closes, and its circle fills with pen while open;
+                the first one is open at load.
+              </p>
+              <ProofSteps
+                id="proof-example"
+                note={false}
+                tech={["a tool", "another tool"]}
+                steps={[
+                  {
+                    text: "A first step, with its ==key result== marked.",
+                    evidence: (
+                      <figure>
+                        <BuildDiagram diagram={EXAMPLE_BUILD} title="an example" />
+                        <figcaption className="mt-3 text-[0.9375rem]">
+                          <span className="font-bold">Figure N.7.</span> The
+                          evidence for step 1.
+                        </figcaption>
+                      </figure>
+                    ),
+                  },
+                  { text: "A step without evidence: plain text, no toggle." },
+                  {
+                    text: "A step whose evidence starts closed.",
+                    evidence: (
+                      <figure className="max-w-[32rem]">
+                        <InkShot
+                          shot={{ src: "/plates/runway.webp", page: "a project", width: 960, height: 720, dark: true }}
+                          alt="Screenshot of another project page"
+                          sizes="32rem"
+                        />
+                        <figcaption className="mt-3 text-[0.9375rem]">
+                          <span className="font-bold">Figure N.8.</span> The
+                          evidence for step 3.
+                        </figcaption>
+                      </figure>
+                    ),
+                  },
+                ]}
+              />
             </Part>
 
             <Part id="objects" number="N.7" title="Paper objects">

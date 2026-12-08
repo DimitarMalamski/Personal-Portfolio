@@ -1148,6 +1148,12 @@ html:not([data-intro]) .hero-skip {
   }
 }
 
+/* The example on /system: as tall as its content. */
+.project-cover.project-cover-example {
+  min-height: auto;
+  padding-top: 0;
+}
+
 .cover-body {
   display: flex;
   flex: 1;

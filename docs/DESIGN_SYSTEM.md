@@ -156,9 +156,55 @@ here in the same branch.
 
 ### 5.2 Proofs (`components/Proof.tsx`)
 
-`ProofBody` (the full proof), `ProjectLinks` (GitHub/live links),
+`ProjectCover` and `ProofSteps` (a project page's cover and its proof as
+steps, below), `ProjectLinks` (GitHub/live links),
 `CameFrom` ("From Axiom A.3 (Fontys ICT).") and `LeadsTo` ("Leads to …", or "Counts toward Problem 3.1 (graduation)." for an open problem), cross-references like a paper citing a lemma,
 `proofHref` (where a project's write-up lives).
+
+**The project page** (`/proofs/<slug>`, spec 0005) reads in this order:
+the cover, the rest of the title block (the statement label in the
+margin, the meta line, `CameFrom`, `LeadsTo`), the proof as steps, the
+links, then "← Previous project" / "Next project →".
+
+- `ProjectCover` (`components/ProjectCover.tsx`): the cover, like the first
+  page of a chapter. About one window tall (`min-height: 100svh`, the
+  navbar included; 80svh on phones), content centred. "← All projects" at
+  the top left, on the content's left edge. The project's rose
+  (`rosePath(slug)`, as on its plate) in `--pen`, 320px (220px on phones),
+  draws itself (900ms); as it nears its end (650ms) the statement label
+  (19px `--graphite`), the title (the page's **only h1**, 46px, 60px from
+  `lg`) and the theorem (23px italic `--graphite`) fade in (500ms). At the
+  bottom "scroll to read ↓" (15px `--graphite`, a link to `#proof`) bobs
+  gently. The motion is CSS only and runs only while `html[data-motion]`
+  is set (by the boot script, when there is no reduced-motion preference),
+  so without JavaScript or with reduced motion everything simply shows.
+  The title and theorem are always in the HTML. In print only the label,
+  title and theorem remain. `example` (on `/system`) makes it as tall as
+  its content and the title a plain paragraph.
+- `ProofSteps` (`components/ProofSteps.tsx`): a proof as numbered steps,
+  one per proof line in `projects.ts`. "Proof." (italic) hangs in the
+  margin from `lg`. A 1px `--pen` hairline joins numbered circles (40px,
+  32px on phones; 1.5px `--pen` outline on `--paper`, 15px lining figures).
+  The step text is body size, at most 40rem. A step with evidence (its
+  figures, by `step` in `builds.ts` and the chart's `step` in
+  `projects.ts`) is a native `<details>`: its summary is the text plus a
+  15px `--pen` toggle, "show the evidence ↓" / "hide ↑"; open, the circle
+  fills with `--pen` and its number turns `--paper`, and the figures fade
+  and slide in (300ms, transform and opacity; none with reduced motion)
+  below the text, to the right gutter (on phones from the column's left
+  edge). A step without evidence is plain text. **The first step with
+  evidence is open at load**; images in closed steps load lazily. Within
+  a step the figures come in this order: screenshots, diagram, pipeline,
+  chart, extra figure; figure numbers run in reading order, closed steps
+  included, and each figure has the id `figure-<n>`, so a link to it (or
+  find-in-page) opens its step. After the steps: "Built with …" (15px
+  `--graphite`), then a line with "open all steps" / "close all steps"
+  (15px `--pen`, `ProofStepsControl`, only with JavaScript and only when
+  more than one step has evidence) and the ∎ at its end. A hand note on
+  wide screens beside the first open step: "click a step / to see its
+  evidence". The summary's name is "Step n: <text>"; its state is the
+  native `<details>` state. In print every step is open, without toggles
+  or hand notes.
 
 Each cross-reference is a `CitePreview` (`components/CitePreview.tsx`): on
 hover or keyboard focus it shows the cited statement on a small paper slip
@@ -189,8 +235,8 @@ At most one or two marks per statement. Marks are emphasis, not decoration.
 
 ### 5.4 Margin (`components/MarginNote.tsx`, `components/MarginDoodle.tsx`)
 
-- `MarginNote`: a handwritten note with a hand-drawn arrow in the **right**
-  margin. Decorative, hidden from screen readers, wide screens only.
+- `MarginNote`: a handwritten note with a hand-drawn arrow (pointing left,
+  down-left or up-left) in the **right** margin. Decorative, hidden from screen readers, wide screens only.
 - `MarginDoodle`: a pen doodle in the **left** margin under the labels (the
   art ∩ math Venn in §1, the curve heading to TU Delft in §3). Same rules.
 
@@ -201,8 +247,8 @@ At most one or two marks per statement. Marks are emphasis, not decoration.
 | `PlateStrip` | §2's Figure 1: one plate per project, **newest first**, in a strip that runs edge to edge (`.bleed`) with its first plate on the text column's left edge. Above each plate a 13px `--graphite` line: "Theorem 2.1" left, the period right. The plate is `--paper` with a `--rule` hairline, 400 × 300px from tablets up (80% of the screen × 240px on phones); the project's rose in `--pen` fills its upper part, and at the bottom left sit the title (23px), the theorem (15px italic `--graphite`) and its origin in CameFrom's words (13px `--graphite`, plain text because the plate is a link). The rose draws itself the first time the plate is seen (InkReveal); on hover or focus the plate rises 6px and its hairline turns `--pen` (only transform and colour, 200ms; no rise with reduced motion). A project with a screenshot (`shot` in the project data, 960 × 720 WebP in `public/plates/`) shows it drawn in pen: greyscale, its darks turned `--pen` and its lights `--paper` (blend modes over a `--pen` base, swapped per mode by `--shot-filter`, `--shot-blend` and `--shot-veil`; `shotDark` inverts a light-on-dark screenshot first so its text becomes ink). With a mouse it fades in (250ms, instant with reduced motion) over the drawing area on hover or focus, fading out above the title block, and the rose fades out; on touch screens it is a 5rem inset with a `--rule` hairline in the top right corner, next to the rose; in print it replaces the rose. `next/image`, lazy, alt "Screenshot of <title>". Each plate links to its project page `/proofs/<slug>` (`linkPrefix`; `/system` links its example plates to anchors) and is named by its title and number. Above the strip: "Plates 1–8, newest first" and an "n / 8" counter (the first plate in view), then a ruler: small `--graphite` ticks, a longer tick and the year where each start year begins, and a `--margin` window over the part in view. The strip sits in a `ScrollFrame` (`newestFirst`): a focusable region "Projects, newest first", arrow keys, edge fades and the buttons. The mouse wheel always scrolls the page down, never the strip; the strip moves with a sideways scroll (touchpad, Shift + wheel), a mouse drag (a drag is not a click), a touch swipe, the arrow keys or the buttons; snap to plate starts is proximity, off while dragging. The pointer is a crosshair; no scrollbar. A hand note "drag it sideways, / or pick a plate" sits in the right-hand space on wide screens. Without JavaScript it is a plain row of links (caption without "or use the buttons"); in print a grid, two per row, no ruler. |
 | `LemmaGraph` + `GraphHighlight` | Formerly §2's figure (now only on `/system`, as `ResultGraph`), in time order and drawn to scale: one month is 30 units, so results months apart sit months apart. A quiet gap of more than 18 months is shortened (six months after the last result, a break `//` on the axis, then from January of the next result's year). The figure is wider than the page, so on wide screens it scrolls sideways in a `ScrollFrame` that opens at the newest end; in print it shrinks to the page. Year labels sit on each January, and it ends with the open problems of §3. An arrow from A to B means A leads to B (a school leads to its projects; no project leads to another). Dashed means not happened yet. Under the years, a thin `--graphite` curly brace groups the projects of each Fontys semester: it runs on the time axis from the semester's first month to its last, and a brace that would meet its neighbour drops one row lower. Its label has three 13px lines: "Semester 3", "Full-Stack", "Sep 2025 – Feb 2026". Braces are hidden from screen readers; each node's label names its group instead. When three or more arrows leave one box (Fontys), they share a trunk: down into the gap below the box, along it, then a branch up or down just before each result, so none cross. A target just past a box, above or below it, is reached by a quarter-curve from its top or bottom edge. Hover or focus a node to light up what led to it. It works both ways with §2: hovering or focusing a project statement (`data-statement`, linked through `GraphHighlight`'s `scope`) lights its node and what led to it, and lighting a node marks its statement; meanwhile the other statements step back to `--graphite` (AA in both modes) and their hand marks fade to 40% (only the strokes, never the words). If the lit node is outside the scroll frame, the frame does not move; the "Earlier" or "Later" button that would show it turns `--pen` instead. Only colour changes, at once. Phones get the same nodes as a list in time order, with the arrows as arcs on the left and each group (a semester, or "Volunteer work") as a small heading above its first project. The drawing itself is `ResultGraph` (same file), which `/system` shows with example nodes. |
 | `ScrollFrame` | The frame around a figure wider than the page (the graph, the plate strip). A named, focusable region ("Figure 1, scrolls sideways"), so arrow keys scroll it. With JavaScript it opens at the newest (right) end (with `newestFirst`, the newest end is on the left: it opens there and the buttons read "Latest", "Later" | "Earlier", "Earliest"); a 3rem fade from `--paper` to transparent sits at each edge where more is hidden that way, and only there; under it, four 15px text buttons in sentence case, "Earliest", "Earlier", "Later", "Latest" (`--graphite` with a `--rule` underline; no underline when already at that end; `--pen` while a lit result is hidden that way). The buttons scroll smoothly, or jump with reduced motion, and the fades do not animate then. Without JavaScript it starts at the left with a fade on the right, and the buttons are hidden. Hidden in print. |
-| `RoseCurve` (`rosePath`) | Each project's fingerprint, a rose curve r = cos(k/d · θ) picked from a fixed set of eight clearly different roses by a hash of its slug; if an older project already has that rose, the next free one is used, so no two projects share a flower. Only on the graph and the plates. |
-| `BuildDiagram` | "How it is built" on a project page (data in `src/data/builds.ts`): an SVG of the project's parts. Its own parts are boxes with 1.5px `--pen` hairlines (a hexagon for a hexagonal domain), a team's parts `--graphite`, and things outside the project (a database, OpenAI, a visitor) dashed `--graphite`; arrows are open, hand-drawn `--graphite` heads meaning "uses"; a plain line means "part of"; optional rings in faint `--pen` (the layers of a hexagonal architecture) with 15px small-caps labels. Labels 19 units, notes 15 units in the viewBox (1000 wide). Pointing at or focusing a part lights it and its direct connections in `--margin` (the part gets a 7% `--margin` wash) and steps the rest back to 25% (only strokes and words; fills stay opaque), 200ms, instant with reduced motion. Lines and boxes draw themselves once when scrolled into view (InkReveal); dashed outlines fade in. Every part is focusable and named ("JPA adapters (3 repository adapters). Uses Domain, PostgreSQL."), and a hidden paragraph describes the whole figure. Below `lg` it keeps a 56rem width and scrolls sideways; in print it is static. A hand note on wide screens: "point at a part / to see what it talks to". Every label comes from FACTS.md (facts read from code are listed there as sourced). |
+| `RoseCurve` (`rosePath`) | Each project's fingerprint, a rose curve r = cos(k/d · θ) picked from a fixed set of eight clearly different roses by a hash of its slug; if an older project already has that rose, the next free one is used, so no two projects share a flower. Only on the graph, the plates and a project page's cover. |
+| `BuildDiagram` | "How it is built" on a project page (data in `src/data/builds.ts`): an SVG of the project's parts. Its own parts are boxes with 1.5px `--pen` hairlines (a hexagon for a hexagonal domain), a team's parts `--graphite`, and things outside the project (a database, OpenAI, a visitor) dashed `--graphite`; arrows are open, hand-drawn `--graphite` heads meaning "uses"; a plain line means "part of"; optional rings in faint `--pen` (the layers of a hexagonal architecture) with 15px small-caps labels. Labels 19 units, notes 15 units in the viewBox (1000 wide). Pointing at or focusing a part lights it and its direct connections in `--margin` (the part gets a 7% `--margin` wash) and steps the rest back to 25% (only strokes and words; fills stay opaque), 200ms, instant with reduced motion. Lines and boxes draw themselves once when scrolled into view (InkReveal); dashed outlines fade in. Every part is focusable and named ("JPA adapters (3 repository adapters). Uses Domain, PostgreSQL."), and a hidden paragraph describes the whole figure. Below `lg` it keeps a 56rem width and scrolls sideways; in print it is static. A hand note on wide screens, beside its caption, pointing up at it: "point at a part / to see what it talks to". A `flow` diagram (CareerPath's CI pipeline: one row of stages, with `--pen` lines above them naming the branch each part runs on) reads its arrows as "then" ("Trivy (image scan). Then Docker images. After Integration tests."), and takes its own name (`label`) and caption. Every label comes from FACTS.md (facts read from code are listed there as sourced). |
 | `InkShot` | A project screenshot drawn in pen ink with the plates' `--shot-*` treatment, at full content width (a lead screenshot) or four to a row (the gallery). On hover or keyboard focus it shows its real colours (250ms, instant with reduced motion). A click or tap opens it large in its real colours in a modal `<dialog>` (`.ink-shot-dialog`: `--paper` frame, dimmed backdrop, a "Close" button; Esc or any click closes it, and focus returns to the screenshot). The lead one carries a small hand tag "hover for colour, click to zoom" ("tap to zoom" on touch) that fades. Alt text "Screenshot of <page> in <project>". In print, real colours. A project without screenshots shows its rose, large, instead. |
 | `ProofChart` | Line chart in a proof: dashed reference series vs solid main series, drawn at real pixel width so labels stay 12px on phones, with a plain-language takeaway underneath. |
 | `.graph-paper` | Squared paper (20px squares). Only behind the hero and the graph. |
@@ -260,6 +306,9 @@ appendix to the paper (Appendix N, parts N.1–N.8). It is public but
   and without any animation.
 - Ink (marks, margin arrows, doodles) draws itself **once**, when it scrolls
   into view. Anything already on screen at load simply shows.
+  The one exception is a project page's cover (§5.2): its rose draws itself
+  at load, then the title fades in, all within about 1.2s, and only with
+  JavaScript and no reduced-motion preference.
 - **Reduced motion:** with `prefers-reduced-motion`, nothing animates and
   smooth scrolling is off. Use the `useReducedMotion` hook, which assumes
   reduced motion during server rendering.
@@ -292,9 +341,9 @@ split across pages. New sections must keep this working.
 | A second typeface (sans, mono) for UI | STIX does everything; Caveat is only the hand |
 | ALL CAPS labels | Use small caps |
 | `A · B · C` meta strings or tech-tag lists | Write sentences (the role line on the link-preview image is the one kept exception) |
-| `↓` `↗` arrows on links and buttons | Plain underlined links |
+| `↓` `↗` arrows on links and buttons | Plain underlined links (the one exception: the project page's "scroll to read ↓" and "show the evidence ↓" / "hide ↑", spec 0005) |
 | Rounded cards, boxes, drop shadows | The page is paper; use space and labels |
-| Rose curves or graph paper outside the graph, the plates and the hero | Decoration loses meaning when repeated |
+| Rose curves or graph paper outside the graph, the plates, the project covers and the hero | Decoration loses meaning when repeated |
 | Fourier dividers between sections | Tried; too repetitive |
 | Lines over 66 characters | Hard to read |
 
