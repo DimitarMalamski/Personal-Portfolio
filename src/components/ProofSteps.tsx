@@ -100,17 +100,15 @@ export default function ProofSteps({
       </ol>
 
       <div className="steps-end mt-6 max-w-[calc(var(--step-indent)+40rem)] text-[0.9375rem]">
-        {tech.length > 0 && (
-          <p className="text-graphite">Built with {listInWords(tech)}.</p>
-        )}
-        <p className="mt-1 flex items-baseline gap-4">
-          {withEvidence > 1 && (
-            <ProofStepsControl target={id} />
-          )}
-          <span className="ml-auto text-[1.1875rem]">
-            <Qed />
-          </span>
+        <p className="text-graphite">
+          {tech.length > 0 && <>Built with {listInWords(tech)}. </>}
+          <Qed />
         </p>
+        {withEvidence > 1 && (
+          <p className="mt-1">
+            <ProofStepsControl target={id} />
+          </p>
+        )}
       </div>
     </section>
   );

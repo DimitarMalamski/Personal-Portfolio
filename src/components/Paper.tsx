@@ -142,7 +142,7 @@ export function Statement({
 /** The end-of-proof square. */
 export function Qed() {
   return (
-    <span role="img" aria-label="end of proof" className="text-ink">
+    <span role="img" aria-label="end of proof" className="text-[0.8em] text-graphite">
       ∎
     </span>
   );
