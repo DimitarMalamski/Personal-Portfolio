@@ -54,16 +54,29 @@ export type Diagram = {
   rings?: { points: string; dashed?: boolean; label: string; lx: number; ly: number }[];
   /** "Figure n. How it is built." comes first, then this. */
   caption: string;
+  /** The proof step it supports (1-based: the proof line in projects.ts). */
+  step: number;
+  /** A pipeline: an arrow means "then", not "uses". */
+  flow?: boolean;
 };
 
+/*
+ * Each figure names the proof step it supports (`step`, 1-based: the proof
+ * line in projects.ts), and the project page shows it inside that step.
+ * Within a step: screenshots, diagram, pipeline, chart, extra figure.
+ */
 export type Build = {
   /** The first is the lead screenshot; the rest form the gallery. */
   shots?: Screenshot[];
+  /** The proof step the screenshots (lead and gallery) support. */
+  shotsStep?: number;
   leadCaption?: string;
   galleryCaption?: string;
   diagram?: Diagram;
+  /** The CI pipeline, read from the project's own CI files. */
+  pipeline?: Diagram;
   /** A figure of its own after the diagram (see ProjectFigures). */
-  extra?: "test-pyramid" | "dropout-numbers";
+  extra?: { kind: "test-pyramid" | "dropout-numbers"; step: number };
 };
 
 /** A regular hexagon-ish outline centred on (cx, cy). */
@@ -89,6 +102,7 @@ export const builds: Record<string, Build> = {
       { src: "/projects/careerpath/jobs.webp", page: "the matched jobs", width: 1440, height: 900 },
       { src: "/projects/careerpath/profile.webp", page: "the profile page", width: 1440, height: 900 },
     ],
+    shotsStep: 1,
     leadCaption: "A job's details in the working app: the AI's match score, its explanation, and the matched and missing skills (sample data).",
     galleryCaption: "The home page, the matched jobs and the profile page (sample data).",
     diagram: {
@@ -123,8 +137,39 @@ export const builds: Record<string, Build> = {
       ],
       caption:
         "Hexagonal architecture: the domain sits in the middle and knows nothing about the database, the web or OpenAI. The adapters plug into its five ports, so the arrows point inwards.",
+      step: 1,
     },
-    extra: "test-pyramid",
+    // FACTS.md, CareerPath, "the CI pipeline": .gitlab-ci.yml and
+    // .gitlab/ci/{feature,dev,main}.yml. The lines above the boxes are the
+    // branches each part runs on.
+    pipeline: {
+      width: 1000,
+      height: 122,
+      flow: true,
+      rings: [
+        { points: "5,38 457,38", label: "feature branches", lx: 231, ly: 26 },
+        { points: "483,38 799,38", label: "dev branch", lx: 641, ly: 26 },
+        { points: "825,38 995,38", label: "main branch", lx: 910, ly: 26 },
+      ],
+      nodes: [
+        { id: "lint", label: "Lint", sub: "ESLint, Checkstyle", x: 5, y: 56, w: 140, h: 56 },
+        { id: "unit", label: "Build and test", sub: "unit tests, coverage", x: 171, y: 56, w: 130, h: 56 },
+        { id: "sonar", label: "SonarQube", sub: "code analysis", x: 327, y: 56, w: 130, h: 56 },
+        { id: "int", label: "Integration tests", sub: "Testcontainers Cloud", x: 483, y: 56, w: 160, h: 56 },
+        { id: "trivy", label: "Trivy", sub: "image scan", x: 669, y: 56, w: 130, h: 56 },
+        { id: "docker", label: "Docker images", sub: "run on a Raspberry Pi", x: 825, y: 56, w: 170, h: 56 },
+      ],
+      edges: [
+        { from: "lint", to: "unit" },
+        { from: "unit", to: "sonar" },
+        { from: "sonar", to: "int" },
+        { from: "int", to: "trivy" },
+        { from: "trivy", to: "docker" },
+      ],
+      caption: "The CI pipeline, from the project’s .gitlab-ci.yml.",
+      step: 3,
+    },
+    extra: { kind: "test-pyramid", step: 2 },
   },
 
   eventflow: {
@@ -136,6 +181,7 @@ export const builds: Record<string, Build> = {
       { src: "/projects/eventflow/inbox.webp", page: "the inbox", width: 1600, height: 753 },
       { src: "/projects/eventflow/reminders.webp", page: "the reminders", width: 1600, height: 755 },
     ],
+    shotsStep: 1,
     leadCaption: "The calendar.",
     galleryCaption:
       "The start page, the personal calendar, the new event form, the inbox and the reminders.",
@@ -170,6 +216,7 @@ export const builds: Record<string, Build> = {
       ],
       caption:
         "The solution’s seven projects and the references between them, read from their project files. The Domain, the DTOs and the ViewModels depend on nothing; the web app depends on all the rest.",
+      step: 2,
     },
   },
 
@@ -177,6 +224,7 @@ export const builds: Record<string, Build> = {
     shots: [
       { src: "/plates/runway.webp", page: "the live site", width: 960, height: 720, dark: true },
     ],
+    shotsStep: 1,
     leadCaption: "The live site.",
     diagram: {
       width: 1000,
@@ -206,6 +254,7 @@ export const builds: Record<string, Build> = {
       ],
       caption:
         "From an uploaded photo to outfit suggestions: CLIP first checks the photo shows a garment it knows, two models name its type and style, and the recommender ranks matching pieces with CLIP.",
+      step: 1,
     },
   },
 
@@ -230,6 +279,7 @@ export const builds: Record<string, Build> = {
       ],
       caption:
         "From a log file to a report: identifiers are masked before anything reaches the external LLM, and every claim in its answer is checked in code against the log line it cites.",
+      step: 1,
     },
   },
 
@@ -252,8 +302,9 @@ export const builds: Record<string, Build> = {
       ],
       caption:
         "The model never sees the sensitive features. A 0.3 decision threshold caught 91% of at-risk students.",
+      step: 1,
     },
-    extra: "dropout-numbers",
+    extra: { kind: "dropout-numbers", step: 2 },
   },
 
   nanko: {
@@ -271,6 +322,7 @@ export const builds: Record<string, Build> = {
       ],
       caption:
         "Paid chat was locked only inside the app, not on the server; I found it and reported it.",
+      step: 2,
     },
   },
 
@@ -297,6 +349,7 @@ export const builds: Record<string, Build> = {
       ],
       caption:
         "Scrum Master in a team of six. The four parts I built are drawn in pen.",
+      step: 3,
     },
   },
 
@@ -321,6 +374,7 @@ export const builds: Record<string, Build> = {
       ],
       caption:
         "The solution’s four projects and the references between them, read from their project files.",
+      step: 1,
     },
   },
 };

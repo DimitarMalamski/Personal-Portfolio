@@ -179,7 +179,7 @@ export default async function ProjectPage({ params }: Props) {
 
             {build.extra && (
               <div className="mt-12">
-                <ProjectFigure kind={build.extra} number={extraNumber} />
+                <ProjectFigure kind={build.extra.kind} number={extraNumber} />
               </div>
             )}
 

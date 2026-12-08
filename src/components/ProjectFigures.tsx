@@ -83,7 +83,7 @@ export default function ProjectFigure({
   kind,
   number,
 }: {
-  kind: NonNullable<Build["extra"]>;
+  kind: NonNullable<Build["extra"]>["kind"];
   number: number;
 }) {
   return kind === "test-pyramid" ? (

@@ -30,6 +30,8 @@ export type ProjectChart = {
   series: ChartSeries[];
   /** Plain-language takeaway shown under the chart. */
   takeaway: string;
+  /** The proof step it supports (1-based), on the project page. */
+  step: number;
 };
 
 export type Project = {
@@ -246,6 +248,7 @@ export const projects: Project[] = [
       ],
       takeaway:
         "Fine-tuning made the clean score go up but real photos got worse. Better training data is what moved the real-world line.",
+      step: 3,
     },
   },
   {

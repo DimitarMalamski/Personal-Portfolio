@@ -163,6 +163,7 @@ const EXAMPLE_BUILD: Diagram = {
     { from: "page", to: "web", plain: true },
   ],
   caption: "",
+  step: 1,
 };
 
 /** Neutral example plates for the plate strip (N.6), newest first. */
