@@ -44,8 +44,7 @@ for Dimitar to approve).
 | 5, Internship | Sep 2026 – Feb 2027 | Keenfinity |
 
 The bachelor has eight semesters, two a year from September 2024 to June
-2028 *(derived from two confirmed facts: Bachelor of ICT since September
-2024, graduation expected June 2028; written down for §3's figure, spec
+2028 *(confirmed by Dimitar, December 8, 2026; used by §3's figure, spec
 0006)*. Semesters 6, 7 and 8 have no names or dates here yet, so the site
 gives them none.
 
