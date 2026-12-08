@@ -11,6 +11,7 @@ import type { Diagram, DiagramNode } from "@/data/builds";
  * The lines draw themselves once when the figure scrolls into view
  * (InkReveal, [data-ink]); with reduced motion or without JavaScript the
  * drawing simply shows. On phones it keeps its size and scrolls sideways.
+ * A `flow` diagram (a CI pipeline) reads its arrows as "then" instead.
  */
 
 type Point = [number, number];
@@ -44,10 +45,13 @@ const f = (v: number) => Math.round(v * 10) / 10;
 export default function BuildDiagram({
   diagram: d,
   title,
+  label = `How ${title} is built`,
 }: {
   diagram: Diagram;
   /** The project's name, for the figure's accessible name. */
   title: string;
+  /** The figure's accessible name, if not "How <title> is built". */
+  label?: string;
 }) {
   const [active, setActive] = useState<string | null>(null);
   const id = useId();
@@ -69,8 +73,8 @@ export default function BuildDiagram({
     const parts = d.edges.filter((e) => e.to === n.id && e.plain).map((e) => e.from);
     return [
       `${n.label}${n.sub ? ` (${n.sub})` : ""}${n.outside ? ", outside the project" : ""}.`,
-      uses.length ? `Uses ${names(uses)}.` : "",
-      usedBy.length ? `Used by ${names(usedBy)}.` : "",
+      uses.length ? `${d.flow ? "Then" : "Uses"} ${names(uses)}.` : "",
+      usedBy.length ? `${d.flow ? "After" : "Used by"} ${names(usedBy)}.` : "",
       parts.length ? `Includes ${names(parts)}.` : "",
     ]
       .filter(Boolean)
@@ -82,7 +86,7 @@ export default function BuildDiagram({
       <svg
         viewBox={`0 0 ${d.width} ${d.height}`}
         role="group"
-        aria-label={`How ${title} is built`}
+        aria-label={label}
         aria-describedby={`${id}-desc`}
         data-ink
         data-lit={active ? "" : undefined}
