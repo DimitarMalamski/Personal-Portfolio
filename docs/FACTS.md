@@ -64,6 +64,16 @@ for Dimitar to approve).
 
 ## Work and projects
 
+The "Build" entries marked *sourced* (CareerPath, Eventflow, Runway,
+Blooms & Bakes) were checked again against the code on 8 Dec 2026, at
+Dimitar's request, and all match: CareerPath's ports, services,
+controllers, JWT filter, JPA adapters, PostgreSQL, OpenAI and
+`/topic/jobs`; Eventflow's seven projects, references, MSTest and Moq,
+SqlClient and no Entity Framework; Runway's FastAPI `/recommend`, CLIP
+check, ResNet34 type model, MobileNetV3 style model, CLIP ranking and
+Next.js frontend; Blooms & Bakes' Web → Core → Infrastructure, EF Core
+with SQL Server, Identity, the Admin and Identity areas and NUnit tests.
+
 ### Keenfinity: AI log diagnostics (internship, Sep 2026 – Feb 2027)
 
 - An internal LLM-based tool that turns large conference-system log files
