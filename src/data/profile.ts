@@ -239,7 +239,7 @@ export const skills = {
 
 export const personal = ["Gym (mornings)", "Fashion", "Mathematics", "Music"];
 
-/** §4, written like bibliography entries. */
+/** §4: one row each, in this order ([1]–[4]). */
 export const references = [
   {
     label: "GitHub",
@@ -256,6 +256,8 @@ export const references = [
   {
     label: "Email",
     title: "Email",
+    /** Said instead of the label on its row: it is the quickest way. */
+    note: "the fastest way",
     text: "mitemalamata@gmail.com",
     href: "mailto:mitemalamata@gmail.com",
   },
