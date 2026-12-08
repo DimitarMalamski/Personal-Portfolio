@@ -164,6 +164,25 @@ with SQL Server, Identity, the Admin and Identity areas and NUnit tests.
   - WebSocket: new job listings are sent live on `/topic/jobs`
     (`application/event/JobListingEventListener.java`,
     `infrastructure/websocket/WebSocketConfig.java`).
+- Build: the CI pipeline (for the project page's pipeline figure),
+  *(sourced: the project's `.gitlab-ci.yml` and the files it includes,
+  `.gitlab/ci/feature.yml`, `.gitlab/ci/dev.yml` and `.gitlab/ci/main.yml`,
+  read 8 Dec 2026)*. GitLab CI runs only on `feature/*` branches, `dev`
+  and `main`, and each runs its own part:
+  - Feature branches (`feature.yml`), in this order: lint (ESLint for the
+    frontend, Checkstyle for the backend); build (the Angular production
+    build, the Gradle build); unit tests (Vitest with coverage for the
+    frontend, the backend tests with a JaCoCo coverage report, integration
+    tests left out); then SonarQube analysis of the backend and the
+    frontend, with the test and coverage reports.
+  - `dev` (`dev.yml`): build, then the integration tests on Testcontainers
+    Cloud, then a Trivy scan of the build images (`node:20`,
+    `gradle:8.5-jdk17`; allowed to fail).
+  - `main` (`main.yml`): Docker images of the backend and the frontend
+    (for amd64 and arm64), pushed to Docker Hub, then deployed to a
+    Raspberry Pi over SSH with `docker compose`.
+  - The Playwright end-to-end tests (`npm run e2e` in `frontend/`) are not
+    part of the pipeline.
 
 ### SOFFT Dashboard (team, Sep 2025 – Feb 2026)
 
