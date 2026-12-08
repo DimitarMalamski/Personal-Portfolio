@@ -36,6 +36,7 @@ type PaperSectionProps = {
   wide?: boolean;
   /** Holds a full-bleed figure: the section becomes its size container. */
   bleed?: boolean;
+  className?: string;
   children: React.ReactNode;
 };
 
@@ -45,13 +46,14 @@ export function PaperSection({
   title,
   wide,
   bleed,
+  className = "",
   children,
 }: PaperSectionProps) {
   return (
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className={`scroll-mt-16 px-6 ${bleed ? "@container" : ""}`}
+      className={`scroll-mt-16 px-6 ${bleed ? "@container" : ""} ${className}`}
     >
       <NotebookColumn className="py-16 sm:py-24">
         <h2

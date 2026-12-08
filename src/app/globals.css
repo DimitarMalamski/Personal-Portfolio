@@ -1651,7 +1651,8 @@ html[data-motion] .step-details[open] > .step-evidence {
 }
 
 /*
- * §4 References (spec 0007): rows with drawn icons (ReferenceRows). Each row is one stretched link: the title's
+ * §4 References (spec 0007): rows with drawn icons (ReferenceRows) and a
+ * paper plane (PaperPlane). Each row is one stretched link: the title's
  * ::after covers the row, the copy button sits above it.
  */
 .ref-rows {
@@ -1860,10 +1861,98 @@ html:not([data-js]) .copy-hand {
   text-align: left;
 }
 
+/* The paper plane: a link to the email, drawn in pen. */
+.paper-plane {
+  position: relative;
+  width: 100%;
+}
+
+.plane-link {
+  display: block;
+  color: var(--pen);
+  border-radius: 2px;
+}
+
+.plane-ink {
+  position: relative;
+  display: block;
+  padding-bottom: 1.75rem;
+}
+
+.plane-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  stroke: var(--pen);
+  stroke-width: 2.4;
+  transform-origin: 60% 40%;
+  transition:
+    transform 1s cubic-bezier(0.5, -0.3, 0.6, 1),
+    opacity 1s ease;
+}
+
+/* The dashed loop from its tail fades in once the plane is drawn. */
+.plane-ink .plane-loop {
+  stroke: var(--graphite);
+  stroke-width: 1.6;
+  stroke-dasharray: 4 8;
+  stroke-dashoffset: 0;
+  transition: opacity 400ms ease 700ms;
+}
+
+.plane-ink.ink-wait .plane-loop {
+  opacity: 0;
+}
+
+.plane-cue {
+  position: absolute;
+  left: 62%;
+  bottom: 0;
+  font-family: var(--font-hand), cursive;
+  font-size: 1.45rem;
+  line-height: 1.1;
+  white-space: nowrap;
+  color: var(--pen);
+}
+
+.plane-msg {
+  min-height: 1.75rem;
+  margin-top: 0.25rem;
+  font-size: 1.45rem;
+  line-height: 1.1;
+  color: var(--margin);
+}
+
+.plane-msg:not(:empty) {
+  animation: plane-fade 400ms ease 500ms both;
+}
+
+.paper-plane[data-flight="flying"] .plane-svg {
+  transform: translate(120%, -110%) rotate(-18deg) scale(0.4);
+  opacity: 0;
+}
+
+/* Back in place at once, fading in: it does not fly back. */
+.paper-plane[data-flight="back"] .plane-svg {
+  transition: none;
+  animation: plane-fade 500ms ease both;
+}
+
+@keyframes plane-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ref-ul path,
   .ref-icon,
-  .ref-go {
+  .ref-go,
+  .plane-svg {
     transition: none !important;
   }
 
@@ -1871,9 +1960,15 @@ html:not([data-js]) .copy-hand {
   .ref-row:has(.ref-link:focus-visible) .ref-go {
     transform: none !important;
   }
+
+  .plane-msg,
+  .paper-plane .plane-svg {
+    animation: none !important;
+  }
 }
 
 @media print {
+  .paper-plane,
   .ref-go,
   .ref-ul,
   .copy-hand {
