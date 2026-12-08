@@ -1,4 +1,7 @@
-import GoldenSpiral, { type SpiralSquare } from "@/components/GoldenSpiral";
+import GoldenSpiral, {
+  GoldenSpiralNote,
+  type SpiralSquare,
+} from "@/components/GoldenSpiral";
 import MarginDoodle from "@/components/MarginDoodle";
 import MarginNote from "@/components/MarginNote";
 import { PaperSection, Statement } from "@/components/Paper";
@@ -14,7 +17,8 @@ import { projects } from "@/data/projects";
  * §3, written like a list of unsolved problems: a numbered statement, then
  * a one-line status. A problem is upright (definition style, as in LaTeX);
  * a conjecture is set in italics, like a theorem. Beside them (below them
- * on smaller screens), Figure 2: the semesters on a golden spiral.
+ * on smaller screens), Figure 2: the semesters on a golden spiral; under
+ * the statements, a short note on what the curve is.
  *
  * Which semester is done or current is worked out here, on the server,
  * when the page is built, so the figure never flashes.
@@ -33,7 +37,7 @@ export default function OpenProblems() {
 
   return (
     <PaperSection id="open-problems" number={3} title="Open problems" wide>
-      <div className="grid gap-y-12 lg:grid-cols-[minmax(22rem,32rem)_minmax(20rem,1fr)] lg:items-start lg:gap-x-12 xl:gap-x-16">
+      <div className="grid gap-y-12 lg:grid-cols-[minmax(22rem,32rem)_minmax(20rem,1fr)] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-12 xl:gap-x-16">
         <div className="space-y-7">
           {numberedOpenProblems.map((p) => {
             const conjecture = p.kind === "Conjecture";
@@ -69,7 +73,7 @@ export default function OpenProblems() {
           })}
         </div>
 
-        <div className="max-w-[36rem]">
+        <div className="max-w-[36rem] lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <GoldenSpiral
             squares={squares}
             number="2"
@@ -78,6 +82,10 @@ export default function OpenProblems() {
             next={`master’s? · ${masters.kind} ${masters.number}`}
           />
         </div>
+
+        {/* At the bottom of the text column on wide screens, level with the
+            figure's caption; under the figure on smaller ones. */}
+        <GoldenSpiralNote className="lg:col-start-1 lg:row-start-2 lg:self-end" />
       </div>
     </PaperSection>
   );

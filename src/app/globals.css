@@ -1623,65 +1623,23 @@ html[data-motion] .step-details[open] > .step-evidence {
   display: none;
 }
 
-/* "what is this curve?": a native <details>, so it works without
-   JavaScript. */
-.gs-curve-toggle {
-  display: inline-block;
-  cursor: pointer;
-  list-style: none;
-  color: var(--pen);
-  font-size: 0.9375rem;
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--pen) 40%, transparent);
-  text-underline-offset: 4px;
-}
-
-.gs-curve-toggle::-webkit-details-marker {
-  display: none;
-}
-
-.gs-curve-toggle:hover {
-  text-decoration-color: var(--pen);
-}
-
-.gs-curve-toggle .when-open,
-.gs-curve[open] > .gs-curve-toggle .when-closed {
-  display: none;
-}
-
-.gs-curve[open] > .gs-curve-toggle .when-open {
-  display: inline;
-}
-
+/* "What is this curve?": a short note beside the figure, always open. */
 .gs-curve-note {
   max-width: 34rem;
-  margin-top: 0.75rem;
   padding-left: 1rem;
   border-left: 1px solid var(--pen);
   font-size: 0.9375rem;
   line-height: 1.55;
 }
 
-html[data-motion] .gs-curve[open] > .gs-curve-note {
-  animation: gs-fade 250ms ease;
-}
-
-@keyframes gs-fade {
-  from {
-    opacity: 0;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .gs-square rect,
-  .gs-curve-note {
+  .gs-square rect {
     transition: none !important;
     animation: none !important;
   }
 }
 
 @media print {
-  .gs-curve,
   .gs-slip,
   .gs-now-ring {
     display: none !important;

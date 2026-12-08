@@ -7,6 +7,10 @@
   the "Golden spiral" view (served at http://localhost:3210/famous-function.html
   while the mockup server runs). The layout, drawing and behaviour are what
   was approved; the code is a rough sketch, rewrite it properly.
+- **Change (December 8, 2026, after the build):** Dimitar asked for the
+  explanation to fill the empty space under the statements: the note is
+  always shown there (under the figure on smaller screens), and the
+  "what is this curve?" toggle is gone. §3 below is the original plan.
 
 ## Goal
 

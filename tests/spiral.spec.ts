@@ -53,31 +53,20 @@ test("a square shows its semester on hover and keyboard focus", async ({ page })
   await expect(slip).toBeHidden();
 });
 
-test("what is this curve? opens and closes", async ({ page }) => {
+test("the note on what the curve is shows beside the figure", async ({ page }) => {
   await page.goto("/");
-  const figure = page.locator("#open-problems .golden-spiral");
-  const toggle = figure.locator("summary");
-  const note = figure.locator(".gs-curve-note");
-
-  await expect(note).toBeHidden();
-  await toggle.click();
+  const note = page.locator("#open-problems .gs-curve-note");
   await expect(note).toBeVisible();
   await expect(note).toContainText("golden ratio");
-  await expect(toggle).toHaveText("close ×", { useInnerText: true });
   expect(await page.evaluate(sideways)).toBeLessThanOrEqual(0);
-
-  await toggle.press("Enter");
-  await expect(note).toBeHidden();
-  await expect(toggle).toHaveText("what is this curve? →", { useInnerText: true });
 });
 
-test("without JavaScript the spiral shows and the note still opens", async ({ browser }) => {
+test("without JavaScript the spiral and the note show", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto("/");
   const figure = page.locator("#open-problems .golden-spiral");
   await expect(figure.locator(".gs-spiral")).toBeVisible();
-  await figure.locator("summary").click();
-  await expect(figure.locator(".gs-curve-note")).toBeVisible();
+  await expect(page.locator("#open-problems .gs-curve-note")).toBeVisible();
   await context.close();
 });

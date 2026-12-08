@@ -319,24 +319,27 @@ export default function GoldenSpiral({
         to come.
       </figcaption>
 
-      <details className="gs-curve mt-2">
-        <summary className="gs-curve-toggle">
-          <span className="when-closed">what is this curve? →</span>
-          <span className="when-open">close ×</span>
-        </summary>
-        <div className="gs-curve-note">
-          <p>
-            <b>The golden spiral.</b> Each square is as big as the two before
-            it together: 1, 1, 2, 3, 5, 8, 13, 21, the <i>Fibonacci
-            numbers</i>. Divide one by the one before and you get closer and
-            closer to the <b>golden ratio</b>, φ = (1 + √5) / 2 ≈ 1.618. The
-            spiral grows by φ every quarter turn.
-          </p>
-          <p className="mt-1 text-graphite">
-            <i>Why here: every semester builds on the ones before it.</i>
-          </p>
-        </div>
-      </details>
     </figure>
+  );
+}
+
+/*
+ * What the curve is, for the curious: shown beside the figure in §3 (in
+ * the text column, under the statements), always open.
+ */
+export function GoldenSpiralNote({ className = "" }: { className?: string }) {
+  return (
+    <aside aria-label="What is this curve?" className={`gs-curve-note ${className}`}>
+      <p>
+        <b>The golden spiral.</b> Each square is as big as the two before it
+        together: 1, 1, 2, 3, 5, 8, 13, 21, the <i>Fibonacci numbers</i>.
+        Divide one by the one before and you get closer and closer to the{" "}
+        <b>golden ratio</b>, φ = (1 + √5) / 2 ≈ 1.618. The spiral grows by φ
+        every quarter turn.
+      </p>
+      <p className="mt-1 text-graphite">
+        <i>Why here: every semester builds on the ones before it.</i>
+      </p>
+    </aside>
   );
 }
