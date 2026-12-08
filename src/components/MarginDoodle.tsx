@@ -67,32 +67,7 @@ function Curve() {
   );
 }
 
-/** §4: a paper plane looping off toward the reader's inbox. */
-function Plane() {
-  return (
-    <svg viewBox="0 0 160 124" width={160} height={124}>
-      <g
-        fill="none"
-        stroke="var(--pen)"
-        strokeWidth={1.6}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path
-          pathLength={1}
-          d="M10 110 C 30 106, 46 92, 42 77 C 38 62, 18 66, 24 81 C 31 98, 74 90, 96 66 C 106 55, 112 48, 118 43"
-        />
-        <path pathLength={1} d="M116 42 L 154 18 L 136 52 Z" />
-        <path pathLength={1} d="M154 18 L 129 41 L 131 53" />
-      </g>
-      <text x={60} y={118} fill="var(--pen)" style={hand}>
-        say hi
-      </text>
-    </svg>
-  );
-}
-
-const doodles = { venn: Venn, curve: Curve, plane: Plane };
+const doodles = { venn: Venn, curve: Curve };
 
 export default function MarginDoodle({
   kind,

@@ -377,8 +377,7 @@ export default function SystemPage() {
               <div className="relative min-h-40">
                 <MarginDoodle kind="venn" className="top-0" />
                 <p className="text-graphite">
-                  The doodles available are a Venn diagram, a curve and a
-                  plane.
+                  The doodles available are a Venn diagram and a curve.
                 </p>
               </div>
             </Part>
