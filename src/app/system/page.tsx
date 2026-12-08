@@ -4,6 +4,7 @@ import BuildDiagram from "@/components/BuildDiagram";
 import CitePreview from "@/components/CitePreview";
 import Footer from "@/components/Footer";
 import FrontMatter from "@/components/FrontMatter";
+import GoldenSpiral, { type SpiralSquare } from "@/components/GoldenSpiral";
 import InkShot from "@/components/InkShot";
 import MarginDoodle from "@/components/MarginDoodle";
 import MarginNote from "@/components/MarginNote";
@@ -36,6 +37,16 @@ export const metadata: Metadata = {
 };
 
 const SCALE = [13, 15, 19, 23, 30, 46, 60];
+
+// Neutral example squares for the golden spiral: four done, one now,
+// three still to come.
+const SPIRAL: SpiralSquare[] = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({
+  number: n,
+  name: n > 1 && n < 6 ? "A named one" : undefined,
+  dates: n < 6 ? "Month – Month" : undefined,
+  projects: n > 1 && n < 6 ? ["A project"] : [],
+  state: n < 5 ? "done" : n === 5 ? "now" : "later",
+}));
 
 const MARKS = [
   { syntax: "==text==", text: "A key result gets ==a highlighter stroke==." },
@@ -551,6 +562,24 @@ export default function SystemPage() {
                   },
                 ]}
               />
+              <p>
+                The open problems sit beside a golden spiral: one Fibonacci
+                square per semester, smallest first, tinted when done,
+                striped for now and empty when still to come. A red dot
+                marks now, and a dashed red turn past the end is what
+                might come next. Point at or focus a square to see its
+                semester.
+              </p>
+              <div className="max-w-[36rem]">
+                <GoldenSpiral
+                  squares={SPIRAL}
+                  number="N.9"
+                  end="The goal"
+                  endNote="A date · Problem N.1"
+                  next="next? · Conjecture N.2"
+                  label="Example squares on a golden spiral"
+                />
+              </div>
             </Part>
 
             <Part id="objects" number="N.7" title="Paper objects">
