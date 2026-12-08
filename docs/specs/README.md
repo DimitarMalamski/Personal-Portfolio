@@ -11,6 +11,7 @@ is approved when Dimitar says so; the date goes in its status line.
 | [0003](0003-plates-and-wide-layout.md) | Project plates replace Figure 1 on the home page; wider page on big screens | approved |
 | [0004](0004-project-pages-and-full-width.md) | A page for every project (screenshots, build diagram); home §2 shows only the plates; full-width layout | approved |
 | [0005](0005-cover-and-proof-steps.md) | Project pages open with a cover (the rose draws itself), then the proof as numbered steps with evidence to open | approved |
+| [0006](0006-open-problems-golden-spiral.md) | §3 Open problems gets a golden spiral figure: one Fibonacci square per semester, with "what is this curve?" | approved |
 
 ## Template
 
