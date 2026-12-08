@@ -11,10 +11,12 @@ import MarginNote from "@/components/MarginNote";
 import Marked from "@/components/Marked";
 import { ResultGraph, type GraphNode } from "@/components/LemmaGraph";
 import { NotebookColumn, Qed, Statement } from "@/components/Paper";
+import PaperPlane from "@/components/PaperPlane";
 import PlateStrip, { type PlateProject } from "@/components/PlateStrip";
 import ProjectCover from "@/components/ProjectCover";
 import ProofChart from "@/components/ProofChart";
 import ProofSteps from "@/components/ProofSteps";
+import ReferenceRows, { type Reference } from "@/components/ReferenceRows";
 import { rosePath } from "@/components/RoseCurve";
 import TokenSwatches from "@/components/TokenSwatches";
 import type { Diagram } from "@/data/builds";
@@ -47,6 +49,14 @@ const SPIRAL: SpiralSquare[] = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({
   projects: n > 1 && n < 6 ? ["A project"] : [],
   state: n < 5 ? "done" : n === 5 ? "now" : "later",
 }));
+
+// Neutral example references: one row of each icon, the quick one third.
+const REFS: Reference[] = [
+  { label: "Code", title: "Example source code", text: "example.org/code", href: "#references-example", icon: "code" },
+  { label: "Profile", title: "An example profile", text: "example.org/profile", href: "#references-example", icon: "person" },
+  { label: "Email", title: "Email", note: "the fastest way", text: "name@example.org", href: "mailto:name@example.org" },
+  { label: "PDF", title: "An example document", text: "open the PDF", href: "#references-example", icon: "page" },
+];
 
 const MARKS = [
   { syntax: "==text==", text: "A key result gets ==a highlighter stroke==." },
@@ -592,7 +602,27 @@ export default function SystemPage() {
               </div>
             </Part>
 
-            <Part id="motion" number="N.8" title="Motion and access">
+            <Part id="references-example" number="N.8" title="References">
+              <p>
+                Each reference is one row and one link: the number, a small
+                icon drawn in pen, the title with where it goes underneath,
+                and an arrow. Point at a row, or reach it with the Tab key,
+                and the pen underlines it. The quickest way gets a copy
+                button of its own.
+              </p>
+              <ReferenceRows refs={REFS} />
+              <p>
+                Beside them on wide screens, under them on smaller ones, a
+                paper plane links to the email. Click it and it flies off
+                before the email app opens; with reduced motion it opens at
+                once.
+              </p>
+              <div className="overflow-x-clip">
+                <PaperPlane href="mailto:name@example.org" className="max-w-[20rem]" />
+              </div>
+            </Part>
+
+            <Part id="motion" number="N.9" title="Motion and access">
               <p>
                 Content never waits for an animation. With reduced motion
                 switched on, nothing moves; without JavaScript, everything

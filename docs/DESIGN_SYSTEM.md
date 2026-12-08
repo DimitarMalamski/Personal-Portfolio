@@ -60,7 +60,7 @@ white.
 | Role | Face | Use |
 |---|---|---|
 | Everything typeset | **STIX Two Text** (`--font-stix`) | Body, headings, labels, figures. Regular, italic, bold. |
-| The owner's hand | **Caveat** (`--font-hand`) | Only margin notes, paper objects and short handwritten replies ("copied!"). Never for content that must be read. |
+| The owner's hand | **Caveat** (`--font-hand`) | Only margin notes, hand notes beside a figure or control ("click to send it ↑", "copy"), paper objects and short handwritten replies ("copied!"). Never for content that must be read. |
 
 - No sans-serif and no monospace faces.
 - **Scale** (Bringhurst's classical scale, px): 13 · 15 · **19 (body)** · 23 ·
@@ -99,7 +99,7 @@ white.
   §1 │ Definition 1.1. ...
   §2 │ Theorems   [ Figure: plate strip, edge to edge ]   Theorem 2.1 ... ∎
   §3 │ Open problems          [ Figure 2: golden spiral ]
-  §4 │ References
+  §4 │ Exercise 4.1, [1]–[4] as rows      [ paper plane ]
      ^ red margin line; section numbers and labels hang in the margin
 ```
 
@@ -122,6 +122,11 @@ white.
   (up to 32rem, so the figure has room at 1280px), the golden spiral on
   the right (at most 36rem), top-aligned. Below `lg`, one column with the
   figure under the text.
+- §4 is two columns from `lg` (spec 0007): the exercise, the reference
+  rows and "Cite this page" on the left (up to 46rem), the paper plane on
+  the right (up to 18rem, 24rem from `xl`), level with the rows. Below
+  `lg`, one column with the plane after the rows. The section clips
+  sideways (`overflow-x: clip`), so the plane can fly off the page.
 - Every project, lemmas included, has its own appendix page at
   `/proofs/<slug>` with the full proof. §2 shows only the plate strip;
   each plate opens its project page.
@@ -282,7 +287,45 @@ one bold thing. It prints; the buttons do not.
 
 `Navbar` (links to §1–§4, active-section marker), `ThemeToggle`,
 `CopyButton` (answers with a handwritten "copied!", announced to screen
-readers), `Footer`, `InkReveal` (plays ink marks once as they scroll in).
+readers; `hand` makes it a 20px copy icon drawn in pen and the word
+"copy" in Caveat, `--graphite`, `--pen` on hover, that itself turns into
+"copied!" in `--margin` for 1.8s; its accessible name is `label`. The
+`hand` one needs JavaScript, so without it it keeps its place but is not
+shown), `Footer`, `InkReveal` (plays ink marks once as they scroll in).
+
+**§4 References** (spec 0007):
+
+- `ReferenceRows` (`components/ReferenceRows.tsx`): one row per entry in
+  `references` (`profile.ts`), between `--rule` hairlines (one above the
+  first, one under each). Columns: "[1]" in `--graphite`; a 28px line
+  icon in `--pen` (1.6 stroke, round caps; our own drawings, never brand
+  logos: code brackets, a person, an envelope, a page with lines; hidden
+  from screen readers); the title in italics (19px, 23px for the entry
+  with a `note`, the quickest way) with a 15px `--graphite` line under
+  it, "GitHub · github.com/DimitarMalamski" (the `note`, "the fastest
+  way", instead of the label); at the right a 23px `--pen` "→". The whole
+  row is one link, a stretched link (the title's `::after` covers the
+  row), named "<title>, <where it goes>" ("Projects and source code,
+  GitHub"; for the email, the address); the Email row's `CopyButton`
+  (`hand`, "Copy the address") sits above it, never inside it. Hover or
+  keyboard focus: a slightly wavy `--pen` underline draws itself under
+  the title and its line (600ms), the icon turns `--margin`, the arrow
+  moves 6px right, and the focus ring goes round the whole row. With
+  reduced motion the underline appears at once and the arrow stays. On
+  phones the line under the title runs on under the arrow, so the address
+  has room. In print: the rows with their addresses written out, no
+  arrows, no copy.
+- `PaperPlane` (`components/PaperPlane.tsx`): a large paper plane in
+  `--pen` (2.4 stroke) with a dashed `--graphite` loop from its tail; it
+  draws itself once as it scrolls in (`ink-draw`; the loop fades in).
+  Under its wing the hand note "click to send it ↑" (Caveat, `--pen`). It
+  is a link to the email, named "Send me an email". Click or Enter: it
+  flies up and to the right, shrinking and fading (transform and opacity,
+  1s), "off it goes · opening your email…" appears in `--margin`
+  (announced), then the `mailto:` opens; 3.2s after the click it fades
+  back in, ready to be sent again. With reduced motion (or a modifier
+  key) the link simply opens; without JavaScript it is a plain link,
+  drawn in full. Hidden in print.
 
 ### 5.8 Paper objects (CSS classes)
 
@@ -296,7 +339,7 @@ the paper itself.
 ### 5.9 Living style guide (`app/system/page.tsx`, `components/TokenSwatches.tsx`)
 
 `/system` shows the whole system with the real components, written as an
-appendix to the paper (Appendix N, parts N.1–N.8). It is public but
+appendix to the paper (Appendix N, parts N.1–N.9). It is public but
 `noindex`, and is not linked from the navigation or the sitemap.
 
 - `TokenSwatches` reads each colour token **live** from the stylesheet (never
@@ -316,6 +359,8 @@ appendix to the paper (Appendix N, parts N.1–N.8). It is public but
   The one exception is a project page's cover (§5.2): its rose draws itself
   at load, then the title fades in, all within about 1.2s, and only with
   JavaScript and no reduced-motion preference.
+- The paper plane in §4 flies (1s) only when clicked, and never with
+  reduced motion.
 - The only repeating motion is the soft pulse around §3's "now" dot
   (`GoldenSpiral`): a ring that grows and fades every 2.4s. None with
   reduced motion or in print.
@@ -351,7 +396,7 @@ split across pages. New sections must keep this working.
 | A second typeface (sans, mono) for UI | STIX does everything; Caveat is only the hand |
 | ALL CAPS labels | Use small caps |
 | `A · B · C` meta strings or tech-tag lists | Write sentences (the role line on the link-preview image is the one kept exception) |
-| `↓` `↗` arrows on links and buttons | Plain underlined links (the exceptions: the project page's "scroll to read ↓" and "show the evidence ↓" / "hide ↑", spec 0005) |
+| `↓` `↗` arrows on links and buttons | Plain underlined links (the exceptions: the project page's "scroll to read ↓" and "show the evidence ↓" / "hide ↑", spec 0005; §4's reference rows end in "→" and the paper plane's note says "click to send it ↑", spec 0007) |
 | Rounded cards, boxes, drop shadows | The page is paper; use space and labels |
 | Rose curves or graph paper outside the graph, the plates, the project covers and the hero | Decoration loses meaning when repeated |
 | Fourier dividers between sections | Tried; too repetitive |
