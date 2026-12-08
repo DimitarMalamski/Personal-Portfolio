@@ -280,7 +280,7 @@ export default async function ProjectPage({ params }: Props) {
             </div>
             <nav
               aria-label="Other projects"
-              className="mt-8 flex max-w-[56rem] flex-col gap-4 border-t border-rule pt-6 text-[0.9375rem] sm:flex-row sm:justify-between"
+              className="mt-8 flex flex-col gap-4 border-t border-rule pt-6 text-[0.9375rem] sm:flex-row sm:justify-between"
             >
               {prev ? (
                 <Link href={`/proofs/${prev.slug}`} className="group">
