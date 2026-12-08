@@ -131,9 +131,11 @@ for Dimitar to approve).
 - Hardcoded secrets were cleaned from the repository in October 2026.
   *(confirmed)*
 - Code: https://github.com/DimitarMalamski/CareerPath
-- The screenshots in the repo's `docs/design/` folder are of the real,
-  working app, not mockups (confirmed by Dimitar, 4 Dec 2026). The site's
-  plate uses the jobs page.
+- The screenshots in the repo's `docs/design/` folder show the early
+  design (October 2025); the finished app is orange (Dimitar, 8 Dec 2026).
+  The site's screenshots were taken on 8 Dec 2026 from the real frontend,
+  run locally in its built-in e2e mode with sample jobs and a sample
+  profile (no backend), so their data is sample data.
 - Build (for the project page's diagram), *(sourced: the project's code,
   `backend/src/main/java/com/careerpath/`)*:
   - The domain holds the model and 5 ports (`domain/port/`: AiJobMatcherPort,

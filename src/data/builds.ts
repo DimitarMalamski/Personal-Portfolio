@@ -84,13 +84,13 @@ function hexagon(cx: number, cy: number, rx: number, ry: number) {
 export const builds: Record<string, Build> = {
   careerpath: {
     shots: [
-      { src: "/projects/careerpath/jobspage-1.webp", page: "the jobs page", width: 1600, height: 701 },
-      { src: "/projects/careerpath/homepage-1.webp", page: "the home page", width: 1600, height: 698 },
-      { src: "/projects/careerpath/dashboardpage-1.webp", page: "the dashboard", width: 1600, height: 699 },
-      { src: "/projects/careerpath/profilepage-1.webp", page: "the profile page", width: 1600, height: 700 },
+      { src: "/projects/careerpath/job-details.webp", page: "a job's details, with its AI match", width: 1440, height: 900, dark: true },
+      { src: "/projects/careerpath/home.webp", page: "the home page", width: 1440, height: 900 },
+      { src: "/projects/careerpath/jobs.webp", page: "the matched jobs", width: 1440, height: 900 },
+      { src: "/projects/careerpath/profile.webp", page: "the profile page", width: 1440, height: 900 },
     ],
-    leadCaption: "The jobs page of the working app.",
-    galleryCaption: "The home page, the dashboard and the profile page.",
+    leadCaption: "A job's details in the working app: the AI's match score, its explanation, and the matched and missing skills (sample data).",
+    galleryCaption: "The home page, the matched jobs and the profile page (sample data).",
     diagram: {
       width: 1000,
       height: 560,

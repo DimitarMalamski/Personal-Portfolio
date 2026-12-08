@@ -120,6 +120,7 @@ export const projects: Project[] = [
   {
     slug: "careerpath",
     shot: "/plates/careerpath.webp",
+    shotDark: true,
     short: "CareerPath",
     uses: ["fontys"],
     title: "CareerPath",
