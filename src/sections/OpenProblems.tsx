@@ -83,9 +83,9 @@ export default function OpenProblems() {
           />
         </div>
 
-        {/* At the bottom of the text column on wide screens, level with the
-            figure's caption; under the figure on smaller ones. */}
-        <GoldenSpiralNote className="lg:col-start-1 lg:row-start-2 lg:self-end" />
+        {/* In the middle of the space under the statements on wide screens
+            (beside the figure); under the figure on smaller ones. */}
+        <GoldenSpiralNote className="lg:col-start-1 lg:row-start-2 lg:self-center" />
       </div>
     </PaperSection>
   );
