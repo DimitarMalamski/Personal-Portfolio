@@ -958,7 +958,8 @@ html:not([data-intro]) .hero-skip {
 
 /*
  * A screenshot in pen ink (InkShot), like a plate's: in its real colours
- * on hover, keyboard focus or a tap. Printing shows the real colours.
+ * on hover or keyboard focus; a click opens it large in .ink-shot-dialog.
+ * Printing shows the real colours.
  */
 .ink-shot {
   position: relative;
@@ -1021,19 +1022,15 @@ html:not([data-intro]) .hero-skip {
   }
 }
 
-.ink-shot[aria-pressed="true"],
 .ink-shot:focus-visible {
   background: transparent;
-  cursor: zoom-out;
 }
 
-.ink-shot[aria-pressed="true"] img,
 .ink-shot:focus-visible img {
   filter: none;
   mix-blend-mode: normal;
 }
 
-.ink-shot[aria-pressed="true"] :is(.ink-shot-veil, .ink-shot-tag),
 .ink-shot:focus-visible :is(.ink-shot-veil, .ink-shot-tag) {
   opacity: 0;
 }
@@ -1051,6 +1048,49 @@ html:not([data-intro]) .hero-skip {
   .ink-shot:hover :is(.ink-shot-veil, .ink-shot-tag) {
     opacity: 0;
   }
+}
+
+/* The screenshot opened large: real colours on paper, over a dim page. */
+.ink-shot-dialog {
+  position: fixed;
+  inset: 0;
+  width: fit-content;
+  height: fit-content;
+  max-width: min(92vw, 100rem);
+  max-height: 92vh;
+  margin: auto;
+  padding: 0.75rem;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  overflow: auto;
+  cursor: zoom-out;
+}
+
+.ink-shot-dialog::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+
+.ink-shot-dialog img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(92vh - 4.5rem);
+}
+
+.ink-shot-dialog form {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.5rem;
+}
+
+.ink-shot-close {
+  color: var(--pen);
+  font-size: 0.9375rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
 }
 
 @media (prefers-reduced-motion: reduce) {

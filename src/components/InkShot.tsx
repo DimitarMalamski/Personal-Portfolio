@@ -1,14 +1,16 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useRef } from "react";
 import type { Screenshot } from "@/data/builds";
 
 /*
  * A screenshot drawn in pen ink, like a plate's (the --shot-* treatment):
- * it shows in its real colours on hover or keyboard focus, and a tap (or
- * a click) toggles the colour. A small hand tag says so on the lead
- * screenshot. Without JavaScript it stays in ink, colour on hover.
+ * it shows in its real colours on hover or keyboard focus. A click or a
+ * tap opens it large, in its real colours, in a dialog (Esc, the close
+ * button or any click closes it). A small hand tag says
+ * so on the lead screenshot. Without JavaScript it stays in ink, colour on
+ * hover, and does not open.
  */
 export default function InkShot({
   shot,
@@ -24,30 +26,53 @@ export default function InkShot({
   priority?: boolean;
   sizes: string;
 }) {
-  const [colour, setColour] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
   return (
-    <button
-      type="button"
-      aria-pressed={colour}
-      onClick={() => setColour((c) => !c)}
-      className={shot.dark ? "ink-shot ink-shot-dark" : "ink-shot"}
-    >
-      <Image
-        src={shot.src}
-        alt={alt}
-        width={shot.width}
-        height={shot.height}
-        sizes={sizes}
-        priority={priority}
-      />
-      <span className="sr-only">, in colour</span>
-      <span className="ink-shot-veil" />
-      {tag && (
-        <span aria-hidden className="ink-shot-tag hand-note">
-          <span className="hover">hover for colour</span>
-          <span className="tap">tap for colour</span>
-        </span>
-      )}
-    </button>
+    <>
+      <button
+        type="button"
+        aria-haspopup="dialog"
+        onClick={() => dialog.current?.showModal()}
+        className={shot.dark ? "ink-shot ink-shot-dark" : "ink-shot"}
+      >
+        <Image
+          src={shot.src}
+          alt={alt}
+          width={shot.width}
+          height={shot.height}
+          sizes={sizes}
+          priority={priority}
+        />
+        <span className="sr-only">, open it large</span>
+        <span className="ink-shot-veil" />
+        {tag && (
+          <span aria-hidden className="ink-shot-tag hand-note">
+            <span className="hover">hover for colour, click to zoom</span>
+            <span className="tap">tap to zoom</span>
+          </span>
+        )}
+      </button>
+      <dialog
+        ref={dialog}
+        aria-label={alt}
+        className="ink-shot-dialog"
+        // Any click closes it, on the picture or outside it (zoom out).
+        onClick={(e) => e.currentTarget.close()}
+      >
+        <Image
+          src={shot.src}
+          alt={alt}
+          width={shot.width}
+          height={shot.height}
+          sizes="92vw"
+          loading="lazy"
+        />
+        <form method="dialog">
+          <button type="submit" className="ink-shot-close">
+            Close
+          </button>
+        </form>
+      </dialog>
+    </>
   );
 }
