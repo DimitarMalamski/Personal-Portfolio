@@ -1,8 +1,5 @@
 import { Fragment } from "react";
 import CitePreview, { type CitedStatement } from "@/components/CitePreview";
-import { Qed } from "@/components/Paper";
-import ProofChart from "@/components/ProofChart";
-import Marked from "@/components/Marked";
 import { axioms, numberedOpenProblems } from "@/data/profile";
 import { numberedProjects, type NumberedProject } from "@/data/projects";
 
@@ -154,45 +151,5 @@ export function ProjectLinks({ project: p }: { project: NumberedProject }) {
       )}
       {note && <p className="text-sm">{note}</p>}
     </div>
-  );
-}
-
-/** "Proof. …", any chart, the tools used, links and the closing ∎. */
-export function ProofBody({
-  project: p,
-  chartNumber,
-  links = true,
-}: {
-  project: NumberedProject;
-  /** The chart's figure number on the page. */
-  chartNumber?: string;
-  /** Show the links here (the project page shows them at its end). */
-  links?: boolean;
-}) {
-  return (
-    <>
-      <div className="mt-4 space-y-2">
-        {p.proof.map((line, i) => (
-          <p key={i}>
-            {i === 0 && <i>Proof. </i>}
-            <Marked text={line} />
-          </p>
-        ))}
-      </div>
-
-      {p.chart && <ProofChart chart={p.chart} number={chartNumber} />}
-
-      <div className="mt-3 space-y-1 text-[0.9375rem] text-graphite">
-        {p.tech.length > 0 && <p>Built with {listInWords(p.tech)}.</p>}
-      </div>
-      {links && (
-        <div className="mt-1">
-          <ProjectLinks project={p} />
-        </div>
-      )}
-      <p className="text-right">
-        <Qed />
-      </p>
-    </>
   );
 }

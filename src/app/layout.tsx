@@ -56,7 +56,9 @@ export const viewport: Viewport = {
 // Runs before the first paint, so a saved light/dark choice never flashes and
 // the hero drawing animates only where it should (wide screen, no
 // reduced-motion preference); elsewhere the finished drawing is shown.
-const bootScript = `(function(){var d=document.documentElement;try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")d.dataset.theme=t}catch(e){}if(innerWidth>=768&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.dataset.intro="play"})()`;
+// data-motion (no reduced-motion preference) lets a project page's cover
+// draw itself; without JavaScript it is simply shown.
+const bootScript = `(function(){var d=document.documentElement;try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")d.dataset.theme=t}catch(e){}if(!matchMedia("(prefers-reduced-motion: reduce)").matches){d.dataset.motion="on";if(innerWidth>=768)d.dataset.intro="play"}})()`;
 
 export default function RootLayout({
   children,
