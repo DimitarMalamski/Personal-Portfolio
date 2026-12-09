@@ -48,7 +48,12 @@ export default function PaperPlane({
 
   return (
     <div className={`paper-plane ${className}`} data-flight={flight}>
-      <a href={href} onClick={send} aria-label="Send me an email, click to send it" className="plane-link">
+      <a
+        href={href}
+        onClick={send}
+        aria-label="Send me an email, click to send it"
+        className="plane-link"
+      >
         <span aria-hidden data-ink className="plane-ink ink-draw">
           <svg
             className="plane-svg"
@@ -59,7 +64,11 @@ export default function PaperPlane({
           >
             <path className="plane-loop" d="M10 120 C-20 150 30 190 60 160" />
             <path pathLength={1} d="M10 120 L370 10 L210 200 L170 130 Z" />
-            <path pathLength={1} style={{ transitionDelay: "450ms" }} d="M370 10 L170 130" />
+            <path
+              pathLength={1}
+              style={{ transitionDelay: "450ms" }}
+              d="M370 10 L170 130"
+            />
             <path
               pathLength={1}
               style={{ transitionDelay: "650ms" }}

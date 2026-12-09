@@ -32,7 +32,8 @@ export default function PathGraphPin({
       frame = 0;
       const box = el.getBoundingClientRect();
       // The sticky part sits under the 4rem navbar.
-      const top = parseFloat(getComputedStyle(el).getPropertyValue("--pg-top")) || 64;
+      const top =
+        parseFloat(getComputedStyle(el).getPropertyValue("--pg-top")) || 64;
       const run = box.height - (window.innerHeight - top);
       const p = run > 0 ? (top - box.top) / run : 1;
       el.style.setProperty("--pg-p", Math.min(1, Math.max(0, p)).toFixed(4));

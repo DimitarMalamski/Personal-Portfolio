@@ -7,7 +7,7 @@ import { projects } from "@/data/projects";
  * names and dates come from the other data files where they exist.
  */
 
-export type PathLink = { text: string; href: string };
+type PathLink = { text: string; href: string };
 
 export type PathEvent = {
   id: string;
@@ -116,7 +116,9 @@ export const pathEvents: PathEvent[] = [
 
 /** An event's note in words, with its project names: for lists and labels. */
 export function pathNote(e: PathEvent) {
-  return e.links ? `${e.note} ${e.links.map((l) => l.text).join(", ")}` : e.note;
+  return e.links
+    ? `${e.note} ${e.links.map((l) => l.text).join(", ")}`
+    : e.note;
 }
 
 /** The years the time axis runs over, January to January. */

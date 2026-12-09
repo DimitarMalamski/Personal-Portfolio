@@ -34,13 +34,26 @@ type Size = "md" | "lg" | "xl";
 
 /* The compact one for phones; one per breakpoint from tablets up, about as
    wide as the column there (720–800, 807–1062 and 1063px up). */
-const COMPACT: Variant = { key: "s", width: 360, height: 300, compact: true, className: "md:hidden" };
-const WIDE: Record<Size, { key: string; width: number; height: number; show: string }> = {
+const COMPACT: Variant = {
+  key: "s",
+  width: 360,
+  height: 300,
+  compact: true,
+  className: "md:hidden",
+};
+const WIDE: Record<
+  Size,
+  { key: string; width: number; height: number; show: string }
+> = {
   md: { key: "m", width: 760, height: 480, show: "md:block" },
   lg: { key: "l", width: 960, height: 480, show: "lg:block" },
   xl: { key: "x", width: 1180, height: 480, show: "xl:block" },
 };
-const HIDE: Record<Size, string> = { md: "md:hidden", lg: "lg:hidden", xl: "xl:hidden" };
+const HIDE: Record<Size, string> = {
+  md: "md:hidden",
+  lg: "lg:hidden",
+  xl: "xl:hidden",
+};
 
 /** Keep events a little short of their line's end, so they show in full. */
 const at = (e: PlacedEvent) => Math.min(e.fraction, 0.96);
@@ -101,11 +114,21 @@ function Graph({
       <desc id={`${id}-desc`}>{desc}</desc>
 
       <g aria-hidden className="pg-axis">
-        <line x1={layout.x0} x2={layout.x1} y1={layout.axisY} y2={layout.axisY} />
+        <line
+          x1={layout.x0}
+          x2={layout.x1}
+          y1={layout.axisY}
+          y2={layout.axisY}
+        />
         {layout.ticks.map((t) => (
           <Fragment key={t.year}>
             <line x1={t.x} x2={t.x} y1={layout.axisY} y2={layout.axisY + 6} />
-            <text x={t.x} y={layout.axisY + (compact ? 19 : 24)} textAnchor="middle" className="pg-year">
+            <text
+              x={t.x}
+              y={layout.axisY + (compact ? 19 : 24)}
+              textAnchor="middle"
+              className="pg-year"
+            >
               {t.year}
             </text>
           </Fragment>
@@ -113,7 +136,12 @@ function Graph({
       </g>
 
       {pinned && (
-        <text aria-hidden x={layout.x0 + 4} y={compact ? 24 : 48} className="pg-hint">
+        <text
+          aria-hidden
+          x={layout.x0 + 4}
+          y={compact ? 24 : 48}
+          className="pg-hint"
+        >
           scroll ↓
         </text>
       )}
@@ -121,11 +149,28 @@ function Graph({
       <g aria-hidden>
         {/* A luminance mask draws the dashed line: white shows, so these
             two values are a mask's, not colours. */}
-        <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width={W} height={H}>
-          <path d={layout.future} pathLength={1} className="pg-future-mask" stroke="white" fill="none" />
+        <mask
+          id={maskId}
+          maskUnits="userSpaceOnUse"
+          x="0"
+          y="0"
+          width={W}
+          height={H}
+        >
+          <path
+            d={layout.future}
+            pathLength={1}
+            className="pg-future-mask"
+            stroke="white"
+            fill="none"
+          />
         </mask>
         <path d={layout.solid} pathLength={1} className="pg-solid" />
-        <path d={layout.future} className="pg-future" mask={`url(#${maskId})`} />
+        <path
+          d={layout.future}
+          className="pg-future"
+          mask={`url(#${maskId})`}
+        />
       </g>
 
       {layout.events.map((e) => {
@@ -133,7 +178,13 @@ function Graph({
         const leaderFrom = e.side === "below" ? e.y + dotR : e.y - dotR;
         const mark = (
           <>
-            <line x1={e.x} x2={e.x} y1={leaderFrom} y2={e.leaderY} className="pg-leader" />
+            <line
+              x1={e.x}
+              x2={e.x}
+              y1={leaderFrom}
+              y2={e.leaderY}
+              className="pg-leader"
+            />
             <circle cx={e.x} cy={e.y} r={dotR} className="pg-dot" />
           </>
         );
@@ -147,7 +198,12 @@ function Graph({
           return (
             <g key={e.event.id} {...common} aria-hidden>
               {mark}
-              <text x={e.labelX} y={e.labelY} textAnchor={e.anchor} className="pg-number">
+              <text
+                x={e.labelX}
+                y={e.labelY}
+                textAnchor={e.anchor}
+                className="pg-number"
+              >
                 {e.number}
               </text>
             </g>
@@ -188,7 +244,12 @@ function Graph({
 
       {layout.now.shown && (
         <g aria-hidden className="pg-now-g">
-          <circle cx={layout.now.x} cy={layout.now.y} r={compact ? 5 : 7} className="pg-now" />
+          <circle
+            cx={layout.now.x}
+            cy={layout.now.y}
+            r={compact ? 5 : 7}
+            className="pg-now"
+          />
           <text
             x={layout.now.labelX}
             y={layout.now.labelY}
@@ -245,7 +306,10 @@ export default function PathGraph({
   const wide = sizes.map((s, i): Variant => {
     const { show, ...v } = WIDE[s];
     const next = sizes[i + 1];
-    return { ...v, className: `hidden ${show} ${next ? HIDE[next] : ""}`.trim() };
+    return {
+      ...v,
+      className: `hidden ${show} ${next ? HIDE[next] : ""}`.trim(),
+    };
   });
   const variants = [COMPACT, ...wide];
 
@@ -283,7 +347,10 @@ export default function PathGraph({
       {/* Phones: the events in words, under the numbered figure. */}
       <ol className="pg-list mt-5 space-y-1.5 text-[0.9375rem] md:hidden">
         {sorted.map((e, i) => (
-          <li key={e.id} className="grid grid-cols-[1.75rem_1fr] items-baseline">
+          <li
+            key={e.id}
+            className="grid grid-cols-[1.75rem_1fr] items-baseline"
+          >
             <span className="tabular text-graphite">{i + 1}.</span>
             <span>
               {e.href ? (

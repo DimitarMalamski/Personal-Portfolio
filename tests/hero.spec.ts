@@ -28,7 +28,9 @@ const opacities = (page: Page) =>
     .locator(".pg-event")
     .evaluateAll((els) => els.map((e) => Number(getComputedStyle(e).opacity)));
 
-test("the name is the only h1 and fills its column on one line", async ({ page }, info) => {
+test("the name is the only h1 and fills its column on one line", async ({
+  page,
+}, info) => {
   test.skip(info.project.name !== "laptop", "sizes are set by hand here");
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const width of [375, 1024, 1280, 1440]) {
@@ -37,10 +39,14 @@ test("the name is the only h1 and fills its column on one line", async ({ page }
     await page.evaluate(() => document.fonts.ready);
     await expect(page.locator("h1")).toHaveCount(1);
     // Read once: the letters are hidden from screen readers, the name is not.
-    await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName("Dimitar Malamski");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(
+      "Dimitar Malamski",
+    );
 
     const fit = await page.locator("h1.big-name").evaluate((h) => {
-      const letters = h.querySelector(".big-name-letters")!.getBoundingClientRect();
+      const letters = h
+        .querySelector(".big-name-letters")!
+        .getBoundingClientRect();
       return {
         column: h.clientWidth,
         overflow: h.scrollWidth - h.clientWidth,
@@ -50,13 +56,18 @@ test("the name is the only h1 and fills its column on one line", async ({ page }
       };
     });
     expect(fit.overflow, `overflows at ${width}px`).toBeLessThanOrEqual(0);
-    expect(Math.abs(fit.width - fit.column) / fit.column, `fills ${width}px`).toBeLessThan(0.01);
+    expect(
+      Math.abs(fit.width - fit.column) / fit.column,
+      `fills ${width}px`,
+    ).toBeLessThan(0.01);
     expect(fit.height, `one line at ${width}px`).toBeLessThan(fit.size * 1.5);
     expect(await page.evaluate(sideways)).toBeLessThanOrEqual(0);
   }
 });
 
-test("the graph shows the nine events and links the projects", async ({ page }) => {
+test("the graph shows the nine events and links the projects", async ({
+  page,
+}) => {
   await page.goto("/");
   const graph = shownGraph(page);
   await expect(graph).toHaveCount(1);
@@ -94,7 +105,9 @@ test("the graph shows the nine events and links the projects", async ({ page }) 
   await expect(list.locator("li")).toHaveCount(9);
 });
 
-test("now follows the build date: solid before, dashed after", async ({ page }) => {
+test("now follows the build date: solid before, dashed after", async ({
+  page,
+}) => {
   await page.goto("/");
   const root = page.locator("#top .path-graph");
   const now = Number(await root.getAttribute("data-now"));
@@ -112,14 +125,21 @@ test("now follows the build date: solid before, dashed after", async ({ page }) 
   await expect(graph.locator(".pg-future")).toHaveCount(1);
 });
 
-test("with reduced motion the graph is complete and not pinned", async ({ page }) => {
+test("with reduced motion the graph is complete and not pinned", async ({
+  page,
+}) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await expect(page.locator("#top .pg-stick")).not.toHaveCSS("position", "sticky");
+  await expect(page.locator("#top .pg-stick")).not.toHaveCSS(
+    "position",
+    "sticky",
+  );
   expect(await opacities(page)).toEqual(Array(9).fill(1));
   const offset = await shownGraph(page)
     .locator(".pg-solid")
-    .evaluate((p) => Number(getComputedStyle(p).strokeDashoffset.match(/-?[\d.]+/)?.[0]));
+    .evaluate((p) =>
+      Number(getComputedStyle(p).strokeDashoffset.match(/-?[\d.]+/)?.[0]),
+    );
   expect(offset).toBeLessThan(0.01);
   await expect(shownGraph(page).locator(".pg-hint")).toBeHidden();
 });
@@ -128,12 +148,17 @@ test("without JavaScript the graph is complete", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto("/");
-  await expect(page.locator("#top .pg-stick")).not.toHaveCSS("position", "sticky");
+  await expect(page.locator("#top .pg-stick")).not.toHaveCSS(
+    "position",
+    "sticky",
+  );
   expect(await opacities(page)).toEqual(Array(9).fill(1));
   await context.close();
 });
 
-test("with motion, from tablets up, the graph is pinned and draws with scroll", async ({ page }, info) => {
+test("with motion, from tablets up, the graph is pinned and draws with scroll", async ({
+  page,
+}, info) => {
   test.skip(info.project.name !== "laptop", "phones show it complete");
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");

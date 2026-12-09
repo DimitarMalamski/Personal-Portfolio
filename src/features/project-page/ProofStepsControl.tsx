@@ -13,7 +13,9 @@ const noop = () => () => {};
 
 function stepsOf(target: string) {
   return [
-    ...document.querySelectorAll<HTMLDetailsElement>(`#${target} details.step-details`),
+    ...document.querySelectorAll<HTMLDetailsElement>(
+      `#${target} details.step-details`,
+    ),
   ];
 }
 

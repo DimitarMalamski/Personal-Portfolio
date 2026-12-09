@@ -32,7 +32,12 @@ if (paths.length === 0) paths.push("/");
 
 const SIZES = [
   { name: "laptop", viewport: { width: 1280, height: 800 } },
-  { name: "phone", viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true },
+  {
+    name: "phone",
+    viewport: { width: 375, height: 812 },
+    isMobile: true,
+    hasTouch: true,
+  },
 ];
 const THEMES = ["light", "dark"];
 
@@ -42,7 +47,10 @@ function startServer() {
       shell: true,
       stdio: ["ignore", "pipe", "pipe"],
     });
-    const timer = setTimeout(() => reject(new Error("server did not start; run npm run build first")), 60_000);
+    const timer = setTimeout(
+      () => reject(new Error("server did not start; run npm run build first")),
+      60_000,
+    );
     let log = "";
     server.stderr.on("data", (d) => (log += d));
     server.stdout.on("data", (d) => {
@@ -53,18 +61,22 @@ function startServer() {
       }
     });
     server.on("exit", (code) =>
-      reject(new Error(`server exited (${code}); run npm run build first\n${log}`)),
+      reject(
+        new Error(`server exited (${code}); run npm run build first\n${log}`),
+      ),
     );
   });
 }
 
 function stop(server) {
   // Wait until the server is gone, so no stray server keeps the port.
-  if (process.platform === "win32") spawnSync("taskkill", ["/pid", String(server.pid), "/T", "/F"]);
+  if (process.platform === "win32")
+    spawnSync("taskkill", ["/pid", String(server.pid), "/T", "/F"]);
   else server.kill();
 }
 
-const name = (p) => (p === "/" ? "home" : p.replace(/^\//, "").replace(/[^\w-]+/g, "-"));
+const name = (p) =>
+  p === "/" ? "home" : p.replace(/^\//, "").replace(/[^\w-]+/g, "-");
 
 const server = await startServer();
 const browser = await chromium.launch();

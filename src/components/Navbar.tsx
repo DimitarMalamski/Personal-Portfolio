@@ -84,7 +84,9 @@ export default function Navbar() {
           id="mobile-menu"
           className="border-t border-rule bg-paper/95 backdrop-blur-md md:hidden"
         >
-          <div className="flex flex-col gap-4 px-6 py-4 text-sm">{navLinks}</div>
+          <div className="flex flex-col gap-4 px-6 py-4 text-sm">
+            {navLinks}
+          </div>
         </div>
       )}
 

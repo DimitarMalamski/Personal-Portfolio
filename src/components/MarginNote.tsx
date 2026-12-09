@@ -11,7 +11,10 @@
 
 type Arrow = "left" | "down-left" | "up-left";
 
-const arrows: Record<Arrow, { w: number; h: number; body: string; head: string }> = {
+const arrows: Record<
+  Arrow,
+  { w: number; h: number; body: string; head: string }
+> = {
   // Points back at the text to its left.
   left: {
     w: 58,
@@ -78,9 +81,7 @@ export default function MarginNote({
       style={style}
       className={`margin-note ink-draw pointer-events-none absolute hidden w-44 ${
         free ? "md:flex" : "left-[calc(100%+1.25rem)] xl:flex"
-      } ${
-        arrow === "left" ? "items-start gap-1" : "flex-col"
-      } ${className}`}
+      } ${arrow === "left" ? "items-start gap-1" : "flex-col"} ${className}`}
     >
       {arrow !== "down-left" && svg}
       <span className="note-text block">{children}</span>

@@ -44,7 +44,10 @@ function Ruler({ projects }: { projects: PlateProject[] }) {
   const ticks = Array.from({ length: n * 4 + 1 }, (_, k) => k / 4);
 
   return (
-    <div aria-hidden className="plate-ruler relative mb-3 h-9 border-b border-graphite">
+    <div
+      aria-hidden
+      className="plate-ruler relative mb-3 h-9 border-b border-graphite"
+    >
       {ticks.map((t) => (
         <span
           key={t}
@@ -74,13 +77,7 @@ function Ruler({ projects }: { projects: PlateProject[] }) {
   );
 }
 
-function Plate({
-  project: p,
-  href,
-}: {
-  project: PlateProject;
-  href: string;
-}) {
+function Plate({ project: p, href }: { project: PlateProject; href: string }) {
   return (
     <li data-plate className="shrink-0 snap-start">
       <a
@@ -113,7 +110,11 @@ function Plate({
             />
           </svg>
           {p.shot && (
-            <span className={p.shotDark ? "plate-shot plate-shot-dark" : "plate-shot"}>
+            <span
+              className={
+                p.shotDark ? "plate-shot plate-shot-dark" : "plate-shot"
+              }
+            >
               <Image
                 src={p.shot}
                 alt={`Screenshot of ${p.title}`}
@@ -162,7 +163,11 @@ export default function PlateStrip({
   const box = useRef<HTMLDivElement>(null);
   const count = useRef<HTMLSpanElement>(null);
   // False on the server and during hydration, true afterwards.
-  const ready = useSyncExternalStore(noop, () => true, () => false);
+  const ready = useSyncExternalStore(
+    noop,
+    () => true,
+    () => false,
+  );
   const n = projects.length;
 
   useEffect(() => {
@@ -186,8 +191,11 @@ export default function PlateStrip({
       const to = Math.min(Math.max(right - start, 0), span) / span;
       win.style.left = `${from * 100}%`;
       win.style.width = `${Math.max(to - from, 0) * 100}%`;
-      const i = plates.findIndex((p) => p.offsetLeft + p.offsetWidth / 2 >= left);
-      if (count.current) count.current.textContent = String((i < 0 ? n - 1 : i) + 1);
+      const i = plates.findIndex(
+        (p) => p.offsetLeft + p.offsetWidth / 2 >= left,
+      );
+      if (count.current)
+        count.current.textContent = String((i < 0 ? n - 1 : i) + 1);
     };
 
     // Scroll snap would pull every small wheel or drag step back to the
@@ -284,4 +292,3 @@ export default function PlateStrip({
     </figure>
   );
 }
-

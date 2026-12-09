@@ -76,7 +76,12 @@ export default function CopyButton({
   if (hand) {
     return (
       <span className={`copy-hand ${className}`}>
-        <button type="button" onClick={copy} aria-label={label} data-state={state}>
+        <button
+          type="button"
+          onClick={copy}
+          aria-label={label}
+          data-state={state}
+        >
           <CopyIcon />
           <span aria-hidden className="hand-note">
             {reply || "copy"}
@@ -99,7 +104,10 @@ export default function CopyButton({
       >
         {label}
       </button>
-      <span role="status" className="hand-note text-[1.3rem] leading-none text-pen">
+      <span
+        role="status"
+        className="hand-note text-[1.3rem] leading-none text-pen"
+      >
         {reply}
       </span>
     </span>

@@ -36,7 +36,11 @@ export default function ScrollFrame({
   const outer = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLDivElement>(null);
   // False on the server and during hydration, true afterwards.
-  const ready = useSyncExternalStore(noop, () => true, () => false);
+  const ready = useSyncExternalStore(
+    noop,
+    () => true,
+    () => false,
+  );
 
   useEffect(() => {
     const el = frame.current;

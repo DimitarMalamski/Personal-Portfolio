@@ -66,11 +66,18 @@ export default function BuildDiagram({
     }
   }
 
-  const names = (ids: string[]) => ids.map((i) => byId.get(i)!.label).join(", ");
+  const names = (ids: string[]) =>
+    ids.map((i) => byId.get(i)!.label).join(", ");
   const describe = (n: DiagramNode) => {
-    const uses = d.edges.filter((e) => e.from === n.id && !e.plain).map((e) => e.to);
-    const usedBy = d.edges.filter((e) => e.to === n.id && !e.plain).map((e) => e.from);
-    const parts = d.edges.filter((e) => e.to === n.id && e.plain).map((e) => e.from);
+    const uses = d.edges
+      .filter((e) => e.from === n.id && !e.plain)
+      .map((e) => e.to);
+    const usedBy = d.edges
+      .filter((e) => e.to === n.id && !e.plain)
+      .map((e) => e.from);
+    const parts = d.edges
+      .filter((e) => e.to === n.id && e.plain)
+      .map((e) => e.from);
     return [
       `${n.label}${n.sub ? ` (${n.sub})` : ""}${n.outside ? ", outside the project" : ""}.`,
       uses.length ? `${d.flow ? "Then" : "Uses"} ${names(uses)}.` : "",

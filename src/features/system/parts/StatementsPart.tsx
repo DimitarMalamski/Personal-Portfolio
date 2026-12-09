@@ -10,8 +10,8 @@ export default function StatementsPart() {
   return (
     <Part id="statements" number="N.3" title="Statements">
       <p>
-        The paper vocabulary. Labels hang in the margin on large
-        screens and run inline on small ones.
+        The paper vocabulary. Labels hang in the margin on large screens and run
+        inline on small ones.
       </p>
       <Statement kind="Definition" number="N.1">
         A definition says what something is.
@@ -24,8 +24,8 @@ export default function StatementsPart() {
       </Statement>
       <div>
         <p>
-          <i>Proof.</i> What was done and measured, in a few short
-          sentences, ending with the square. <Qed />
+          <i>Proof.</i> What was done and measured, in a few short sentences,
+          ending with the square. <Qed />
         </p>
       </div>
       <Statement kind="Remark" number="N.4">
@@ -36,8 +36,7 @@ export default function StatementsPart() {
           A problem is still open but certain, set upright.
         </Statement>
         <p className="mt-1 text-[0.9375rem] text-graphite">
-          <span className="smallcaps">Status</span> One line on where
-          it stands.
+          <span className="smallcaps">Status</span> One line on where it stands.
         </p>
       </div>
       <div>
@@ -45,8 +44,8 @@ export default function StatementsPart() {
           A conjecture is only a plan, set in italics.
         </Statement>
         <p className="mt-1 text-[0.9375rem] text-graphite">
-          <span className="smallcaps">Status</span> Says plainly that
-          it is not certain.
+          <span className="smallcaps">Status</span> Says plainly that it is not
+          certain.
         </p>
       </div>
       <p className="text-[0.9375rem] text-graphite">
@@ -62,19 +61,19 @@ export default function StatementsPart() {
         >
           Theorem N.2
         </CitePreview>{" "}
-        (example). Point at the reference, or focus it with the Tab
-        key, to see the cited statement on a slip.
+        (example). Point at the reference, or focus it with the Tab key, to see
+        the cited statement on a slip.
       </p>
       <p id="big-name">
-        <i>The title.</i> The first screen starts with the name, set
-        so large it fills the column, on a red rule; its letters rise
-        from below the rule as the page opens.
+        <i>The title.</i> The first screen starts with the name, set so large it
+        fills the column, on a red rule; its letters rise from below the rule as
+        the page opens.
       </p>
       <BigName as="p" name="Title on a rule" k={NAME_K} />
       <p id="front-matter">
-        <i>Front matter.</i> After Figure 0, as its key: a few
-        labelled fields that read in two seconds, each with its mark
-        from the graph; links numbered like references.
+        <i>Front matter.</i> After Figure 0, as its key: a few labelled fields
+        that read in two seconds, each with its mark from the graph; links
+        numbered like references.
       </p>
       <FrontMatter
         fields={[

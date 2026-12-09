@@ -16,7 +16,11 @@ const TOKENS: Token[] = [
   { name: "--ink", role: "Body text", text: true },
   { name: "--graphite", role: "Secondary text, axes", text: true },
   { name: "--pen", role: "The drawing, links, data that matters", text: true },
-  { name: "--margin", role: "Margin line, focus rings, red-pen marks", text: true },
+  {
+    name: "--margin",
+    role: "Margin line, focus rings, red-pen marks",
+    text: true,
+  },
   { name: "--rule", role: "Hairlines and borders" },
   { name: "--grid", role: "Squared paper (hero and graph only)" },
   { name: "--chart-1", role: "Chart reference series (dashed)" },
@@ -127,9 +131,7 @@ export default function TokenSwatches() {
                 </span>
               </td>
               <td className="py-2 pr-3">{t.role}</td>
-              <td className="py-2 pr-3 text-graphite">
-                {v ? label(v) : "…"}
-              </td>
+              <td className="py-2 pr-3 text-graphite">{v ? label(v) : "…"}</td>
               <td className="py-2">
                 {ratio === null ? (
                   <span className="text-graphite">–</span>

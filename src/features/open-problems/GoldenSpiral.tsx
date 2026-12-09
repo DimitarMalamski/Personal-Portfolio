@@ -39,14 +39,46 @@ const ORIGINS: [number, number][] = [
 ];
 // Each square's quarter arc: from, to and centre.
 const ARCS: [number, number][][] = [
-  [[0, 1], [1, 0], [1, 1]],
-  [[1, 0], [2, 1], [1, 1]],
-  [[2, 1], [0, 3], [0, 1]],
-  [[0, 3], [-3, 0], [0, 0]],
-  [[-3, 0], [2, -5], [2, 0]],
-  [[2, -5], [10, 3], [2, 3]],
-  [[10, 3], [-3, 16], [-3, 3]],
-  [[-3, 16], [-24, -5], [-3, -5]],
+  [
+    [0, 1],
+    [1, 0],
+    [1, 1],
+  ],
+  [
+    [1, 0],
+    [2, 1],
+    [1, 1],
+  ],
+  [
+    [2, 1],
+    [0, 3],
+    [0, 1],
+  ],
+  [
+    [0, 3],
+    [-3, 0],
+    [0, 0],
+  ],
+  [
+    [-3, 0],
+    [2, -5],
+    [2, 0],
+  ],
+  [
+    [2, -5],
+    [10, 3],
+    [2, 3],
+  ],
+  [
+    [10, 3],
+    [-3, 16],
+    [-3, 3],
+  ],
+  [
+    [-3, 16],
+    [-24, -5],
+    [-3, -5],
+  ],
 ];
 // The angle (degrees, clockwise from +x) where each arc starts.
 const START = [180, 270, 0, 90, 180, 270, 0, 90];
@@ -64,7 +96,11 @@ const HEIGHT = Math.round(35.3 * U);
 const X = (v: number) => +((v - X0) * U).toFixed(1);
 const Y = (v: number) => +((v - Y0) * U).toFixed(1);
 
-function pointOn(c: [number, number], r: number, deg: number): [number, number] {
+function pointOn(
+  c: [number, number],
+  r: number,
+  deg: number,
+): [number, number] {
   const a = (deg * Math.PI) / 180;
   return [c[0] + r * Math.cos(a), c[1] + r * Math.sin(a)];
 }
@@ -78,7 +114,7 @@ function spiralPath() {
 }
 
 /** "Semester 2: Software" */
-export function squareTitle(s: SpiralSquare) {
+function squareTitle(s: SpiralSquare) {
   return `Semester ${s.number}${s.name ? `: ${s.name}` : ""}`;
 }
 
@@ -95,7 +131,9 @@ function squareNote(s: SpiralSquare) {
 
 function squareLabel(s: SpiralSquare) {
   const parts = [squareTitle(s), s.dates, s.projects.join(", ")];
-  parts.push(s.state === "done" ? "Done" : s.state === "now" ? "Now" : "Still to come");
+  parts.push(
+    s.state === "done" ? "Done" : s.state === "now" ? "Now" : "Still to come",
+  );
   return parts.filter(Boolean).join(". ") + ".";
 }
 
@@ -123,9 +161,12 @@ export default function GoldenSpiral({
   const wrap = useRef<HTMLDivElement>(null);
   // The open slip: which square, and where (CSS pixels in the figure,
   // whose width is w).
-  const [tip, setTip] = useState<{ i: number; x: number; y: number; w: number } | null>(
-    null,
-  );
+  const [tip, setTip] = useState<{
+    i: number;
+    x: number;
+    y: number;
+    w: number;
+  } | null>(null);
 
   useEffect(() => {
     if (!tip) return;
@@ -218,7 +259,8 @@ export default function GoldenSpiral({
                   });
                 }}
                 onFocus={(e) => {
-                  if (e.currentTarget.matches(":focus-visible")) setTip({ i, ...anchor(i) });
+                  if (e.currentTarget.matches(":focus-visible"))
+                    setTip({ i, ...anchor(i) });
                 }}
                 onBlur={() => setTip(null)}
               >
@@ -228,7 +270,11 @@ export default function GoldenSpiral({
                   width={side * U}
                   height={side * U}
                   pointerEvents="all"
-                  style={s.state === "now" ? { fill: `url(#${id}-hatch)` } : undefined}
+                  style={
+                    s.state === "now"
+                      ? { fill: `url(#${id}-hatch)` }
+                      : undefined
+                  }
                 />
               </g>
             );
@@ -240,10 +286,19 @@ export default function GoldenSpiral({
               d={`M${ex} ${ey} A${NEXT_R * U} ${NEXT_R * U} 0 0 1 ${X(nextEnd[0])} ${Y(nextEnd[1])}`}
               className="gs-next"
             />
-            <text x={X(nextEnd[0]) + 8} y={Y(nextEnd[1]) - 4} className="gs-hand gs-next-label">
+            <text
+              x={X(nextEnd[0]) + 8}
+              y={Y(nextEnd[1]) - 4}
+              className="gs-hand gs-next-label"
+            >
               {next}
             </text>
-            <circle cx={X(now[0])} cy={Y(now[1])} r={9} className="gs-now-ring" />
+            <circle
+              cx={X(now[0])}
+              cy={Y(now[1])}
+              r={9}
+              className="gs-now-ring"
+            />
             <circle cx={X(now[0])} cy={Y(now[1])} r={4.5} className="gs-now" />
             <text
               x={X(now[0]) - 4}
@@ -302,7 +357,9 @@ export default function GoldenSpiral({
           {open && (
             <>
               <span className="block text-ink">{squareTitle(open)}</span>
-              {open.dates && <span className="block text-graphite">{open.dates}</span>}
+              {open.dates && (
+                <span className="block text-graphite">{open.dates}</span>
+              )}
               {squareNote(open) && (
                 <span className="mt-0.5 block text-[0.8125rem] text-graphite">
                   {squareNote(open)}
@@ -315,10 +372,9 @@ export default function GoldenSpiral({
 
       <figcaption className="mt-3 text-[0.9375rem]">
         <span className="font-bold">Figure {number}.</span> One square per
-        semester, smallest first. Filled = done, striped = now, empty = still
-        to come.
+        semester, smallest first. Filled = done, striped = now, empty = still to
+        come.
       </figcaption>
-
     </figure>
   );
 }
@@ -329,11 +385,14 @@ export default function GoldenSpiral({
  */
 export function GoldenSpiralNote({ className = "" }: { className?: string }) {
   return (
-    <aside aria-label="What is this curve?" className={`gs-curve-note ${className}`}>
+    <aside
+      aria-label="What is this curve?"
+      className={`gs-curve-note ${className}`}
+    >
       <p>
         <b>The golden spiral.</b> Each square is as big as the two before it
-        together: 1, 1, 2, 3, 5, 8, 13, 21, the <i>Fibonacci numbers</i>.
-        Divide one by the one before and you get closer and closer to the{" "}
+        together: 1, 1, 2, 3, 5, 8, 13, 21, the <i>Fibonacci numbers</i>. Divide
+        one by the one before and you get closer and closer to the{" "}
         <b>golden ratio</b>, φ = (1 + √5) / 2 ≈ 1.618. The spiral grows by φ
         every quarter turn.
       </p>

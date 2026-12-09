@@ -45,7 +45,7 @@ const icons: Record<RefIcon, React.ReactNode> = {
 };
 
 /** Which icon a reference gets, from where it goes. */
-export function refIcon(ref: Reference): RefIcon {
+function refIcon(ref: Reference): RefIcon {
   if (ref.icon) return ref.icon;
   if (ref.href.startsWith("mailto:")) return "mail";
   if (ref.href.endsWith(".pdf")) return "page";
@@ -69,17 +69,26 @@ export default function ReferenceRows({
         // GitHub"; for the email, the address itself.
         const where = email ? ref.text : ref.label;
         return (
-          <li key={ref.href} className="ref-row" data-quick={ref.note ? "" : undefined}>
+          <li
+            key={ref.href}
+            className="ref-row"
+            data-quick={ref.note ? "" : undefined}
+          >
             <span className="ref-num tabular">[{i + 1}]</span>
             <svg aria-hidden className="ref-icon" viewBox="0 0 30 30">
               {icons[refIcon(ref)]}
             </svg>
             <span className="ref-text">
-              <a href={ref.href} aria-label={`${ref.title}, ${where}`} className="ref-link">
+              <a
+                href={ref.href}
+                aria-label={`${ref.title}, ${where}`}
+                className="ref-link"
+              >
                 <i>{ref.title}</i>
               </a>
               <span aria-hidden className="ref-sub">
-                {ref.note ?? ref.label} · <span className="ref-where">{ref.text}</span>
+                {ref.note ?? ref.label} ·{" "}
+                <span className="ref-where">{ref.text}</span>
               </span>
               <svg
                 aria-hidden
@@ -91,7 +100,9 @@ export default function ReferenceRows({
               </svg>
             </span>
             <span className="ref-end">
-              {copy && email && <CopyButton text={ref.text} label="Copy the address" hand />}
+              {copy && email && (
+                <CopyButton text={ref.text} label="Copy the address" hand />
+              )}
               <span aria-hidden className="ref-go">
                 →
               </span>

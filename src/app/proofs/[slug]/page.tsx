@@ -124,13 +124,17 @@ function evidence(p: NumberedProject, build: Build): ProofStep[] {
   const steps = p.proof.length;
   const check = (what: string, step: number | undefined) => {
     if (step === undefined || step < 1 || step > steps) {
-      throw new Error(`${p.slug}: the ${what} needs a proof step from 1 to ${steps}`);
+      throw new Error(
+        `${p.slug}: the ${what} needs a proof step from 1 to ${steps}`,
+      );
     }
     return step;
   };
   const shotsStep = lead ? check("screenshots", build.shotsStep) : 0;
   const diagramStep = build.diagram ? check("diagram", build.diagram.step) : 0;
-  const pipelineStep = build.pipeline ? check("pipeline", build.pipeline.step) : 0;
+  const pipelineStep = build.pipeline
+    ? check("pipeline", build.pipeline.step)
+    : 0;
   const chartStep = p.chart ? check("chart", p.chart.step) : 0;
   const extraStep = build.extra ? check("extra figure", build.extra.step) : 0;
 
@@ -187,7 +191,12 @@ function evidence(p: NumberedProject, build: Build): ProofStep[] {
 
     if (build.diagram && diagramStep === step) {
       figures.push(
-        <DiagramFigure key="diagram" diagram={build.diagram} n={++n} title={p.title} />,
+        <DiagramFigure
+          key="diagram"
+          diagram={build.diagram}
+          n={++n}
+          title={p.title}
+        />,
       );
     }
 
@@ -206,7 +215,11 @@ function evidence(p: NumberedProject, build: Build): ProofStep[] {
     if (p.chart && chartStep === step) {
       const chartNumber = ++n;
       figures.push(
-        <div key="chart" id={`figure-${chartNumber}`} className="max-w-[38rem] scroll-mt-20 [&>figure]:my-0">
+        <div
+          key="chart"
+          id={`figure-${chartNumber}`}
+          className="max-w-[38rem] scroll-mt-20 [&>figure]:my-0"
+        >
           <ProofChart chart={p.chart} number={String(chartNumber)} />
         </div>,
       );
@@ -284,7 +297,9 @@ export default async function ProjectPage({ params }: Props) {
             >
               {prev ? (
                 <Link href={`/proofs/${prev.slug}`} className="group">
-                  <span className="block text-graphite">← Previous project</span>
+                  <span className="block text-graphite">
+                    ← Previous project
+                  </span>
                   <span className="underline decoration-rule underline-offset-4 group-hover:decoration-ink">
                     {prev.kind} {prev.number}, {prev.title}
                   </span>
@@ -293,7 +308,10 @@ export default async function ProjectPage({ params }: Props) {
                 <span />
               )}
               {next && (
-                <Link href={`/proofs/${next.slug}`} className="group sm:text-right">
+                <Link
+                  href={`/proofs/${next.slug}`}
+                  className="group sm:text-right"
+                >
                   <span className="block text-graphite">Next project →</span>
                   <span className="underline decoration-rule underline-offset-4 group-hover:decoration-ink">
                     {next.kind} {next.number}, {next.title}

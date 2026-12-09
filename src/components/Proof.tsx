@@ -17,7 +17,7 @@ type Citation = {
 };
 
 /** Where a project's full write-up lives: its own page. */
-export function proofHref(p: NumberedProject) {
+function proofHref(p: NumberedProject) {
   return `/proofs/${p.slug}`;
 }
 

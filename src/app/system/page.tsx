@@ -25,7 +25,8 @@ import MotionAndAccessPart from "@/features/system/parts/MotionAndAccessPart";
 
 export const metadata: Metadata = {
   title: "Notation and conventions",
-  description: "The design system behind this site: tokens, type and building blocks.",
+  description:
+    "The design system behind this site: tokens, type and building blocks.",
   robots: { index: false, follow: true },
 };
 

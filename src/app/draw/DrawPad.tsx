@@ -2,13 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import {
-  dft,
-  normalise,
-  resample,
-  tipAt,
-  type Point,
-} from "@/lib/fourier";
+import { dft, normalise, resample, tipAt, type Point } from "@/lib/fourier";
 
 const WIDTH = 1000;
 const HEIGHT = 750;
@@ -137,7 +131,8 @@ export default function DrawPad() {
                 setActive([...active, toPad(e)]);
               }}
               onPointerUp={() => {
-                if (active && active.length > 1) setStrokes([...strokes, active]);
+                if (active && active.length > 1)
+                  setStrokes([...strokes, active]);
                 setActive(null);
               }}
               onPointerCancel={() => setActive(null)}

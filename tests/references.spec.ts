@@ -17,12 +17,15 @@ const email = references.find((r) => r.href.startsWith("mailto:"))!;
 // from following the link (a mailto: would leave the test).
 const recordClicks = () => {
   window.addEventListener("click", (e) => {
-    (window as unknown as { prevented: boolean }).prevented = e.defaultPrevented;
+    (window as unknown as { prevented: boolean }).prevented =
+      e.defaultPrevented;
     e.preventDefault();
   });
 };
 
-test("each reference is one row and one link to the right place", async ({ page }) => {
+test("each reference is one row and one link to the right place", async ({
+  page,
+}) => {
   await page.goto("/");
   const rows = page.locator("#references .ref-row");
   await expect(rows).toHaveCount(references.length);
@@ -42,7 +45,10 @@ test("each reference is one row and one link to the right place", async ({ page 
   await expect(page.locator("#references").getByText("say hi")).toHaveCount(0);
 });
 
-test("the Email row copies the address and says copied!", async ({ page, context }) => {
+test("the Email row copies the address and says copied!", async ({
+  page,
+  context,
+}) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/");
   const copy = page.getByRole("button", { name: "Copy the address" });
@@ -50,8 +56,12 @@ test("the Email row copies the address and says copied!", async ({ page, context
   await copy.scrollIntoViewIfNeeded();
   await copy.click();
   await expect(copy).toContainText("copied!");
-  await expect(page.locator("#references .copy-hand [role=status]")).toHaveText("copied!");
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(email.text);
+  await expect(page.locator("#references .copy-hand [role=status]")).toHaveText(
+    "copied!",
+  );
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+    email.text,
+  );
   await expect(copy).toContainText("copy", { timeout: 4000 });
   await expect(copy).not.toContainText("copied!");
 });
@@ -67,29 +77,48 @@ test("the paper plane flies off, then comes back", async ({ page }) => {
   const box = page.locator("#references .paper-plane");
   await expect(box).toHaveAttribute("data-flight", "flying");
   await expect(box).toContainText("off it goes · opening your email…");
-  expect(await page.evaluate(() => (window as unknown as { prevented: boolean }).prevented)).toBe(true);
+  expect(
+    await page.evaluate(
+      () => (window as unknown as { prevented: boolean }).prevented,
+    ),
+  ).toBe(true);
   await page.waitForTimeout(1100);
   expect(await page.evaluate(sideways)).toBeLessThanOrEqual(0);
   await expect(box).toHaveAttribute("data-flight", "back", { timeout: 4000 });
 });
 
-test("with reduced motion the plane opens the email at once", async ({ page }) => {
+test("with reduced motion the plane opens the email at once", async ({
+  page,
+}) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.addInitScript(recordClicks);
   await page.goto("/");
   const plane = page.getByRole("link", { name: "Send me an email" });
   await plane.scrollIntoViewIfNeeded();
   await plane.click();
-  expect(await page.evaluate(() => (window as unknown as { prevented: boolean }).prevented)).toBe(false);
-  await expect(page.locator("#references .paper-plane")).toHaveAttribute("data-flight", "idle");
+  expect(
+    await page.evaluate(
+      () => (window as unknown as { prevented: boolean }).prevented,
+    ),
+  ).toBe(false);
+  await expect(page.locator("#references .paper-plane")).toHaveAttribute(
+    "data-flight",
+    "idle",
+  );
 });
 
-test("without JavaScript the rows and the plane are plain links", async ({ browser }) => {
+test("without JavaScript the rows and the plane are plain links", async ({
+  browser,
+}) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto("/");
-  await expect(page.locator("#references .ref-link")).toHaveCount(references.length);
-  await expect(page.getByRole("link", { name: "Send me an email" })).toBeVisible();
+  await expect(page.locator("#references .ref-link")).toHaveCount(
+    references.length,
+  );
+  await expect(
+    page.getByRole("link", { name: "Send me an email" }),
+  ).toBeVisible();
   await expect(page.locator("#references .copy-hand")).toBeHidden();
   expect(await page.evaluate(sideways)).toBeLessThanOrEqual(0);
   await context.close();

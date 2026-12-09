@@ -156,15 +156,19 @@
   transition: transform 200ms ease;
 }
 
-.ref-row:is(:hover, :has(.ref-link:focus-visible)):not(:has(.copy-hand:hover)) .ref-ul path {
+.ref-row:is(:hover, :has(.ref-link:focus-visible)):not(:has(.copy-hand:hover))
+  .ref-ul
+  path {
   stroke-dashoffset: 0;
 }
 
-.ref-row:is(:hover, :has(.ref-link:focus-visible)):not(:has(.copy-hand:hover)) .ref-icon {
+.ref-row:is(:hover, :has(.ref-link:focus-visible)):not(:has(.copy-hand:hover))
+  .ref-icon {
   stroke: var(--margin);
 }
 
-.ref-row:is(:hover, :has(.ref-link:focus-visible)):not(:has(.copy-hand:hover)) .ref-go {
+.ref-row:is(:hover, :has(.ref-link:focus-visible)):not(:has(.copy-hand:hover))
+  .ref-go {
   transform: translateX(6px);
 }
 

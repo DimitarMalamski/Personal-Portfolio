@@ -110,7 +110,7 @@ export default function ProofChart({
               </text>
             </g>
           ))}
-  
+
           {/* Step labels */}
           {chart.steps.map((step, i) => (
             <text
@@ -124,7 +124,7 @@ export default function ProofChart({
               {step}
             </text>
           ))}
-  
+
           {/* Crosshair */}
           {active !== null && (
             <line
@@ -136,7 +136,7 @@ export default function ProofChart({
               strokeWidth={1}
             />
           )}
-  
+
           {/* Lines and markers */}
           {chart.series.map((s, si) => (
             <g key={s.name}>
@@ -172,7 +172,7 @@ export default function ProofChart({
               )}
             </g>
           ))}
-  
+
           {/* Tooltip */}
           {active !== null && (
             <g
@@ -186,7 +186,13 @@ export default function ProofChart({
                 fill="var(--paper)"
                 stroke="var(--rule)"
               />
-              <text x={10} y={20} fontSize={12} fontWeight={600} fill="var(--ink)">
+              <text
+                x={10}
+                y={20}
+                fontSize={12}
+                fontWeight={600}
+                fill="var(--ink)"
+              >
                 {chart.steps[active]}
               </text>
               {chart.series.map((s, si) => (
@@ -203,7 +209,7 @@ export default function ProofChart({
               ))}
             </g>
           )}
-  
+
           {/* Hover and focus targets, wider than the marks */}
           {chart.steps.map((step, i) => (
             <rect

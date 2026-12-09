@@ -61,7 +61,10 @@ html[data-motion] .big-name-letter {
 .hero-paper {
   --paper-reveal: 1000rem;
   mask-image:
-    linear-gradient(black var(--paper-reveal), transparent calc(var(--paper-reveal) + 12rem)),
+    linear-gradient(
+      black var(--paper-reveal),
+      transparent calc(var(--paper-reveal) + 12rem)
+    ),
     linear-gradient(black calc(100% - 50svh), transparent);
   mask-composite: intersect;
 }

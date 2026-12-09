@@ -8,9 +8,8 @@ export default function MarginPart() {
     <Part id="margin" number="N.5" title="Margin">
       <div className="relative">
         <p>
-          Notes in the right margin and doodles in the left margin
-          appear only on wide screens. They are decorative, so screen
-          readers skip them.
+          Notes in the right margin and doodles in the left margin appear only
+          on wide screens. They are decorative, so screen readers skip them.
         </p>
         <MarginNote>like this!</MarginNote>
       </div>

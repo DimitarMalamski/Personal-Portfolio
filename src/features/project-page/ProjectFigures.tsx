@@ -6,7 +6,13 @@ import type { Build } from "@/data/builds";
  * Predictor's three numbers.
  */
 
-function Caption({ number, children }: { number: number; children: React.ReactNode }) {
+function Caption({
+  number,
+  children,
+}: {
+  number: number;
+  children: React.ReactNode;
+}) {
   return (
     <figcaption className="mt-3 max-w-[38rem] text-[0.9375rem]">
       <span className="font-bold">Figure {number}.</span> {children}
@@ -17,9 +23,27 @@ function Caption({ number, children }: { number: number; children: React.ReactNo
 /** Unit, integration and end-to-end tests as the usual pyramid. */
 function TestPyramid({ number }: { number: number }) {
   const layers = [
-    { d: "M260 4 L335 70 L185 70 Z", label: "end-to-end", tool: "Playwright", y: 58, tx: 352 },
-    { d: "M173 76 L347 76 L420 140 L100 140 Z", label: "integration", tool: "Testcontainers", y: 115, tx: 420 },
-    { d: "M93 146 L427 146 L500 210 L20 210 Z", label: "unit", tool: "", y: 185, tx: 0 },
+    {
+      d: "M260 4 L335 70 L185 70 Z",
+      label: "end-to-end",
+      tool: "Playwright",
+      y: 58,
+      tx: 352,
+    },
+    {
+      d: "M173 76 L347 76 L420 140 L100 140 Z",
+      label: "integration",
+      tool: "Testcontainers",
+      y: 115,
+      tx: 420,
+    },
+    {
+      d: "M93 146 L427 146 L500 210 L20 210 Z",
+      label: "unit",
+      tool: "",
+      y: 185,
+      tx: 0,
+    },
   ];
   return (
     <figure>
@@ -32,8 +56,21 @@ function TestPyramid({ number }: { number: number }) {
       >
         {layers.map((l) => (
           <g key={l.label}>
-            <path d={l.d} pathLength={1} fill="none" stroke="var(--pen)" strokeWidth={1.6} strokeLinejoin="round" />
-            <text x={260} y={l.y} textAnchor="middle" fontSize={17} fill="var(--ink)">
+            <path
+              d={l.d}
+              pathLength={1}
+              fill="none"
+              stroke="var(--pen)"
+              strokeWidth={1.6}
+              strokeLinejoin="round"
+            />
+            <text
+              x={260}
+              y={l.y}
+              textAnchor="middle"
+              fontSize={17}
+              fill="var(--ink)"
+            >
               {l.label}
             </text>
             {l.tool && (

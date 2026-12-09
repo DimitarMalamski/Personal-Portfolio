@@ -16,7 +16,9 @@ export default function NameFit() {
         const letters = name.querySelector<HTMLElement>(".big-name-letters");
         const width = name.clientWidth;
         if (!letters || !width) return;
-        const k = parseFloat(getComputedStyle(name).getPropertyValue("--name-k"));
+        const k = parseFloat(
+          getComputedStyle(name).getPropertyValue("--name-k"),
+        );
         const ratio = letters.getBoundingClientRect().width / width;
         if (k && Math.abs(ratio - 1) > 0.002) {
           name.style.setProperty("--name-k", (k * ratio).toFixed(4));

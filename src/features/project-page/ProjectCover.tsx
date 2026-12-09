@@ -37,7 +37,9 @@ export default function ProjectCover({
 }) {
   const Title = example ? "p" : "h1";
   return (
-    <header className={`project-cover ${example ? "project-cover-example" : ""}`}>
+    <header
+      className={`project-cover ${example ? "project-cover-example" : ""}`}
+    >
       <Link
         href={backHref}
         className="cover-back self-start text-[0.9375rem] text-pen underline decoration-pen/40 underline-offset-4 hover:decoration-pen"

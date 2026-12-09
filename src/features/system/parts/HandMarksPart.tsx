@@ -7,8 +7,8 @@ export default function HandMarksPart() {
   return (
     <Part id="marks" number="N.4" title="Hand marks">
       <p>
-        Written inline in the content, at most one or two per
-        statement. Each draws itself once as it scrolls into view.
+        Written inline in the content, at most one or two per statement. Each
+        draws itself once as it scrolls into view.
       </p>
       <dl className="space-y-4">
         {MARKS.map((m) => (

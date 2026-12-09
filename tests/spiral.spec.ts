@@ -11,7 +11,9 @@ import { decimalYear, fontysTerms, termState } from "../src/data/profile";
 const sideways = () =>
   document.documentElement.scrollWidth - document.documentElement.clientWidth;
 
-test("the spiral has eight squares and marks the current semester", async ({ page }) => {
+test("the spiral has eight squares and marks the current semester", async ({
+  page,
+}) => {
   await page.goto("/");
   const figure = page.locator("#open-problems .golden-spiral");
   const squares = figure.locator(".gs-square");
@@ -19,20 +21,30 @@ test("the spiral has eight squares and marks the current semester", async ({ pag
 
   const today = decimalYear(new Date());
   for (const [i, t] of fontysTerms.entries()) {
-    await expect(squares.nth(i)).toHaveAttribute("data-state", termState(t, today));
+    await expect(squares.nth(i)).toHaveAttribute(
+      "data-state",
+      termState(t, today),
+    );
   }
   const current = fontysTerms.find((t) => termState(t, today) === "now");
   if (current) {
-    await expect(figure.locator('.gs-square[data-state="now"]')).toHaveAttribute(
+    await expect(
+      figure.locator('.gs-square[data-state="now"]'),
+    ).toHaveAttribute(
       "aria-label",
       new RegExp(`^Semester ${current.number}\\b.*Now\\.$`),
     );
   }
   // Undated semesters get no invented name or date.
-  await expect(squares.nth(7)).toHaveAttribute("aria-label", /^Semester 8\. Still to come\.$/);
+  await expect(squares.nth(7)).toHaveAttribute(
+    "aria-label",
+    /^Semester 8\. Still to come\.$/,
+  );
 });
 
-test("a square shows its semester on hover and keyboard focus", async ({ page }) => {
+test("a square shows its semester on hover and keyboard focus", async ({
+  page,
+}) => {
   await page.goto("/");
   const figure = page.locator("#open-problems .golden-spiral");
   const slip = figure.locator(".gs-slip");
@@ -53,7 +65,9 @@ test("a square shows its semester on hover and keyboard focus", async ({ page })
   await expect(slip).toBeHidden();
 });
 
-test("the note on what the curve is shows beside the figure", async ({ page }) => {
+test("the note on what the curve is shows beside the figure", async ({
+  page,
+}) => {
   await page.goto("/");
   const note = page.locator("#open-problems .gs-curve-note");
   await expect(note).toBeVisible();

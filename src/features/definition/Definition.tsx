@@ -62,7 +62,9 @@ export default function Definition() {
             <dl className="grid gap-x-5 gap-y-1 sm:grid-cols-[8rem_1fr] lg:grid-cols-1 xl:grid-cols-[8rem_1fr] 2xl:grid-cols-1">
               {now.map((item) => (
                 <div key={item.label} className="contents">
-                  <dt className="smallcaps mt-2 sm:mt-0 lg:mt-2 xl:mt-0 2xl:mt-2">{item.label}</dt>
+                  <dt className="smallcaps mt-2 sm:mt-0 lg:mt-2 xl:mt-0 2xl:mt-2">
+                    {item.label}
+                  </dt>
                   <dd>{item.text}</dd>
                 </div>
               ))}

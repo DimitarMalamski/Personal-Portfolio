@@ -70,10 +70,11 @@ export function normalise(points: Point[]): Point[] {
   const ys = points.map((p) => p[1]);
   const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
   const cy = (Math.min(...ys) + Math.max(...ys)) / 2;
-  const half = Math.max(
-    Math.max(...xs) - Math.min(...xs),
-    Math.max(...ys) - Math.min(...ys),
-  ) / 2 || 1;
+  const half =
+    Math.max(
+      Math.max(...xs) - Math.min(...xs),
+      Math.max(...ys) - Math.min(...ys),
+    ) / 2 || 1;
   return points.map(([x, y]) => [(x - cx) / half, (y - cy) / half]);
 }
 

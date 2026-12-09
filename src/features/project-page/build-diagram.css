@@ -42,7 +42,9 @@
 }
 
 .build-edge path {
-  transition: stroke 200ms ease, stroke-dashoffset 900ms ease 150ms;
+  transition:
+    stroke 200ms ease,
+    stroke-dashoffset 900ms ease 150ms;
 }
 
 .build-node[data-lit] :is(path, rect) {

@@ -87,7 +87,7 @@ type LabelProps = {
  * the red line; below that it runs inline at the start of the text. Only one
  * of the two is ever displayed, so screen readers hear it once.
  */
-export function StatementLabel({
+function StatementLabel({
   kind,
   number,
   name,
@@ -144,7 +144,11 @@ export function Statement({
 /** The end-of-proof square. */
 export function Qed() {
   return (
-    <span role="img" aria-label="end of proof" className="text-[0.8em] text-graphite">
+    <span
+      role="img"
+      aria-label="end of proof"
+      className="text-[0.8em] text-graphite"
+    >
       ∎
     </span>
   );

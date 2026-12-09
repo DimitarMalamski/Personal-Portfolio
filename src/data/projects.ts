@@ -12,13 +12,13 @@
  * school, never another project.
  */
 
-export type ProjectLink = {
+type ProjectLink = {
   label: "github" | "live";
   url: string;
   note?: string;
 };
 
-export type ChartSeries = {
+type ChartSeries = {
   name: string;
   values: number[];
 };

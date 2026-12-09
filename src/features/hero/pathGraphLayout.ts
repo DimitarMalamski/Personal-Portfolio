@@ -17,7 +17,7 @@ export type GraphEventInput = {
   noteText?: string;
 };
 
-export type Box = { x: number; y: number; w: number; h: number };
+type Box = { x: number; y: number; w: number; h: number };
 
 export type PlacedEvent<E extends GraphEventInput = GraphEventInput> = {
   event: E;
@@ -54,10 +54,10 @@ export type PathLayout<E extends GraphEventInput = GraphEventInput> = {
 };
 
 /** Type sizes in the figure's own units (about pixels at full size). */
-export const TITLE_SIZE = 15;
+const TITLE_SIZE = 15;
 export const NOTE_SIZE = 13;
-export const NUMBER_SIZE = 13;
-export const NOW_SIZE = 24;
+const NUMBER_SIZE = 13;
+const NOW_SIZE = 24;
 
 /** Rough advance widths of STIX Two Text, in em. */
 function charWidth(c: string) {
@@ -73,7 +73,7 @@ function charWidth(c: string) {
   return 0.55;
 }
 
-export function textWidth(text: string, size: number) {
+function textWidth(text: string, size: number) {
   let em = 0;
   for (const c of text) em += charWidth(c);
   return em * size * 1.05;
@@ -167,7 +167,10 @@ export function layoutPath<E extends GraphEventInput>({
     let total = 0;
     let at = 0;
     for (let i = 1; i < pts.length; i++) {
-      const seg = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+      const seg = Math.hypot(
+        pts[i][0] - pts[i - 1][0],
+        pts[i][1] - pts[i - 1][1],
+      );
       if (pts[i][0] <= upTo + 1e-6) at += seg;
       total += seg;
     }
@@ -182,7 +185,12 @@ export function layoutPath<E extends GraphEventInput>({
   for (const e of sorted) {
     const x = X(e.at);
     const y = Y(e.at);
-    taken.push({ x: x - dotR - 2, y: y - dotR - 2, w: 2 * dotR + 4, h: 2 * dotR + 4 });
+    taken.push({
+      x: x - dotR - 2,
+      y: y - dotR - 2,
+      w: 2 * dotR + 4,
+      h: 2 * dotR + 4,
+    });
   }
   const clearOfCurve = (bx: Box) =>
     !curve.some(([cx, cy]) => overlaps(bx, { x: cx, y: cy, w: 0, h: 0 }, 3));
@@ -228,14 +236,22 @@ export function layoutPath<E extends GraphEventInput>({
     let below = i % 2 === 1;
     const w = compact
       ? textWidth(String(i + 1), NUMBER_SIZE)
-      : Math.max(textWidth(e.title, TITLE_SIZE), textWidth(e.noteText ?? e.note, NOTE_SIZE));
+      : Math.max(
+          textWidth(e.title, TITLE_SIZE),
+          textWidth(e.noteText ?? e.note, NOTE_SIZE),
+        );
     const h = compact ? 11 : 33;
     const anchors: PlacedEvent["anchor"][] =
-      i === 0 ? ["start", "middle"] : i === sorted.length - 1 ? ["end", "middle"] : ["middle", "start", "end"];
+      i === 0
+        ? ["start", "middle"]
+        : i === sorted.length - 1
+          ? ["end", "middle"]
+          : ["middle", "start", "end"];
     const leads = compact ? [6, 14, 24, 34] : [16, 30, 46, 62, 78];
 
     const boxFor = (anchor: PlacedEvent["anchor"], lead: number): Box => {
-      const left = anchor === "start" ? x - 4 : anchor === "end" ? x + 4 - w : x - w / 2;
+      const left =
+        anchor === "start" ? x - 4 : anchor === "end" ? x + 4 - w : x - w / 2;
       const yTop = below ? y + lead + 2 : y - lead - 2 - h;
       return { x: left, y: yTop, w, h };
     };
@@ -264,9 +280,15 @@ export function layoutPath<E extends GraphEventInput>({
     taken.push(box);
     // The leader, so later labels keep clear of it.
     const leaderY = below ? box.y - 2 : box.y + box.h + 2;
-    taken.push({ x: x - 1, y: Math.min(y, leaderY), w: 2, h: Math.abs(leaderY - y) });
+    taken.push({
+      x: x - 1,
+      y: Math.min(y, leaderY),
+      w: 2,
+      h: Math.abs(leaderY - y),
+    });
 
-    const labelX = choice.anchor === "start" ? x - 4 : choice.anchor === "end" ? x + 4 : x;
+    const labelX =
+      choice.anchor === "start" ? x - 4 : choice.anchor === "end" ? x + 4 : x;
     // First baseline: the title's (or the number's) cap height below the top.
     const labelY = box.y + (compact ? 10 : 11);
     return {
@@ -298,7 +320,13 @@ export function layoutPath<E extends GraphEventInput>({
     ticks,
     solid: d(a, nowAt),
     future: d(nowAt, b),
-    now: { x: nx, y: ny, labelX: nowLabel[0], labelY: nowLabel[1], shown: nowShown },
+    now: {
+      x: nx,
+      y: ny,
+      labelX: nowLabel[0],
+      labelY: nowLabel[1],
+      shown: nowShown,
+    },
     events: placed,
   };
 }

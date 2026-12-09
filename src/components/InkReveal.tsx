@@ -27,14 +27,16 @@ export default function InkReveal() {
     );
 
     const watch = () => {
-      document.querySelectorAll("[data-ink]:not([data-ink-seen])").forEach((el) => {
-        el.setAttribute("data-ink-seen", "");
-        const box = el.getBoundingClientRect();
-        if (box.top > window.innerHeight || box.left > window.innerWidth) {
-          el.classList.add("ink-wait");
-          observer.observe(el);
-        }
-      });
+      document
+        .querySelectorAll("[data-ink]:not([data-ink-seen])")
+        .forEach((el) => {
+          el.setAttribute("data-ink-seen", "");
+          const box = el.getBoundingClientRect();
+          if (box.top > window.innerHeight || box.left > window.innerWidth) {
+            el.classList.add("ink-wait");
+            observer.observe(el);
+          }
+        });
     };
     watch();
 

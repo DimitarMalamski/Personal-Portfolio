@@ -25,7 +25,8 @@ import { projects } from "@/data/projects";
  */
 export default function OpenProblems() {
   const today = decimalYear(new Date());
-  const title = (slug: string) => projects.find((p) => p.slug === slug)?.title ?? slug;
+  const title = (slug: string) =>
+    projects.find((p) => p.slug === slug)?.title ?? slug;
   const squares: SpiralSquare[] = fontysTerms.map((t) => ({
     number: t.number,
     name: t.name,
@@ -52,7 +53,9 @@ export default function OpenProblems() {
                   {p.statement}
                 </Statement>
                 <p className="relative mt-1 max-w-[66ch] text-[0.9375rem] text-graphite">
-                  {conjecture && <MarginDoodle kind="curve" className="top-6" />}
+                  {conjecture && (
+                    <MarginDoodle kind="curve" className="top-6" />
+                  )}
                   <span className="smallcaps">Status</span> {p.status}
                 </p>
                 {conjecture && (

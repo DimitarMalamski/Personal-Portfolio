@@ -16,7 +16,12 @@ const hand = {
 function Venn() {
   return (
     <svg viewBox="0 0 160 124" width={160} height={124}>
-      <g fill="none" stroke="var(--pen)" strokeWidth={1.6} strokeLinecap="round">
+      <g
+        fill="none"
+        stroke="var(--pen)"
+        strokeWidth={1.6}
+        strokeLinecap="round"
+      >
         <path
           pathLength={1}
           d="M60 28 C 34 26, 22 52, 28 76 C 34 98, 66 104, 82 86 C 96 68, 90 32, 58 28"
@@ -25,7 +30,11 @@ function Venn() {
           pathLength={1}
           d="M100 30 C 74 24, 64 50, 70 74 C 76 98, 110 102, 126 84 C 142 64, 128 34, 98 30"
         />
-        <path pathLength={1} stroke="var(--margin)" d="M80 70 C 78 84, 80 96, 82 104" />
+        <path
+          pathLength={1}
+          stroke="var(--margin)"
+          d="M80 70 C 78 84, 80 96, 82 104"
+        />
       </g>
       <circle cx={80} cy={66} r={3.5} fill="var(--margin)" />
       <text x={20} y={20} fill="var(--pen)" style={hand}>
@@ -45,12 +54,25 @@ function Venn() {
 function Curve() {
   return (
     <svg viewBox="0 -14 160 136" width={160} height={136}>
-      <g fill="none" stroke="var(--graphite)" strokeWidth={1.3} strokeLinecap="round">
+      <g
+        fill="none"
+        stroke="var(--graphite)"
+        strokeWidth={1.3}
+        strokeLinecap="round"
+      >
         <path pathLength={1} d="M14 108 L 150 107" />
         <path pathLength={1} d="M14 108 L 15 8" />
       </g>
-      <g fill="none" stroke="var(--pen)" strokeWidth={1.8} strokeLinecap="round">
-        <path pathLength={1} d="M18 102 C 40 96, 58 84, 74 68 C 86 56, 94 48, 104 40" />
+      <g
+        fill="none"
+        stroke="var(--pen)"
+        strokeWidth={1.8}
+        strokeLinecap="round"
+      >
+        <path
+          pathLength={1}
+          d="M18 102 C 40 96, 58 84, 74 68 C 86 56, 94 48, 104 40"
+        />
         {/* The future, dashed by hand. */}
         <path pathLength={1} d="M110 36 L 116 32" />
         <path pathLength={1} d="M121 28 L 127 24" />

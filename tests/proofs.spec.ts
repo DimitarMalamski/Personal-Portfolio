@@ -18,7 +18,9 @@ for (const p of numberedProjects) {
     await expect(cover.locator("h1")).toHaveText(p.title);
     await expect(cover).toContainText(`${p.kind} ${p.number}`);
     await expect(cover).toContainText(p.theorem);
-    await expect(cover.getByRole("link", { name: "scroll to read" })).toHaveAttribute("href", "#proof");
+    await expect(
+      cover.getByRole("link", { name: "scroll to read" }),
+    ).toHaveAttribute("href", "#proof");
 
     // One step per proof line.
     const steps = page.locator("#proof .proof-step");
@@ -45,13 +47,17 @@ for (const p of numberedProjects) {
       els.forEach((d) => ((d as HTMLDetailsElement).open = true)),
     );
     const overflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      () =>
+        document.documentElement.scrollWidth -
+        document.documentElement.clientWidth,
     );
     expect(overflow, "page is wider than the screen").toBeLessThanOrEqual(0);
   });
 }
 
-test("a step opens and closes with the mouse and the keyboard", async ({ page }) => {
+test("a step opens and closes with the mouse and the keyboard", async ({
+  page,
+}) => {
   await page.goto("/proofs/careerpath");
   const step = page.locator("#proof details.step-details").nth(1);
   const summary = step.locator("summary");
@@ -78,7 +84,8 @@ test("open all steps, then close all steps", async ({ page }) => {
   for (const d of await details.all()) await expect(d).toHaveAttribute("open");
   const closeAll = page.getByRole("button", { name: "close all steps" });
   await closeAll.click();
-  for (const d of await details.all()) await expect(d).not.toHaveAttribute("open");
+  for (const d of await details.all())
+    await expect(d).not.toHaveAttribute("open");
   await expect(openAll).toBeVisible();
 });
 
@@ -89,7 +96,9 @@ test("a link to a figure in a closed step opens it", async ({ page }) => {
   await expect(page.locator("#figure-5")).toBeInViewport();
 });
 
-test("without JavaScript the cover shows and the steps still open", async ({ browser }) => {
+test("without JavaScript the cover shows and the steps still open", async ({
+  browser,
+}) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto("/proofs/careerpath");
