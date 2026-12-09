@@ -88,16 +88,17 @@ white.
 ## 3. Layout
 
 ```
- hero = title page (a centred column below lg; from lg on the content's
-        left edge and up to the right gutter)
-   D i m i t a r   M a l a m s k i      <- fills the column, on a red rule
-   ═══════════════════════════════════
-   I build software where art meets math.     [ View projects ] [ CV ]
+ hero = title page (a centred column below lg; from lg on, equal space
+        left and right)
+   D i m i t a r   M a l a m s k i      <- fills the column, on a red rule,
+   ═══════════════════════════════════     centred on the first screen
+   I build software where art meets math.
         ___----- - - -o                  <- Figure 0: the path as a graph,
    ___--   (events on the curve)            pinned and drawn with scroll
    2021  2022  …  2026  2027  2028
+   See the projects ↓    Open my CV ↗    <- big words, red line on hover
    ───────────────────────────────────────
-   Now          Studying        Contact
+   ● Now        ○ Next         ✎ Contact [1] [2] [3]   <- the figure's key
 
  body = notebook page (left-aligned, one column)
   §1 │ Definition 1.1. ...
@@ -287,17 +288,24 @@ The first screen, like a book's title page set very large:
   It suits text without descenders (the rule would cross them). The one
   exception to the type scale. `as="p"` and `k` make an example on
   `/system`.
-- **Under the name**, one row: the tagline (`profile.tagline`) in italics,
-  `--graphite`, 30px (23px on phones), and "View projects" and "CV" on the
-  right; on phones they stack.
+- **Under the name**, the tagline (`profile.tagline`) in italics,
+  `--graphite`, 30px (23px on phones). The name and the tagline alone fill
+  the first screen, centred.
 - **Figure 0**, the path graph (`PathGraph`, §5.5), the full column wide.
-- **The front matter** (`components/FrontMatter.tsx`), like a paper's
-  byline: a hairline `--rule`, then three labelled fields, Now, Studying and
-  Contact (`frontMatter` in `profile.ts`; Contact reuses the email, LinkedIn
-  and GitHub entries of §4). Labels are 15px small caps in `--graphite`,
-  text is 15px `--ink`, links `--pen`. Three columns from `sm` up; on
-  phones, one row per field with the label on the left. It prints; the
-  buttons do not.
+- **The two ways on** (`HeroLink` in `Hero.tsx`, `.hero-link`): "See the
+  projects ↓" and "Open my CV ↗" as big words (36px, 30px on phones), no
+  boxes, the arrow in `--margin`, a quiet italic note under each (§2
+  Theorems, PDF). On hover or focus a red pen line draws under them
+  (500ms; at once with reduced motion). They do not print.
+- **The front matter** (`components/FrontMatter.tsx`), set as the key of
+  Figure 0: a hairline `--rule`, then three labelled fields, each with its
+  mark from the graph: the red dot for Now, the open dot for Next, a pen
+  for Contact (`frontMatter` in `profile.ts`; Contact reuses the email,
+  LinkedIn and GitHub entries of §4). Labels are 15px small caps in
+  `--graphite`, text `--ink`. Contact links are numbered like a paper's
+  references, [1] [2] [3] in `--pen`, the links in ink with a thin `--pen`
+  line that draws under on hover (`.fm-link`). Three columns from `sm` up,
+  one under another on phones. It prints.
 
 The squared paper (`.graph-paper`) lies behind the whole hero and fades out
 towards its end; with `html[data-motion]` it first appears from the top

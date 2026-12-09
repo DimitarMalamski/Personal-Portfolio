@@ -149,3 +149,11 @@ Dimitar: "move the buttons … below the graph … so the name is in the
 center and it is cleaner". The first screen now holds only the name and
 the tagline, centred vertically, with equal space left and right. "View
 projects" and "CV", then the front matter, come after Figure 0.
+
+## Change (December 9, 2026): after the figure
+
+From the mockup `after-graph2.html` (buttons B, links C), Dimitar: "I
+think I like this one the most". After Figure 0: "See the projects ↓" and
+"Open my CV ↗" as big words with a red pen line that draws under on hover,
+then the front matter as the figure's key (red dot Now, open dot Next, pen
+Contact), with the contact links numbered [1] [2] [3].
