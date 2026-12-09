@@ -13,6 +13,8 @@ const CI = !!process.env.CI;
 
 export default defineConfig({
   testDir: "tests",
+  // tests/unit/ holds the Vitest unit tests (npm run test:unit).
+  testIgnore: "unit/**",
   fullyParallel: true,
   forbidOnly: CI,
   retries: CI ? 1 : 0,

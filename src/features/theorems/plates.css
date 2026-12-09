@@ -1,0 +1,132 @@
+/*
+ * A full-bleed figure inside the column (PlateStrip): it runs from window
+ * edge to window edge, and its content starts at the text column's left
+ * edge. Needs a size container around the section (PaperSection `bleed`).
+ */
+.bleed {
+  --bleed: calc(
+    1.5rem + max(0px, (100cqw - var(--col-max)) / 2) + var(--col-pad) +
+      var(--col-in)
+  );
+  width: calc(100cqw + 3rem);
+  margin-left: calc(-1 * var(--bleed));
+}
+
+.bleed-pad {
+  padding-left: var(--bleed);
+  padding-right: 1.5rem;
+}
+
+/*
+ * The plate strip (PlateStrip): scroll snap to plate starts lined up with
+ * the text column, a crosshair pointer, and no scrollbar (the ruler, the
+ * fades and the buttons show where you are).
+ */
+.plate-scroll {
+  scroll-snap-type: x proximity;
+  scroll-padding-left: var(--bleed);
+  scrollbar-width: none;
+  cursor: crosshair;
+}
+
+.plate-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.plate-scroll a {
+  cursor: crosshair;
+}
+
+/* The frame runs to the window edges: keep its focus ring inside. */
+.plate-scroll:focus-visible {
+  outline-offset: -3px;
+}
+
+.plate-scroll[data-free] {
+  scroll-snap-type: none;
+}
+
+.plate-scroll[data-dragging] {
+  user-select: none;
+}
+
+.plate-window {
+  width: 33%;
+}
+
+.plate-strip .scroll-controls {
+  padding-left: var(--bleed);
+  padding-right: 1.5rem;
+}
+
+/*
+ * A plate's screenshot, drawn in pen: greyscale, its darks turned --pen and
+ * its lights --paper (--shot-* swap the blends per mode). On touch screens
+ * a small inset in the top right corner; with a mouse it covers the drawing
+ * area on hover or focus, fading out above the title, and the rose fades.
+ */
+.plate-shot {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 5rem;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--pen) padding-box;
+  border: 1px solid var(--rule);
+  pointer-events: none;
+  print-color-adjust: exact;
+}
+
+.plate-shot img {
+  object-fit: cover;
+  object-position: top;
+  filter: var(--shot-filter);
+  mix-blend-mode: var(--shot-blend);
+}
+
+.plate-shot-dark img {
+  filter: var(--shot-filter) invert(1);
+}
+
+.plate-shot-veil {
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  mix-blend-mode: var(--shot-veil);
+}
+
+@media (hover: hover) {
+  .plate-shot {
+    top: 0;
+    left: 0;
+    right: 0;
+    width: auto;
+    height: 64%;
+    aspect-ratio: auto;
+    border: 0;
+    opacity: 0;
+    mask-image: linear-gradient(var(--ink) 70%, transparent);
+    transition: opacity 250ms ease-out;
+  }
+
+  .plate:is(:hover, :focus-visible) .plate-shot {
+    opacity: 1;
+  }
+
+  .plate[data-shot] .plate-rose {
+    transition: opacity 250ms ease-out;
+  }
+
+  .plate[data-shot]:is(:hover, :focus-visible) .plate-rose {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plate-shot,
+  .plate[data-shot] .plate-rose {
+    transition: none !important;
+  }
+}

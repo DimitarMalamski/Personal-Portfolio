@@ -1,0 +1,31 @@
+/*
+ * Cross-reference preview (CitePreview): the cited statement on a small
+ * paper slip under the link. The transparent top padding lets the pointer
+ * move onto the slip without closing it.
+ */
+.cite-slip {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  z-index: 30;
+  width: max-content;
+  max-width: min(22rem, calc(100vw - 3rem));
+  padding-top: 0.375rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  text-align: left;
+  white-space: normal;
+}
+
+.cite-slip[hidden] {
+  display: none;
+}
+
+.cite-slip-paper {
+  display: block;
+  padding: 0.5rem 0.75rem 0.625rem;
+  background: var(--paper);
+  /* A pencil hairline, no shadow: it would glow on the blackboard. */
+  border: 1px solid var(--graphite);
+  border-radius: 2px;
+}

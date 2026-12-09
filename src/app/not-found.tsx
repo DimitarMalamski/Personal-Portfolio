@@ -48,13 +48,34 @@ export default function NotFound() {
           stroke="var(--rule)"
           strokeDasharray="4 4"
         />
-        <text x="200" y="180" textAnchor="middle" fontSize="13" fill="var(--graphite)" fontStyle="italic">
+        <text
+          x="200"
+          y="180"
+          textAnchor="middle"
+          fontSize="13"
+          fill="var(--graphite)"
+          fontStyle="italic"
+        >
           a
         </text>
         <path d={left} fill="none" stroke="var(--pen)" strokeWidth="2.5" />
         <path d={right} fill="none" stroke="var(--pen)" strokeWidth="2.5" />
-        <circle cx="200" cy="70" r="5" fill="var(--paper)" stroke="var(--pen)" strokeWidth="2" />
-        <circle cx="200" cy="150" r="5" fill="var(--paper)" stroke="var(--pen)" strokeWidth="2" />
+        <circle
+          cx="200"
+          cy="70"
+          r="5"
+          fill="var(--paper)"
+          stroke="var(--pen)"
+          strokeWidth="2"
+        />
+        <circle
+          cx="200"
+          cy="150"
+          r="5"
+          fill="var(--paper)"
+          stroke="var(--pen)"
+          strokeWidth="2"
+        />
       </svg>
 
       <h1 className="text-2xl italic text-ink">This limit does not exist.</h1>

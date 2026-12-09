@@ -5,7 +5,7 @@ export default function Footer() {
   return (
     <footer className="px-6">
       <NotebookColumn className="pb-12">
-        <div className="flex max-w-[38rem] items-end justify-between gap-6 border-t border-rule pt-6 text-[0.9375rem] text-graphite">
+        <div className="border-t border-rule pt-6 text-[0.9375rem] text-graphite">
           <p>
             © {new Date().getFullYear()} {profile.name}. No trackers.{" "}
             <a
@@ -16,9 +16,6 @@ export default function Footer() {
             </a>
             .
           </p>
-          <span className="text-3xl leading-none text-ink" aria-hidden>
-            ∎
-          </span>
         </div>
       </NotebookColumn>
     </footer>

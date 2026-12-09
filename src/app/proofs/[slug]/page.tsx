@@ -1,105 +1,320 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import BuildDiagram from "@/features/project-page/BuildDiagram";
 import Footer from "@/components/Footer";
+import InkShot from "@/features/project-page/InkShot";
+import MarginNote from "@/components/MarginNote";
 import { NotebookColumn } from "@/components/Paper";
 import { plainText } from "@/components/Marked";
-import { CameFrom, LeadsTo, ProofBody } from "@/components/Proof";
-import { numberedProjects } from "@/data/projects";
+import ProjectCover from "@/features/project-page/ProjectCover";
+import ProjectFigure from "@/features/project-page/ProjectFigures";
+import { CameFrom, LeadsTo, ProjectLinks } from "@/components/Proof";
+import ProofChart from "@/features/project-page/ProofChart";
+import ProofSteps, { type ProofStep } from "@/features/project-page/ProofSteps";
+import { builds, type Build, type Diagram } from "@/data/builds";
+import { axioms, fontysSemesters, otherWork } from "@/data/profile";
+import { plateOrder, type NumberedProject } from "@/data/projects";
 
 /*
- * The appendix: one page per theorem with its full proof. §2 on the home
- * page states each theorem and links here. Lemmas stay in §2.
+ * A project's own page (spec 0005): a cover (the project's rose drawing
+ * itself, then its label, title and theorem), the rest of the title block,
+ * then the proof as numbered steps, each with its evidence (screenshots,
+ * how it is built, charts and figures; see `step` in builds.ts) one click
+ * away, then its links and the previous and next project in plate order.
+ * The plates in §2 on the home page link here.
  */
 
-const theorems = numberedProjects.filter((p) => p.kind === "Theorem");
+const projects = plateOrder;
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return theorems.map((p) => ({ slug: p.slug }));
+  return projects.map((p) => ({ slug: p.slug }));
 }
 
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const p = theorems.find((t) => t.slug === slug);
+  const p = projects.find((t) => t.slug === slug);
   if (!p) return {};
   return {
-    title: `Theorem ${p.number}: ${p.title}`,
+    title: `${p.kind} ${p.number}: ${p.title}`,
     description: plainText(p.summary),
   };
 }
 
-export default async function ProofPage({ params }: Props) {
+/** Where the project came from: "Fontys, semester 3 (Full-Stack)". */
+function origin(p: NumberedProject) {
+  const semester = fontysSemesters.find((s) => s.projects.includes(p.slug));
+  if (semester) return `Fontys, semester ${semester.number} (${semester.name})`;
+  const other = otherWork.find((o) => o.projects.includes(p.slug));
+  if (other) return other.name;
+  return axioms.find((a) => p.uses.includes(a.id))?.label ?? "";
+}
+
+const shotSizes = "(min-width: 1024px) calc(100vw - 16rem), 100vw";
+
+const captionClass = "relative mt-3 max-w-[38rem] text-[0.9375rem]";
+
+/** "Figure n." */
+function FigureLabel({ n }: { n: number }) {
+  return <span className="font-bold">Figure {n}.</span>;
+}
+
+/** On a small screen a diagram scrolls sideways. */
+const scrollsSideways = (
+  <span className="lg:hidden"> On a small screen it scrolls sideways.</span>
+);
+
+/** A build or pipeline diagram with its caption. */
+function DiagramFigure({
+  diagram,
+  n,
+  title,
+  pipeline = false,
+}: {
+  diagram: Diagram;
+  n: number;
+  title: string;
+  pipeline?: boolean;
+}) {
+  return (
+    <figure id={`figure-${n}`} className="max-w-[75rem] scroll-mt-20">
+      <BuildDiagram
+        diagram={diagram}
+        title={title}
+        label={pipeline ? `${title}’s CI pipeline` : undefined}
+      />
+      <figcaption className={captionClass}>
+        <FigureLabel n={n} />{" "}
+        {pipeline ? (
+          <>
+            {diagram.caption}
+            <span className="text-graphite">{scrollsSideways}</span>
+          </>
+        ) : (
+          <>
+            How it is built. {diagram.caption}{" "}
+            <span className="text-graphite">
+              Point at or tap a part to light up what it connects to.
+              {scrollsSideways}
+            </span>
+            <MarginNote arrow="up-left" className="-top-2">
+              <span className="block whitespace-nowrap">point at a part</span>
+              <span className="block whitespace-nowrap">
+                to see what it talks to
+              </span>
+            </MarginNote>
+          </>
+        )}
+      </figcaption>
+    </figure>
+  );
+}
+
+/**
+ * Each proof step's evidence, in reading order: within a step the
+ * screenshots, the diagram, the pipeline, the chart, then any figure of
+ * its own. Figures are numbered in that order, closed steps included.
+ */
+function evidence(p: NumberedProject, build: Build): ProofStep[] {
+  const [lead, ...gallery] = build.shots ?? [];
+  const steps = p.proof.length;
+  const check = (what: string, step: number | undefined) => {
+    if (step === undefined || step < 1 || step > steps) {
+      throw new Error(
+        `${p.slug}: the ${what} needs a proof step from 1 to ${steps}`,
+      );
+    }
+    return step;
+  };
+  const shotsStep = lead ? check("screenshots", build.shotsStep) : 0;
+  const diagramStep = build.diagram ? check("diagram", build.diagram.step) : 0;
+  const pipelineStep = build.pipeline
+    ? check("pipeline", build.pipeline.step)
+    : 0;
+  const chartStep = p.chart ? check("chart", p.chart.step) : 0;
+  const extraStep = build.extra ? check("extra figure", build.extra.step) : 0;
+
+  let n = 0;
+  return p.proof.map((text, i) => {
+    const step = i + 1;
+    const figures: React.ReactNode[] = [];
+
+    if (lead && shotsStep === step) {
+      const leadNumber = ++n;
+      figures.push(
+        <figure
+          key="lead"
+          id={`figure-${leadNumber}`}
+          className={`scroll-mt-20 ${lead.height / lead.width > 0.6 ? "max-w-[48rem]" : "max-w-[75rem]"}`}
+        >
+          <InkShot
+            shot={lead}
+            alt={`Screenshot of ${lead.page} in ${p.title}`}
+            sizes={shotSizes}
+            tag
+          />
+          <figcaption className={captionClass}>
+            <FigureLabel n={leadNumber} /> {build.leadCaption}
+          </figcaption>
+        </figure>,
+      );
+      if (gallery.length > 0) {
+        const galleryNumber = ++n;
+        figures.push(
+          <figure
+            key="gallery"
+            id={`figure-${galleryNumber}`}
+            className="max-w-[75rem] scroll-mt-20"
+          >
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {gallery.map((s) => (
+                <InkShot
+                  key={s.src}
+                  shot={s}
+                  alt={`Screenshot of ${s.page} in ${p.title}`}
+                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                />
+              ))}
+            </div>
+            <figcaption className={captionClass}>
+              <FigureLabel n={galleryNumber} /> {build.galleryCaption}{" "}
+              <span className="text-graphite">Point at one for colour.</span>
+            </figcaption>
+          </figure>,
+        );
+      }
+    }
+
+    if (build.diagram && diagramStep === step) {
+      figures.push(
+        <DiagramFigure
+          key="diagram"
+          diagram={build.diagram}
+          n={++n}
+          title={p.title}
+        />,
+      );
+    }
+
+    if (build.pipeline && pipelineStep === step) {
+      figures.push(
+        <DiagramFigure
+          key="pipeline"
+          diagram={build.pipeline}
+          n={++n}
+          title={p.title}
+          pipeline
+        />,
+      );
+    }
+
+    if (p.chart && chartStep === step) {
+      const chartNumber = ++n;
+      figures.push(
+        <div
+          key="chart"
+          id={`figure-${chartNumber}`}
+          className="max-w-[38rem] scroll-mt-20 [&>figure]:my-0"
+        >
+          <ProofChart chart={p.chart} number={String(chartNumber)} />
+        </div>,
+      );
+    }
+
+    if (build.extra && extraStep === step) {
+      const extraNumber = ++n;
+      figures.push(
+        <div key="extra" id={`figure-${extraNumber}`} className="scroll-mt-20">
+          <ProjectFigure kind={build.extra.kind} number={extraNumber} />
+        </div>,
+      );
+    }
+
+    return { text, evidence: figures.length ? figures : undefined };
+  });
+}
+
+export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
-  const index = theorems.findIndex((t) => t.slug === slug);
+  const index = projects.findIndex((t) => t.slug === slug);
   if (index < 0) notFound();
-  const p = theorems[index];
-  const prev = theorems[index - 1];
-  const next = theorems[index + 1];
+  const p = projects[index];
+  const prev = projects[index - 1];
+  const next = projects[index + 1];
+  const build = builds[p.slug] ?? {};
+
+  // The origin, unless the category already names it.
+  const from = origin(p);
+  const meta = [
+    p.category,
+    from && !p.category.includes(from.split(",")[0]) ? from : "",
+    p.period,
+    p.stack,
+  ].filter(Boolean);
 
   return (
     <>
       <main id="main" tabIndex={-1} className="px-6 outline-none">
         <article aria-labelledby="proof-title">
-          <NotebookColumn className="pb-16 pt-28 sm:pb-24">
-            <p className="text-[0.9375rem] text-graphite">
-              Appendix to{" "}
-              <Link
-                href="/#projects"
-                className="underline decoration-rule underline-offset-4 hover:text-ink hover:decoration-ink"
+          <NotebookColumn className="pb-16 sm:pb-24">
+            <ProjectCover
+              slug={p.slug}
+              label={`${p.kind} ${p.number}`}
+              title={p.title}
+              theorem={p.theorem}
+              titleId="proof-title"
+            />
+
+            {/* The rest of the title block; the cover already names it. */}
+            <div className="relative mt-8 max-w-[56rem]">
+              <p
+                aria-hidden
+                className="absolute right-full top-0 mr-12 hidden w-[6.5rem] text-right text-[0.9375rem] text-graphite lg:block"
               >
-                §2 Theorems
-              </Link>
-            </p>
-
-            <h1
-              id="proof-title"
-              className="relative mt-6 text-[1.875rem] leading-tight sm:text-[2.875rem]"
-            >
-              {/* On wide screens the theorem number hangs in the margin. */}
-              <span className="block text-[1.1875rem] text-graphite lg:absolute lg:right-full lg:top-3 lg:mr-14 lg:w-40 lg:text-right">
-                Theorem {p.number}
-              </span>
-              {p.title}
-            </h1>
-            <p className="mt-4 max-w-[38rem] text-[1.375rem] italic leading-snug">
-              {p.theorem}
-            </p>
-
-            <div className="mt-4 max-w-[38rem]">
+                {p.kind} {p.number}
+              </p>
               <p className="text-[0.9375rem] text-graphite">
-                {p.category}, {p.period}.
+                {meta.join(". ")}.
               </p>
               <CameFrom uses={p.uses} />
               <LeadsTo slug={p.slug} />
             </div>
 
-            <div className="mt-6 max-w-[38rem]">
-              <ProofBody project={p} />
+            <div className="mt-12">
+              <ProofSteps steps={evidence(p, build)} tech={p.tech} />
             </div>
 
+            <div className="mt-12 max-w-[38rem]">
+              <ProjectLinks project={p} />
+            </div>
             <nav
-              aria-label="Other proofs"
-              className="mt-12 flex max-w-[38rem] flex-col gap-3 border-t border-rule pt-6 text-[0.9375rem] sm:flex-row sm:justify-between"
+              aria-label="Other projects"
+              className="mt-8 flex flex-col gap-4 border-t border-rule pt-6 text-[0.9375rem] sm:flex-row sm:justify-between"
             >
               {prev ? (
                 <Link href={`/proofs/${prev.slug}`} className="group">
-                  <span className="block text-graphite">Previous</span>
+                  <span className="block text-graphite">
+                    ← Previous project
+                  </span>
                   <span className="underline decoration-rule underline-offset-4 group-hover:decoration-ink">
-                    Theorem {prev.number}, {prev.title}
+                    {prev.kind} {prev.number}, {prev.title}
                   </span>
                 </Link>
               ) : (
                 <span />
               )}
               {next && (
-                <Link href={`/proofs/${next.slug}`} className="group sm:text-right">
-                  <span className="block text-graphite">Next</span>
+                <Link
+                  href={`/proofs/${next.slug}`}
+                  className="group sm:text-right"
+                >
+                  <span className="block text-graphite">Next project →</span>
                   <span className="underline decoration-rule underline-offset-4 group-hover:decoration-ink">
-                    Theorem {next.number}, {next.title}
+                    {next.kind} {next.number}, {next.title}
                   </span>
                 </Link>
               )}

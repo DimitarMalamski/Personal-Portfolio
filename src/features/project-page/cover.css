@@ -1,0 +1,100 @@
+/*
+ * The cover of a project page (ProjectCover, spec 0005): about one window
+ * tall below the navbar (4rem), its content centred. With html[data-motion]
+ * the rose draws itself (900ms), then the label, title and theorem fade in
+ * as it nears its end, and the cue bobs. Without it (reduced motion, no
+ * JavaScript) everything simply shows.
+ */
+.project-cover {
+  display: flex;
+  min-height: 80svh;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 6rem;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .project-cover {
+    min-height: 100svh;
+  }
+}
+
+/* The example on /system: as tall as its content. */
+.project-cover.project-cover-example {
+  min-height: auto;
+  padding-top: 0;
+}
+
+.cover-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-block: 2rem 1.5rem;
+}
+
+.cover-rose {
+  display: block;
+  width: 220px;
+  height: 220px;
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .cover-rose {
+    width: 320px;
+    height: 320px;
+  }
+}
+
+.cover-rose path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.cover-cue {
+  display: inline-block;
+  padding-block: 0.5rem 1.5rem;
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 4px;
+}
+
+.cover-cue:hover {
+  color: var(--ink);
+  text-decoration-color: var(--ink);
+}
+
+html[data-motion] .cover-rose path {
+  animation: cover-draw 900ms ease both;
+}
+
+html[data-motion] :is(.cover-text, .cover-cue) {
+  animation: cover-fade 500ms ease 650ms both;
+}
+
+html[data-motion] .cover-cue {
+  animation:
+    cover-fade 500ms ease 650ms both,
+    cover-bob 1.6s ease-in-out 1.2s infinite;
+}
+
+@keyframes cover-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes cover-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes cover-bob {
+  50% {
+    transform: translateY(6px);
+  }
+}

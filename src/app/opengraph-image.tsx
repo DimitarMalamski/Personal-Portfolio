@@ -70,59 +70,57 @@ export default async function OpenGraphImage() {
   const fonts = await loadFonts(text);
 
   return new ImageResponse(
-    (
+    <div
+      style={{
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        background: PAPER,
+        fontFamily: fonts.length ? "STIX" : undefined,
+      }}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element -- rendered to PNG by next/og */}
+      <img
+        src={`data:image/svg+xml;base64,${Buffer.from(drawing).toString("base64")}`}
+        width={560}
+        height={630}
+        alt=""
+        style={{ objectFit: "cover" }}
+      />
+      <div
+        style={{ width: 3, height: "100%", background: MARGIN, opacity: 0.55 }}
+      />
       <div
         style={{
-          width: "100%",
-          height: "100%",
           display: "flex",
-          background: PAPER,
-          fontFamily: fonts.length ? "STIX" : undefined,
+          flexDirection: "column",
+          justifyContent: "center",
+          padding: "0 64px",
+          flex: 1,
         }}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element -- rendered to PNG by next/og */}
-        <img
-          src={`data:image/svg+xml;base64,${Buffer.from(drawing).toString("base64")}`}
-          width={560}
-          height={630}
-          alt=""
-          style={{ objectFit: "cover" }}
-        />
-        <div
-          style={{ width: 3, height: "100%", background: MARGIN, opacity: 0.55 }}
-        />
+        <div style={{ fontSize: 76, color: INK, lineHeight: 1.05 }}>
+          {profile.name}
+        </div>
         <div
           style={{
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "center",
-            padding: "0 64px",
-            flex: 1,
+            marginTop: 28,
+            fontSize: 38,
+            fontStyle: "italic",
+            color: INK,
+            lineHeight: 1.25,
           }}
         >
-          <div style={{ fontSize: 76, color: INK, lineHeight: 1.05 }}>
-            {profile.name}
-          </div>
-          <div
-            style={{
-              marginTop: 28,
-              fontSize: 38,
-              fontStyle: "italic",
-              color: INK,
-              lineHeight: 1.25,
-            }}
-          >
-            {profile.tagline}
-          </div>
-          <div style={{ marginTop: 24, fontSize: 28, color: GRAPHITE }}>
-            {profile.role}
-          </div>
-          <div style={{ marginTop: 56, fontSize: 26, color: PEN }}>
-            dimitarmalamski.com
-          </div>
+          {profile.tagline}
+        </div>
+        <div style={{ marginTop: 24, fontSize: 28, color: GRAPHITE }}>
+          {profile.role}
+        </div>
+        <div style={{ marginTop: 56, fontSize: 26, color: PEN }}>
+          dimitarmalamski.com
         </div>
       </div>
-    ),
+    </div>,
     { ...size, fonts },
   );
 }

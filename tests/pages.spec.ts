@@ -22,7 +22,9 @@ for (const route of ROUTES) {
     await expect(page.locator("h1").first()).toBeVisible();
 
     const overflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      () =>
+        document.documentElement.scrollWidth -
+        document.documentElement.clientWidth,
     );
     expect(overflow, "page is wider than the screen").toBeLessThanOrEqual(0);
     expect(errors).toEqual([]);
@@ -44,12 +46,23 @@ test.describe("content never waits", () => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
     await expect(page.locator("h1").first()).toBeVisible({ timeout: 1000 });
-    await expect(page.locator("html")).not.toHaveAttribute("data-intro", "play");
+    await expect(page.locator("html")).not.toHaveAttribute("data-motion", "on");
+    // The name's letters are in place, not rising.
+    const moving = await page
+      .locator(".big-name-letter")
+      .evaluateAll(
+        (els) =>
+          els.filter((e) => getComputedStyle(e).animationName !== "none")
+            .length,
+      );
+    expect(moving).toBe(0);
   });
 });
 
 for (const theme of THEMES) {
-  test(`/system shows no colour below AA in ${theme} mode`, async ({ page }) => {
+  test(`/system shows no colour below AA in ${theme} mode`, async ({
+    page,
+  }) => {
     await page.emulateMedia({ colorScheme: theme });
     await page.goto("/system");
     const table = page.locator("#colour table");

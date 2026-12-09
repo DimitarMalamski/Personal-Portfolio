@@ -12,15 +12,13 @@ export default function AppleIcon() {
       stroke-width="12" stroke-linejoin="round"/>
   </svg>`;
   return new ImageResponse(
-    (
-      // eslint-disable-next-line @next/next/no-img-element -- rendered to PNG by next/og
-      <img
-        src={`data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`}
-        width={180}
-        height={180}
-        alt=""
-      />
-    ),
+    // eslint-disable-next-line @next/next/no-img-element -- rendered to PNG by next/og
+    <img
+      src={`data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`}
+      width={180}
+      height={180}
+      alt=""
+    />,
     size,
   );
 }

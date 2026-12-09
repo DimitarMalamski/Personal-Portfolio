@@ -64,8 +64,7 @@ export const axioms = [
     start: 2021,
     // First diploma April 2024; after a break, the second in October 2026.
     period: "2021 – 2024, then 2026",
-    detail:
-      "Started alongside high school in 2021. Excellent 6.00 / 6.00.",
+    detail: "Started alongside high school in 2021. Excellent 6.00 / 6.00.",
   },
   {
     id: "fontys",
@@ -119,6 +118,54 @@ export const fontysSemesters = [
     projects: ["keenfinity"],
   },
 ];
+
+export type FontysTerm = {
+  number: number;
+  name?: string;
+  dates?: string;
+  /** Decimal years; none when FACTS.md has no dates for it yet. */
+  from?: number;
+  to?: number;
+  projects: string[];
+};
+
+/**
+ * All eight semesters of the bachelor (September 2024 to June 2028), for
+ * §3's golden spiral: semester 1 (no projects), the ones above, and 6, 7
+ * and 8, which have no names or dates in FACTS.md yet, so they get none.
+ */
+export const fontysTerms: FontysTerm[] = [
+  {
+    number: 1,
+    dates: "Sep 2024 – Feb 2025",
+    from: 2024.667,
+    to: 2025.083,
+    projects: [],
+  },
+  ...fontysSemesters,
+  { number: 6, projects: [] },
+  { number: 7, projects: [] },
+  { number: 8, projects: [] },
+];
+
+export type TermState = "done" | "now" | "later";
+
+/** A date as a decimal year (1 September 2026 is about 2026.667). */
+export function decimalYear(d: Date) {
+  return d.getFullYear() + (d.getMonth() + (d.getDate() - 1) / 31) / 12;
+}
+
+/**
+ * Done once its end has passed, now while today falls in it, otherwise
+ * still to come. A semester without dates stays "still to come" until its
+ * dates are added.
+ */
+export function termState(t: FontysTerm, today: number): TermState {
+  if (t.to === undefined || t.from === undefined) return "later";
+  if (today >= t.to) return "done";
+  if (today >= t.from) return "now";
+  return "later";
+}
 
 /** Work that is neither SoftUni nor Fontys, labelled on its own in §2. */
 export const otherWork = [{ name: "Volunteer work", projects: ["nanko"] }];
@@ -191,7 +238,7 @@ export const skills = {
 
 export const personal = ["Gym (mornings)", "Fashion", "Mathematics", "Music"];
 
-/** §4, written like bibliography entries. */
+/** §4: one row each, in this order ([1]–[4]). */
 export const references = [
   {
     label: "GitHub",
@@ -208,6 +255,8 @@ export const references = [
   {
     label: "Email",
     title: "Email",
+    /** Said instead of the label on its row: it is the quickest way. */
+    note: "the fastest way",
     text: "mitemalamata@gmail.com",
     href: "mailto:mitemalamata@gmail.com",
   },

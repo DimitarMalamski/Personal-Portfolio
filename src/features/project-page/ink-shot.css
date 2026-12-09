@@ -1,0 +1,174 @@
+/*
+ * A screenshot in pen ink (InkShot), like a plate's: in its real colours
+ * on hover or keyboard focus; a click opens it large in .ink-shot-dialog.
+ * Printing shows the real colours.
+ */
+.ink-shot {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--pen) padding-box;
+  border: 1px solid var(--rule);
+  cursor: zoom-in;
+  print-color-adjust: exact;
+}
+
+/* Waiting for the picture (InkShot sets it): paper, not a block of ink. */
+.ink-shot[data-waiting] {
+  background: var(--paper) padding-box;
+}
+
+.ink-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: var(--shot-filter);
+  mix-blend-mode: var(--shot-blend);
+  transition: filter 250ms ease-out;
+}
+
+.ink-shot-dark img {
+  filter: var(--shot-filter) invert(1);
+}
+
+.ink-shot-veil {
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  mix-blend-mode: var(--shot-veil);
+  pointer-events: none;
+  transition: opacity 250ms ease-out;
+}
+
+.ink-shot-tag {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.25rem;
+  padding: 0 0.4rem;
+  background: var(--paper);
+  color: var(--pen);
+  font-size: 1.4375rem;
+  line-height: 1.3;
+  pointer-events: none;
+  transition: opacity 250ms ease-out;
+}
+
+.ink-shot-tag .tap {
+  display: none;
+}
+
+@media (hover: none) {
+  .ink-shot-tag .hover {
+    display: none;
+  }
+
+  .ink-shot-tag .tap {
+    display: inline;
+  }
+}
+
+.ink-shot:focus-visible {
+  background: transparent;
+}
+
+.ink-shot:focus-visible img {
+  filter: none;
+  mix-blend-mode: normal;
+}
+
+.ink-shot:focus-visible :is(.ink-shot-veil, .ink-shot-tag) {
+  opacity: 0;
+}
+
+@media (hover: hover) {
+  .ink-shot:hover {
+    background: transparent;
+  }
+
+  .ink-shot:hover img {
+    filter: none;
+    mix-blend-mode: normal;
+  }
+
+  .ink-shot:hover :is(.ink-shot-veil, .ink-shot-tag) {
+    opacity: 0;
+  }
+}
+
+/* The screenshot opened large: real colours on paper, over a dim page. */
+.ink-shot-dialog {
+  position: fixed;
+  inset: 0;
+  width: fit-content;
+  height: fit-content;
+  max-width: min(92vw, 100rem);
+  max-height: 92vh;
+  margin: auto;
+  padding: 0.75rem;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  overflow: auto;
+  cursor: zoom-out;
+}
+
+.ink-shot-dialog::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+
+.ink-shot-dialog img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(92vh - 4.5rem);
+}
+
+.ink-shot-dialog form {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.5rem;
+}
+
+.ink-shot-close {
+  color: var(--pen);
+  font-size: 0.9375rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ink-shot img,
+  .ink-shot-veil,
+  .ink-shot-tag {
+    transition: none !important;
+  }
+}
+
+@media print {
+  .ink-shot {
+    background: transparent;
+  }
+
+  .ink-shot img {
+    filter: none !important;
+    mix-blend-mode: normal !important;
+  }
+
+  .ink-shot-veil,
+  .ink-shot-tag,
+  .build-scroll + .margin-note {
+    display: none !important;
+  }
+
+  .build-scroll {
+    overflow: visible !important;
+  }
+
+  .build-diagram {
+    min-width: 0 !important;
+  }
+}

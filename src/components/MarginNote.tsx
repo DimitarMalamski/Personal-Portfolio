@@ -9,9 +9,12 @@
  * figure that scrolls, so the note moves with what it points at).
  */
 
-type Arrow = "left" | "down-left";
+type Arrow = "left" | "down-left" | "up-left";
 
-const arrows: Record<Arrow, { w: number; h: number; body: string; head: string }> = {
+const arrows: Record<
+  Arrow,
+  { w: number; h: number; body: string; head: string }
+> = {
   // Points back at the text to its left.
   left: {
     w: 58,
@@ -25,6 +28,13 @@ const arrows: Record<Arrow, { w: number; h: number; body: string; head: string }
     h: 48,
     body: "M48 3 C 54 22, 40 38, 9 42",
     head: "M17 36 L9 42 L17 47",
+  },
+  // Points up and left, at something above the note.
+  "up-left": {
+    w: 60,
+    h: 48,
+    body: "M48 45 C 54 26, 40 10, 9 6",
+    head: "M17 12 L9 6 L17 1",
   },
 };
 
@@ -71,11 +81,9 @@ export default function MarginNote({
       style={style}
       className={`margin-note ink-draw pointer-events-none absolute hidden w-44 ${
         free ? "md:flex" : "left-[calc(100%+1.25rem)] xl:flex"
-      } ${
-        arrow === "left" ? "items-start gap-1" : "flex-col"
-      } ${className}`}
+      } ${arrow === "left" ? "items-start gap-1" : "flex-col"} ${className}`}
     >
-      {arrow === "left" && svg}
+      {arrow !== "down-left" && svg}
       <span className="note-text block">{children}</span>
       {arrow === "down-left" && svg}
     </span>

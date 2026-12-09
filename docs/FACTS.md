@@ -26,6 +26,7 @@ for Dimitar to approve).
 | Mathematics high school "Academic Sergey Pavlovich Korolyov", Blagoevgrad, 2019–2024 | confirmed |
 | High school diploma grade: 5.96 / 6.00 (confirmed by Dimitar, December 2026) | confirmed |
 | SoftUni (Software University, private programming academy in Sofia): started 2021, alongside high school | confirmed |
+| He first learned to code in high school; SoftUni (from 2021) was programming at a more advanced level. So SoftUni is not "his first line of code". (Confirmed by Dimitar, December 2026.) | confirmed |
 | SoftUni diploma "Software Engineer with C#", April 2024, Excellent (6.00/6.00). His first diploma. | confirmed |
 | SoftUni diploma "C# Full-Stack Developer", October 2026, Excellent (6.00/6.00) | confirmed |
 | SoftUni is finished. After the first diploma (April 2024) he took about a two-year break; an extra course in summer 2026, after his second year at Fontys, completed the second diploma (October 2026). On the site: "2021 – 2024, then 2026". | confirmed |
@@ -42,6 +43,11 @@ for Dimitar to approve).
 | 3, Full-Stack | Sep 2025 – Feb 2026 | CareerPath, SOFFT Dashboard |
 | 4, Machine Learning | Feb – Jun 2026 | Student Dropout Predictor, Runway AI Stylist |
 | 5, Internship | Sep 2026 – Feb 2027 | Keenfinity |
+
+The bachelor has eight semesters, two a year from September 2024 to June
+2028 *(confirmed by Dimitar, December 8, 2026; used by §3's figure, spec
+0006)*. Semesters 6, 7 and 8 have no names or dates here yet, so the site
+gives them none.
 
 ### Where each project came from (confirmed by Dimitar, December 2026)
 
@@ -64,6 +70,16 @@ for Dimitar to approve).
 
 ## Work and projects
 
+The "Build" entries marked *sourced* (CareerPath, Eventflow, Runway,
+Blooms & Bakes) were checked again against the code on 8 Dec 2026, at
+Dimitar's request, and all match: CareerPath's ports, services,
+controllers, JWT filter, JPA adapters, PostgreSQL, OpenAI and
+`/topic/jobs`; Eventflow's seven projects, references, MSTest and Moq,
+SqlClient and no Entity Framework; Runway's FastAPI `/recommend`, CLIP
+check, ResNet34 type model, MobileNetV3 style model, CLIP ranking and
+Next.js frontend; Blooms & Bakes' Web → Core → Infrastructure, EF Core
+with SQL Server, Identity, the Admin and Identity areas and NUnit tests.
+
 ### Keenfinity: AI log diagnostics (internship, Sep 2026 – Feb 2027)
 
 - An internal LLM-based tool that turns large conference-system log files
@@ -76,6 +92,9 @@ for Dimitar to approve).
   multi-file upload. *(confirmed)*
 - Privacy by design: identifiers are masked before any call to an external
   LLM. *(confirmed)*
+- The build diagram on its page may show the flow Log files → Masking →
+  Document search → External LLM → Claim check → Report (approved by
+  Dimitar, December 2026). *(confirmed)*
 - **No** confidential details, internal names or repository links.
 
 ### Nanko (volunteer, Jun – Aug 2026)
@@ -92,6 +111,8 @@ for Dimitar to approve).
 
 - Upload a garment, get outfit suggestions. 19 documented experiments.
   *(confirmed)*
+- The idea came from his interest in fashion. *(confirmed by Dimitar,
+  December 2026)*
 - 90 targeted training images raised real-world garment-type accuracy from
   75.0% to 88.75% (80-image test set). *(confirmed)*
 - MobileNetV3 replaced ResNet34 as the style model: best real-world style
@@ -104,6 +125,16 @@ for Dimitar to approve).
 - Live: https://outfit-recommendation-project.vercel.app (the backend on
   Hugging Face may need to wake up). Code:
   https://github.com/DimitarMalamski/outfit-recommendation-project
+- Build, *(sourced: the GitHub repo)*: a Next.js frontend
+  (`app/frontend/runway-ai-stylist/`) calls a FastAPI backend
+  (`app/backend/main.py`, `POST /recommend`). The backend first checks with
+  CLIP that the photo shows a supported garment
+  (`validate_clip_supported_garment`), then predicts the garment type
+  (ResNet34, `type_resnet34_extra_data.pth`) and style (MobileNetV3,
+  `style_mobilenet_v3_large_*.pth`; both in `app/backend/src/config.py`),
+  then recommends with a style filter and CLIP ranking
+  (`"multi_label_style_filter_with_clip_ranking"`) over catalogue CLIP
+  embeddings (`app/backend/data/catalogue_embeddings.pt`).
 
 ### Student Dropout Predictor (Fontys, Feb – Apr 2026)
 
@@ -121,6 +152,48 @@ for Dimitar to approve).
 - Hardcoded secrets were cleaned from the repository in October 2026.
   *(confirmed)*
 - Code: https://github.com/DimitarMalamski/CareerPath
+- The screenshots in the repo's `docs/design/` folder show the early
+  design (October 2025); the finished app is orange (Dimitar, 8 Dec 2026).
+  The site's screenshots were taken on 8 Dec 2026 from the real frontend,
+  run locally in its built-in e2e mode with sample jobs and a sample
+  profile (no backend), so their data is sample data.
+- Build (for the project page's diagram), *(sourced: the project's code,
+  `backend/src/main/java/com/careerpath/`)*:
+  - The domain holds the model and 5 ports (`domain/port/`: AiJobMatcherPort,
+    JobListingRepositoryPort, JobSkillRepositoryPort, ProfilePersistencePort,
+    UserOnboardingPort).
+  - 6 application services (`application/service/`).
+  - REST API: JobController (`/api/jobs`) and ProfileController
+    (`/api/profile`) (`interfaces/api/`).
+  - JWT security: a filter on each request (`security/jwt/JwtAuthFilter.java`,
+    a OncePerRequestFilter) that uses the onboarding port.
+  - 3 JPA repository adapters implement the persistence ports
+    (`infrastructure/persistence/jpa/adapter/`); the database is PostgreSQL
+    (`backend/src/main/resources/application-*.properties`).
+  - The AI adapter implements the AI matcher port and calls the OpenAI API
+    (`infrastructure/ai/AiJobMatcherAdapter.java`, `OpenAiHttpClientConfig.java`).
+  - WebSocket: new job listings are sent live on `/topic/jobs`
+    (`application/event/JobListingEventListener.java`,
+    `infrastructure/websocket/WebSocketConfig.java`).
+- Build: the CI pipeline (for the project page's pipeline figure),
+  *(sourced: the project's `.gitlab-ci.yml` and the files it includes,
+  `.gitlab/ci/feature.yml`, `.gitlab/ci/dev.yml` and `.gitlab/ci/main.yml`,
+  read 8 Dec 2026)*. GitLab CI runs only on `feature/*` branches, `dev`
+  and `main`, and each runs its own part:
+  - Feature branches (`feature.yml`), in this order: lint (ESLint for the
+    frontend, Checkstyle for the backend); build (the Angular production
+    build, the Gradle build); unit tests (Vitest with coverage for the
+    frontend, the backend tests with a JaCoCo coverage report, integration
+    tests left out); then SonarQube analysis of the backend and the
+    frontend, with the test and coverage reports.
+  - `dev` (`dev.yml`): build, then the integration tests on Testcontainers
+    Cloud, then a Trivy scan of the build images (`node:20`,
+    `gradle:8.5-jdk17`; allowed to fail).
+  - `main` (`main.yml`): Docker images of the backend and the frontend
+    (for amd64 and arm64), pushed to Docker Hub, then deployed to a
+    Raspberry Pi over SSH with `docker compose`.
+  - The Playwright end-to-end tests (`npm run e2e` in `frontend/`) are not
+    part of the pipeline.
 
 ### SOFFT Dashboard (team, Sep 2025 – Feb 2026)
 
@@ -138,6 +211,18 @@ for Dimitar to approve).
   *(sourced: text carried over from the previous site; confirm before
   adding new claims)*
 - Code: https://github.com/DimitarMalamski/Eventflow
+- Build, *(sourced: the `.csproj` files of the solution in
+  `D:\Fontys\Year 1\Semester 2\Individual project\Individual project - Codebase`)*:
+  seven projects: Eventflow (ASP.NET MVC web app, .NET 8), ViewModels,
+  DTOs, Application, Domain, Infrastructure, Tests. References: Eventflow →
+  Application, Domain, DTOs, Infrastructure, ViewModels; Application →
+  Domain, DTOs; Infrastructure → Domain, DTOs; Tests → Application,
+  Domain, DTOs, ViewModels. Domain, DTOs and ViewModels reference nothing.
+  Tests use MSTest and Moq.
+- Data access uses SQL Server through Microsoft.Data.SqlClient, **not**
+  Entity Framework (no EF package or DbContext in the code;
+  `Eventflow.Infrastructure/Data/DbHelper.cs`). *(sourced)* The site no
+  longer lists Entity Framework.
 
 ### Blooms & Bakes Boutique (SoftUni, Sep 2023 – Feb 2024)
 
@@ -146,6 +231,10 @@ for Dimitar to approve).
 - C# / ASP.NET web application. *(sourced: GitHub repository description)*
 - Dates Sep 2023 – Feb 2024. *(sourced: LinkedIn)*
 - Code: https://github.com/DimitarMalamski/Blooms-Bakes-Boutique
+- Build, *(sourced: the `.csproj` files and `Program.cs` in the GitHub
+  repo)*: four projects: the web app (ASP.NET MVC with areas and ASP.NET
+  Core Identity) → Core → Infrastructure (Entity Framework Core,
+  SQL Server); Tests (NUnit) reference all three.
 
 ## Skills
 

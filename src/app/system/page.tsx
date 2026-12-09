@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import CitePreview from "@/components/CitePreview";
 import Footer from "@/components/Footer";
-import FrontMatter from "@/components/FrontMatter";
-import MarginDoodle from "@/components/MarginDoodle";
-import MarginNote from "@/components/MarginNote";
-import Marked from "@/components/Marked";
-import { ResultGraph, type GraphNode } from "@/components/LemmaGraph";
-import { NotebookColumn, Qed, Statement } from "@/components/Paper";
-import ProofChart from "@/components/ProofChart";
-import { rosePath } from "@/components/RoseCurve";
-import TokenSwatches from "@/components/TokenSwatches";
-import { projects } from "@/data/projects";
+import { NotebookColumn } from "@/components/Paper";
+import { link } from "@/features/system/Part";
+import ColourPart from "@/features/system/parts/ColourPart";
+import TypePart from "@/features/system/parts/TypePart";
+import StatementsPart from "@/features/system/parts/StatementsPart";
+import HandMarksPart from "@/features/system/parts/HandMarksPart";
+import MarginPart from "@/features/system/parts/MarginPart";
+import FiguresPart from "@/features/system/parts/FiguresPart";
+import PaperObjectsPart from "@/features/system/parts/PaperObjectsPart";
+import ReferencesPart from "@/features/system/parts/ReferencesPart";
+import MotionAndAccessPart from "@/features/system/parts/MotionAndAccessPart";
 
 /*
  * The living style guide: every token and building block of the design
@@ -25,128 +25,15 @@ import { projects } from "@/data/projects";
 
 export const metadata: Metadata = {
   title: "Notation and conventions",
-  description: "The design system behind this site: tokens, type and building blocks.",
+  description:
+    "The design system behind this site: tokens, type and building blocks.",
   robots: { index: false, follow: true },
 };
 
-const SCALE = [13, 15, 19, 23, 30, 46, 60];
-
-const MARKS = [
-  { syntax: "==text==", text: "A key result gets ==a highlighter stroke==." },
-  { syntax: "((text))", text: "One standout figure is ((circled in red pen))." },
-  { syntax: "~~text~~", text: "Something replaced is ~~struck through~~." },
-  { syntax: "__text__", text: "A phrase to stress gets __a wavy underline__." },
-];
-
-/* A neutral example of the time-ordered graph: one of each kind of node. */
-const GROUP = {
-  name: "Part 1",
-  detail: "A group",
-  // Its brace, under the results it groups.
-  from: 2005.2,
-  to: 2005.55,
-  brace: true,
-};
-
-const GRAPH: GraphNode[] = [
-  {
-    id: "example-axiom",
-    kind: "Axiom",
-    number: "N.7",
-    title: "A starting point",
-    href: "#figures",
-    uses: [],
-    start: 2001,
-    when: "2001",
-  },
-  {
-    id: "example-lemma",
-    kind: "Lemma",
-    number: "N.8",
-    title: "A small result",
-    href: "#figures",
-    uses: ["example-axiom"],
-    // Late enough that its group's brace shows at the newest end.
-    start: 2005.25,
-    when: "Apr 2005",
-    group: GROUP,
-  },
-  {
-    id: "example-theorem",
-    kind: "Theorem",
-    number: "N.9",
-    title: "A main result",
-    href: "#figures",
-    uses: ["example-axiom"],
-    start: 2005.5,
-    when: "Jul 2005",
-    group: GROUP,
-  },
-  {
-    id: "example-problem",
-    kind: "Problem",
-    number: "N.10",
-    title: "Still to do",
-    href: "#figures",
-    uses: ["example-theorem"],
-    start: 2005.75,
-    when: "expected Oct 2005",
-  },
-  {
-    id: "example-conjecture",
-    kind: "Conjecture",
-    number: "N.11",
-    title: "A hope",
-    href: "#figures",
-    uses: ["example-problem"],
-    when: "a plan",
-  },
-];
-
-const GRAPH_LANES = {
-  "example-axiom": 0,
-  "example-lemma": 1,
-  "example-theorem": 0,
-  "example-problem": 1,
-  "example-conjecture": 0,
-};
-
-const link =
-  "underline decoration-rule underline-offset-4 hover:text-ink hover:decoration-ink";
-
-function Part({
-  id,
-  number,
-  title,
-  children,
-}: {
-  id: string;
-  number: string;
-  title: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-16">
-      <h2
-        id={`${id}-title`}
-        className="relative mb-6 mt-16 text-[1.4375rem] leading-tight sm:text-[1.875rem]"
-      >
-        <span className="mr-3 text-graphite md:absolute md:right-full md:mr-14">
-          {number}
-        </span>
-        {title}
-      </h2>
-      <div className="max-w-[38rem] space-y-6">{children}</div>
-    </section>
-  );
-}
-
 export default function SystemPage() {
-  const runway = projects.find((p) => p.chart);
-
   return (
     <>
-      <main id="main" tabIndex={-1} className="px-6 outline-none">
+      <main id="main" tabIndex={-1} className="px-6 outline-none @container">
         <article aria-labelledby="system-title">
           <NotebookColumn className="pb-16 pt-28 sm:pb-24">
             <p className="text-[0.9375rem] text-graphite">
@@ -173,262 +60,23 @@ export default function SystemPage() {
               .
             </p>
 
-            <Part id="colour" number="N.1" title="Colour">
-              <p>
-                Notebook paper in light mode, a blackboard in dark mode. Values
-                are read live from the stylesheet; switch the theme to see the
-                other set. Text colours must reach 4.5 to 1 on paper.
-              </p>
-              <div className="overflow-x-auto">
-                <TokenSwatches />
-              </div>
-            </Part>
+            <ColourPart />
 
-            <Part id="type" number="N.2" title="Type">
-              <p>
-                One typeface, STIX Two Text, sets everything. The handwriting
-                face appears only in margin notes and on paper objects.
-              </p>
-              <ul className="space-y-3" aria-label="Type scale in pixels">
-                {SCALE.map((px) => (
-                  <li key={px} className="flex items-baseline gap-4">
-                    <span className="tabular w-10 shrink-0 text-[0.8125rem] text-graphite">
-                      {px}
-                    </span>
-                    <span style={{ fontSize: px, lineHeight: 1.2 }}>
-                      {px === 19 ? "Body text, 19 pixels" : "Drawn by math"}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <p>
-                Regular, <i>italic</i> and <b>bold</b>;{" "}
-                <span className="smallcaps">labels in small caps</span>;
-                old-style figures 1234567890 in text and{" "}
-                <span className="tabular">lining figures 1234567890</span> in
-                tables and charts.
-              </p>
-              <p className="hand-note text-[1.45rem] leading-none text-pen">
-                the owner&apos;s hand, for notes only
-              </p>
-            </Part>
+            <TypePart />
 
-            <Part id="statements" number="N.3" title="Statements">
-              <p>
-                The paper vocabulary. Labels hang in the margin on large
-                screens and run inline on small ones.
-              </p>
-              <Statement kind="Definition" number="N.1">
-                A definition says what something is.
-              </Statement>
-              <Statement kind="Theorem" number="N.2" name="example" italic>
-                A theorem states a lesson in one sentence, set in italics.
-              </Statement>
-              <Statement kind="Lemma" number="N.3" name="example">
-                A lemma is a smaller result that supports the others.
-              </Statement>
-              <div>
-                <p>
-                  <i>Proof.</i> What was done and measured, in a few short
-                  sentences, ending with the square. <Qed />
-                </p>
-              </div>
-              <Statement kind="Remark" number="N.4">
-                A remark adds a side note.
-              </Statement>
-              <div>
-                <Statement kind="Problem" number="N.5" name="example">
-                  A problem is still open but certain, set upright.
-                </Statement>
-                <p className="mt-1 text-[0.9375rem] text-graphite">
-                  <span className="smallcaps">Status</span> One line on where
-                  it stands.
-                </p>
-              </div>
-              <div>
-                <Statement kind="Conjecture" number="N.6" name="example" italic>
-                  A conjecture is only a plan, set in italics.
-                </Statement>
-                <p className="mt-1 text-[0.9375rem] text-graphite">
-                  <span className="smallcaps">Status</span> Says plainly that
-                  it is not certain.
-                </p>
-              </div>
-              <p className="text-[0.9375rem] text-graphite">
-                Cross-references cite like a paper: from{" "}
-                <CitePreview
-                  href="#statements"
-                  cited={{
-                    heading: "Theorem N.2 (example)",
-                    text: "A theorem states a lesson in one sentence, set in italics.",
-                    italic: true,
-                  }}
-                  className="cite underline decoration-rule underline-offset-4 hover:text-ink hover:decoration-ink"
-                >
-                  Theorem N.2
-                </CitePreview>{" "}
-                (example). Point at the reference, or focus it with the Tab
-                key, to see the cited statement on a slip.
-              </p>
-              <p id="front-matter">
-                <i>Front matter.</i> Under the title page, like a
-                paper&apos;s byline: a few labelled fields that read in two
-                seconds.
-              </p>
-              <FrontMatter
-                fields={[
-                  { label: "Now", text: "What is happening at the moment" },
-                  { label: "Studying", text: "A degree, and when it ends" },
-                  {
-                    label: "Contact",
-                    links: [
-                      { text: "One link", href: "#front-matter" },
-                      { text: "another", href: "#front-matter" },
-                    ],
-                  },
-                ]}
-              />
-            </Part>
+            <StatementsPart />
 
-            <Part id="marks" number="N.4" title="Hand marks">
-              <p>
-                Written inline in the content, at most one or two per
-                statement. Each draws itself once as it scrolls into view.
-              </p>
-              <dl className="space-y-4">
-                {MARKS.map((m) => (
-                  <div key={m.syntax}>
-                    <dt className="text-[0.9375rem] text-graphite">
-                      Written as “{m.syntax}”
-                    </dt>
-                    <dd>
-                      <Marked text={m.text} />
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </Part>
+            <HandMarksPart />
 
-            <Part id="margin" number="N.5" title="Margin">
-              <div className="relative">
-                <p>
-                  Notes in the right margin and doodles in the left margin
-                  appear only on wide screens. They are decorative, so screen
-                  readers skip them.
-                </p>
-                <MarginNote>like this!</MarginNote>
-              </div>
-              <div className="relative min-h-40">
-                <MarginDoodle kind="venn" className="top-0" />
-                <p className="text-graphite">
-                  The doodles available are a Venn diagram, a curve and a
-                  plane.
-                </p>
-              </div>
-            </Part>
+            <MarginPart />
 
-            <Part id="figures" number="N.6" title="Figures">
-              <p>
-                Each project has a fingerprint: a rose curve picked from its
-                name, so it always gets the same flower and no two projects
-                share one.
-              </p>
-              <figure>
-                {/* Four per row from tablets up, so the rows come out even. */}
-                <div className="flex flex-wrap gap-6 sm:grid sm:w-fit sm:grid-cols-4">
-                  {projects.map((p) => (
-                    <div key={p.slug} className="flex flex-col items-center gap-2">
-                      <svg
-                        width={72}
-                        height={72}
-                        viewBox="0 0 72 72"
-                        aria-hidden
-                        className="graph-paper"
-                      >
-                        <path
-                          d={rosePath(p.slug, 36, 36, 28)}
-                          fill="none"
-                          stroke="var(--pen)"
-                          strokeWidth={1.2}
-                        />
-                      </svg>
-                      <span className="text-[0.8125rem] text-graphite">
-                        {p.short}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-                <figcaption className="mt-3 text-[0.9375rem] text-graphite">
-                  Figure N.1. Project fingerprints on squared paper.
-                </figcaption>
-              </figure>
-              <p>
-                The graph of results puts every result in order of its start
-                date, left to right, with the years underneath; the spacing
-                is order, not scale. An arrow from A to B means A leads to
-                B. Axioms are solid graphite, lemmas and theorems ink with
-                their fingerprint, and dashed boxes have not happened yet. A
-                brace under the years, its tip under the middle of the
-                boxes, groups results that belong together, like a brace in
-                a proof. Phones get the same nodes as a list,
-                with the arrows as arcs on the left and each group as a small
-                heading.
-              </p>
-              <figure>
-                <ResultGraph
-                  nodes={GRAPH}
-                  lanes={GRAPH_LANES}
-                  linkedTo="figures"
-                />
-                <figcaption className="mt-3 text-[0.9375rem] text-graphite">
-                  Figure N.2. A graph of results with one node of each kind
-                  and one group. Point at one to light up what led to it. On
-                  wide screens it sits in a frame that scrolls sideways and
-                  opens at the newest end: a fade marks each side with more
-                  to see, and the buttons under it move along.
-                </figcaption>
-              </figure>
-              <p data-statement="example-lemma">
-                <i>Lemma N.8 (a small result).</i> Point at this statement to
-                light its node in Figure N.2, and the other statement steps
-                back to graphite.
-              </p>
-              <p data-statement="example-theorem">
-                <i>Theorem N.9 (a main result).</i> Pointing at its node in
-                the figure marks this statement the same way.
-              </p>
-              <p>
-                A proof chart draws the dashed reference series against the
-                solid main series, with the takeaway in its caption.
-              </p>
-              {runway?.chart && <ProofChart chart={runway.chart} number="N.3" />}
-            </Part>
+            <FiguresPart />
 
-            <Part id="objects" number="N.7" title="Paper objects">
-              <p>
-                Taped into the notebook, they keep their own colours in dark
-                mode. One or two on the whole site.
-              </p>
-              <div className="sticky-note">
-                <p className="sticky-title">a sticky note</p>
-                <p>Short lists, like what is happening right now.</p>
-              </div>
-            </Part>
+            <PaperObjectsPart />
 
-            <Part id="motion" number="N.8" title="Motion and access">
-              <p>
-                Content never waits for an animation. With reduced motion
-                switched on, nothing moves; without JavaScript, everything
-                shows in its final state. Every control works with a
-                keyboard, and the focus ring is the red margin pen.
-              </p>
-              <p>
-                <a href="#main" className={link}>
-                  Focus me with the Tab key
-                </a>{" "}
-                to see the focus ring.
-              </p>
-            </Part>
+            <ReferencesPart />
+
+            <MotionAndAccessPart />
           </NotebookColumn>
         </article>
       </main>

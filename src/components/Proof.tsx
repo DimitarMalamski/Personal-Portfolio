@@ -1,14 +1,11 @@
 import { Fragment } from "react";
 import CitePreview, { type CitedStatement } from "@/components/CitePreview";
-import { Qed } from "@/components/Paper";
-import ProofChart from "@/components/ProofChart";
-import Marked from "@/components/Marked";
 import { axioms, numberedOpenProblems } from "@/data/profile";
 import { numberedProjects, type NumberedProject } from "@/data/projects";
 
 /*
- * Pieces shared by §2 on the home page and the proof pages in the appendix.
- * All links are absolute so they work from either place.
+ * Pieces of the project pages in the appendix, some also used on the home
+ * page. All links are absolute so they work from either place.
  */
 
 type Citation = {
@@ -19,9 +16,9 @@ type Citation = {
   cited: CitedStatement;
 };
 
-/** Where a project's full write-up lives: its own page or its spot in §2. */
-export function proofHref(p: NumberedProject) {
-  return p.kind === "Theorem" ? `/proofs/${p.slug}` : `/#theorem-${p.slug}`;
+/** Where a project's full write-up lives: its own page. */
+function proofHref(p: NumberedProject) {
+  return `/proofs/${p.slug}`;
 }
 
 const citable = new Map<string, Citation>([
@@ -80,6 +77,16 @@ function CitationList({ lead, items }: { lead: string; items: Citation[] }) {
 }
 
 /** Where a project came from: "From Axiom A.3 (Fontys ICT)." */
+/**
+ * CameFrom as plain text ("From Axiom A.3 (Fontys ICT)"), for places that
+ * are already a link themselves (a plate in PlateStrip). Empty if none.
+ */
+export function cameFromText(uses: string[]) {
+  const items = uses.flatMap((id) => citable.get(id) ?? []);
+  if (!items.length) return "";
+  return `From ${listInWords(items.map((c) => `${c.label} (${c.title})`))}`;
+}
+
 export function CameFrom({ uses }: { uses: string[] }) {
   return (
     <CitationList
@@ -144,33 +151,5 @@ export function ProjectLinks({ project: p }: { project: NumberedProject }) {
       )}
       {note && <p className="text-sm">{note}</p>}
     </div>
-  );
-}
-
-/** "Proof. …", any chart, the tools used, links and the closing ∎. */
-export function ProofBody({ project: p }: { project: NumberedProject }) {
-  return (
-    <>
-      <div className="mt-4 space-y-2">
-        {p.proof.map((line, i) => (
-          <p key={i}>
-            {i === 0 && <i>Proof. </i>}
-            <Marked text={line} />
-          </p>
-        ))}
-      </div>
-
-      {p.chart && <ProofChart chart={p.chart} />}
-
-      <div className="mt-3 space-y-1 text-[0.9375rem] text-graphite">
-        {p.tech.length > 0 && <p>Built with {listInWords(p.tech)}.</p>}
-      </div>
-      <div className="mt-1">
-        <ProjectLinks project={p} />
-      </div>
-      <p className="text-right">
-        <Qed />
-      </p>
-    </>
   );
 }

@@ -3,10 +3,7 @@
     "collect": {
       "startServerCommand": "npm run start -- -p 3300",
       "startServerReadyPattern": "Ready",
-      "url": [
-        "http://localhost:3300/",
-        "http://localhost:3300/proofs/runway"
-      ],
+      "url": ["http://localhost:3300/", "http://localhost:3300/proofs/runway"],
       "numberOfRuns": 3,
       "settings": {
         "throttlingMethod": "devtools"

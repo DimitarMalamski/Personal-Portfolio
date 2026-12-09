@@ -1,0 +1,77 @@
+/*
+ * The hero's two ways on (spec 0008): big words, no boxes; a red pen line
+ * draws under them on hover or focus. A quiet note under each says where
+ * it goes.
+ */
+.hero-link {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.75rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.hero-link-words {
+  font-size: 1.875rem;
+  line-height: 1.2;
+}
+@media (min-width: 768px) {
+  .hero-link-words {
+    font-size: 2.25rem;
+  }
+}
+.hero-link-note {
+  display: block;
+  margin-top: 0.125rem;
+  font-size: 0.9375rem;
+  font-style: italic;
+  color: var(--graphite);
+}
+.hero-link svg {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 0.875rem;
+  overflow: visible;
+}
+.hero-link svg path {
+  fill: none;
+  stroke: var(--margin);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  /* pathLength="1" on the path: 1 is its whole length. The gap is longer
+     than the line and the offset a little past it, so no round cap shows
+     as a dot before the hover. */
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1.05;
+  transition: stroke-dashoffset 0.5s ease;
+}
+.hero-link:hover svg path,
+.hero-link:focus-visible svg path {
+  stroke-dashoffset: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-link svg path {
+    transition: none;
+  }
+}
+
+/* Links numbered like a paper's references: ink, a pen line on hover. */
+.fm-link {
+  color: var(--ink);
+  /* A long address may break rather than push the page sideways. */
+  overflow-wrap: anywhere;
+  text-decoration: none;
+  background-image: linear-gradient(var(--pen), var(--pen));
+  background-size: 0 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition:
+    background-size 0.3s ease,
+    color 0.2s;
+}
+.fm-link:hover,
+.fm-link:focus-visible {
+  color: var(--pen);
+  background-size: 100% 1px;
+}

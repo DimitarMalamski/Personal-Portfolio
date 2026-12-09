@@ -2,39 +2,46 @@
   "name": "portfolio",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
+    "test:unit": "vitest run",
     "test": "playwright test",
     "test:update": "playwright test --grep @visual --update-snapshots",
-    "lighthouse": "npx --yes @lhci/cli@0.15.1 autorun",
-    "check": "npm run lint && npm run typecheck && npm run build && npm test",
-    "shots": "node scripts/shots.mjs"
+    "lighthouse": "npx --yes @lhci/cli@0.16.1 autorun",
+    "check": "npm run lint && npm run typecheck && npm run test:unit && npm run build && npm test",
+    "shots": "node scripts/shots.mjs",
+    "knip": "knip",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
-    "framer-motion": "^12.30.0",
-    "gsap": "^3.14.2",
-    "lucide-react": "^0.563.0",
-    "next": "16.1.4",
-    "react": "19.2.3",
-    "react-dom": "19.2.3"
+    "lucide-react": "^1.89.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.11.0",
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.2",
-    "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "autoprefixer": "^10.4.23",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "babel-plugin-react-compiler": "1.0.0",
-    "eslint": "^9",
-    "eslint-config-next": "16.1.4",
-    "postcss": "^8.5.6",
-    "tailwindcss": "^4.1.18",
-    "typescript": "^5"
+    "eslint": "^9.39.5",
+    "eslint-config-next": "16.5.1",
+    "knip": "^6.54.0",
+    "postcss": "^8.5.34",
+    "prettier": "^3.10.2",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
   }
 }

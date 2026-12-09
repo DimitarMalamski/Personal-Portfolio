@@ -52,11 +52,11 @@ export default function Navbar() {
       aria-label="Main"
       className="fixed top-0 left-0 right-0 z-50 border-b border-rule bg-paper/80 backdrop-blur-md"
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 lg:max-w-none lg:px-8">
         <Link
           href="/#top"
           className="text-lg text-ink transition-opacity hover:opacity-70"
-          aria-label="Back to top"
+          aria-label="DM, back to top"
         >
           DM
         </Link>
@@ -84,7 +84,9 @@ export default function Navbar() {
           id="mobile-menu"
           className="border-t border-rule bg-paper/95 backdrop-blur-md md:hidden"
         >
-          <div className="flex flex-col gap-4 px-6 py-4 text-sm">{navLinks}</div>
+          <div className="flex flex-col gap-4 px-6 py-4 text-sm">
+            {navLinks}
+          </div>
         </div>
       )}
 
