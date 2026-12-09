@@ -1,0 +1,90 @@
+/*
+ * BuildDiagram: the project's own parts in pen, the team's in pencil,
+ * things outside the project dashed. A lit part and its connections turn
+ * red pen; the rest steps back. Dashed outlines fade in instead of
+ * drawing (a dash pattern cannot also draw itself on).
+ */
+.build-node {
+  cursor: default;
+  outline: none;
+  transition: opacity 200ms ease;
+}
+
+.build-node :is(path, rect) {
+  fill: var(--paper);
+  stroke: var(--pen);
+  transition:
+    stroke 200ms ease,
+    fill 200ms ease,
+    stroke-dashoffset 900ms ease 150ms;
+}
+
+.build-node[data-kind="team"] :is(path, rect),
+.build-node[data-kind="outside"] :is(path, rect) {
+  stroke: var(--graphite);
+}
+
+.build-diagram .build-node text {
+  transition: opacity 200ms ease;
+}
+
+.build-label {
+  fill: var(--ink);
+}
+
+.build-sub {
+  fill: var(--graphite);
+}
+
+.build-edge {
+  stroke: var(--graphite);
+  transition: opacity 200ms ease;
+}
+
+.build-edge path {
+  transition: stroke 200ms ease, stroke-dashoffset 900ms ease 150ms;
+}
+
+.build-node[data-lit] :is(path, rect) {
+  stroke: var(--margin);
+  fill: color-mix(in srgb, var(--margin) 7%, var(--paper));
+}
+
+.build-node:focus-visible :is(path, rect) {
+  stroke-width: 2.5;
+}
+
+.build-edge[data-lit] path {
+  stroke: var(--margin);
+}
+
+.build-node[data-near] :is(path, rect) {
+  stroke: var(--margin);
+}
+
+/* Only the strokes and words step back; the paper fill stays opaque. */
+.build-node[data-dim] :is(path, rect) {
+  stroke-opacity: 0.25;
+}
+
+.build-node[data-dim] text,
+.build-edge[data-dim] {
+  opacity: 0.25;
+}
+
+.build-diagram.ink-draw rect {
+  transition: opacity 400ms ease 300ms;
+}
+
+.build-diagram.ink-draw.ink-wait rect {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .build-node,
+  .build-node :is(path, rect, text),
+  .build-edge,
+  .build-edge path {
+    transition: none !important;
+  }
+}

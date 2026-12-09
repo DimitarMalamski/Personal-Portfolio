@@ -1,7 +1,7 @@
 import Marked from "@/components/Marked";
 import MarginNote from "@/components/MarginNote";
 import { Qed } from "@/components/Paper";
-import ProofStepsControl from "@/components/ProofStepsControl";
+import ProofStepsControl from "@/features/project-page/ProofStepsControl";
 import { listInWords } from "@/components/Proof";
 
 /*

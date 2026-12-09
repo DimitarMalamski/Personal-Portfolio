@@ -1,0 +1,188 @@
+/*
+ * The proof as numbered steps (ProofSteps, spec 0005): a pen hairline joins
+ * numbered circles; a step with evidence is a <details> whose circle fills
+ * with pen when open, and whose figures fade and slide in.
+ */
+.proof {
+  --step-dot: 2rem;
+  --step-indent: 2.75rem;
+}
+
+@media (min-width: 768px) {
+  .proof {
+    --step-dot: 2.5rem;
+    --step-indent: 3.5rem;
+  }
+}
+
+.proof-steps {
+  list-style: none;
+  padding: 0;
+}
+
+.proof-step {
+  position: relative;
+}
+
+.proof-step + .proof-step {
+  margin-top: 1.5rem;
+}
+
+/* The hairline from this step's circle down to the next one. */
+.proof-step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--step-dot) / 2 - 0.5px);
+  top: 0.5rem;
+  bottom: -2rem;
+  width: 1px;
+  background: var(--pen);
+}
+
+.step-head {
+  position: relative;
+  display: block;
+  max-width: calc(var(--step-indent) + 40rem);
+  padding-left: var(--step-indent);
+}
+
+.step-summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.step-summary::-webkit-details-marker {
+  display: none;
+}
+
+.step-num {
+  position: absolute;
+  left: 0;
+  /* Centred on the first line of text (19px at line-height 1.6). */
+  top: calc((1.9rem - var(--step-dot)) / 2);
+  display: flex;
+  width: var(--step-dot);
+  height: var(--step-dot);
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--pen);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--pen);
+  font-size: 0.9375rem;
+  font-variant-numeric: lining-nums tabular-nums;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+.step-details[open] > .step-summary .step-num {
+  background: var(--pen);
+  color: var(--paper);
+}
+
+.step-text {
+  display: block;
+}
+
+.step-toggle {
+  display: inline-block;
+  margin-top: 0.25rem;
+  color: var(--pen);
+  font-size: 0.9375rem;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--pen) 40%, transparent);
+  text-underline-offset: 4px;
+}
+
+.step-summary:hover .step-toggle {
+  text-decoration-color: var(--pen);
+}
+
+.step-toggle .when-open,
+.step-details[open] > .step-summary .step-toggle .when-closed {
+  display: none;
+}
+
+.step-details[open] > .step-summary .step-toggle .when-open {
+  display: inline;
+}
+
+/* The figures, to the right gutter; on phones from the column's left edge,
+   over the hairline. */
+.step-evidence {
+  position: relative;
+  padding-top: 1.5rem;
+  background: var(--paper);
+}
+
+@media (min-width: 768px) {
+  .step-evidence {
+    padding-left: var(--step-indent);
+    background: none;
+  }
+}
+
+html[data-motion] .step-details[open] > .step-evidence {
+  animation: step-open 300ms ease;
+}
+
+@keyframes step-open {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+}
+
+.steps-end {
+  padding-left: var(--step-indent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover-rose path,
+  .cover-text,
+  .cover-cue,
+  .step-evidence {
+    animation: none !important;
+  }
+
+  .step-num {
+    transition: none;
+  }
+}
+
+@media print {
+  .project-cover {
+    min-height: auto !important;
+    padding-top: 0 !important;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .cover-back,
+  .cover-rose,
+  .cover-cue,
+  .step-toggle,
+  .steps-all {
+    display: none !important;
+  }
+
+  .cover-body {
+    align-items: flex-start;
+    padding: 0 !important;
+  }
+
+  .cover-text p {
+    margin-inline: 0;
+  }
+
+  /* Every step open (ProofStepsControl also opens them before printing). */
+  .step-details::details-content {
+    content-visibility: visible;
+    display: block;
+  }
+
+  .step-evidence {
+    animation: none !important;
+  }
+}

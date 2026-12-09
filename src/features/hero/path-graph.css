@@ -1,0 +1,263 @@
+/*
+ * The path graph (PathGraph, spec 0008). `--pg-p` is how far it is drawn,
+ * 0 to 1: 1 by default (complete), set by PathGraphPin while pinned. From
+ * it: `--pg-d`, the solid line up to now; `--pg-f`, the dashed line after
+ * it. Each event shows when its line reaches it (`--at`). Only dash
+ * offsets and opacity change.
+ */
+@property --pg-p {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+.pg-pin {
+  --pg-p: 1;
+  --pg-top: 64;
+  --pg-d: clamp(0, calc((var(--pg-p) - 0.04) / 0.68), 1);
+  --pg-f: clamp(0, calc((var(--pg-p) - 0.78) / 0.14), 1);
+}
+
+.pg-svg {
+  width: 100%;
+  overflow: visible;
+}
+
+.pg-compact {
+  max-width: 30rem;
+}
+
+.pg-axis line {
+  stroke: var(--graphite);
+  stroke-width: 1;
+}
+
+.pg-year {
+  fill: var(--graphite);
+  font-size: 14px;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.pg-compact .pg-year {
+  font-size: 12px;
+}
+
+.pg-solid,
+.pg-future {
+  fill: none;
+  stroke: var(--pen);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pg-solid {
+  stroke-width: 2.6;
+  /* The gap is longer than the line, so no dot of the next dash shows. */
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: calc(1.001 - var(--pg-d));
+}
+
+.pg-future {
+  stroke-width: 2;
+  stroke-dasharray: 6 7;
+}
+
+.pg-future-mask {
+  stroke-width: 8;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: calc(1.001 - var(--pg-f));
+}
+
+.pg-compact .pg-solid {
+  stroke-width: 2.2;
+}
+
+.pg-compact .pg-future {
+  stroke-width: 1.6;
+  stroke-dasharray: 4 5;
+}
+
+.pg-event {
+  opacity: clamp(0, calc((var(--pg-d) - var(--at)) * 30), 1);
+}
+
+.pg-event[data-future] {
+  opacity: clamp(0, calc((var(--pg-f) - var(--at)) * 12), 1);
+}
+
+.pg-dot {
+  fill: var(--pen);
+  stroke: var(--pen);
+  stroke-width: 1.6;
+}
+
+.pg-event[data-future] .pg-dot {
+  fill: var(--paper);
+}
+
+.pg-leader {
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+.pg-title {
+  fill: var(--ink);
+  font-size: 15px;
+}
+
+.pg-note {
+  fill: var(--graphite);
+  font-size: 13px;
+}
+
+.pg-number {
+  fill: var(--ink);
+  font-size: 13px;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* A project's label is a link: its title in pen, underlined. */
+.pg-link .pg-title,
+.pg-inline-link {
+  fill: var(--pen);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--pen) 40%, transparent);
+  text-underline-offset: 3px;
+}
+
+.pg-link:hover .pg-title,
+.pg-inline-link:hover {
+  text-decoration-color: var(--pen);
+}
+
+/* A whole event's link: a ring round its label (drawn in the SVG). A link
+   inside a label keeps the usual focus ring and also turns red pen, for
+   browsers that draw no outline on SVG. */
+.pg-link:focus-visible {
+  outline: none;
+}
+
+.pg-ring {
+  fill: none;
+  stroke: none;
+}
+
+.pg-link:focus-visible .pg-ring {
+  stroke: var(--margin);
+  stroke-width: 2;
+}
+
+.pg-inline-link:focus-visible {
+  fill: var(--margin);
+  text-decoration-color: var(--margin);
+  text-decoration-thickness: 2px;
+}
+
+.pg-now {
+  fill: var(--margin);
+}
+
+.pg-now-label {
+  font-family: var(--font-hand), cursive;
+  fill: var(--margin);
+}
+
+.pg-now-g {
+  opacity: clamp(0, calc((var(--pg-d) - 0.985) * 60), 1);
+}
+
+.pg-hint {
+  display: none;
+  font-family: var(--font-hand), cursive;
+  font-size: 24px;
+  fill: var(--margin);
+}
+
+.pg-list-link {
+  color: var(--pen);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--pen) 40%, transparent);
+  text-underline-offset: 4px;
+}
+
+/* Phones (and figures that are not pinned): drawn once, as it scrolls in
+   (InkReveal). */
+html[data-motion] .pg-pin {
+  transition: --pg-p 1.8s ease;
+}
+
+.pg-pin.ink-wait {
+  --pg-p: 0;
+}
+
+/*
+ * From tablets up, with motion: the figure is pinned under the navbar
+ * while the page scrolls through 2.4 screens, and draws with the scroll.
+ * It is scaled down to fit shorter windows.
+ */
+@media (min-width: 768px) {
+  html[data-motion] .pg-pin[data-pinned] {
+    --pg-p: 0;
+    height: 240svh;
+    transition: none;
+  }
+
+  html[data-motion] .pg-pin[data-pinned] .pg-stick {
+    position: sticky;
+    top: 4rem;
+    display: flex;
+    height: calc(100svh - 4rem);
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  html[data-motion] .pg-pin[data-pinned] .pg-svg {
+    width: min(100%, calc((100svh - 4rem - 7rem) * var(--pg-ar)));
+  }
+
+  html[data-motion] .pg-pin[data-pinned] .pg-hint {
+    display: block;
+    opacity: calc(1 - clamp(0, calc(var(--pg-d) * 40), 1));
+  }
+}
+
+.pg-svg:not(.pg-compact) {
+  max-width: 85rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .big-name-letter,
+  .hero-paper {
+    animation: none !important;
+  }
+
+  .pg-pin {
+    --pg-p: 1 !important;
+    transition: none !important;
+  }
+}
+
+@media print {
+  .big-name-letter,
+  .hero-paper {
+    animation: none !important;
+  }
+
+  .pg-pin {
+    --pg-p: 1 !important;
+    height: auto !important;
+  }
+
+  .pg-stick {
+    position: static !important;
+    height: auto !important;
+  }
+
+  .pg-hint {
+    display: none !important;
+  }
+
+  .pg-figure {
+    break-inside: avoid;
+  }
+}

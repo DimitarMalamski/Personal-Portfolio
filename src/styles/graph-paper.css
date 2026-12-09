@@ -1,0 +1,7 @@
+/* Squared notebook paper: 5 mm squares are about 20 px. */
+.graph-paper {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 20px 20px;
+}

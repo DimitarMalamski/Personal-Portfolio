@@ -1,0 +1,37 @@
+/*
+ * The page column (NotebookColumn). Below `lg` it is a centred column.
+ * From `lg` it uses the whole window (spec 0004): a 32px gutter, a 104px
+ * margin column for section numbers and statement labels, a 24px gap, the
+ * red line, another 24px gap, then the content up to the right gutter.
+ * Reading text keeps its own 38rem measure.
+ * --col-in is the margin line plus the gap after it, so --bleed (below)
+ * is the distance from the window's left edge to the text column. The
+ * sections around the column already add 1.5rem on each side.
+ */
+.notebook {
+  --col-max: 50rem;
+  --col-pad: 0rem;
+  --col-in: 0rem;
+  max-width: var(--col-max);
+  margin-inline: auto;
+  padding-left: var(--col-pad);
+}
+
+@media (min-width: 768px) {
+  .notebook {
+    --col-pad: 6rem;
+    --col-in: calc(2.5rem + 1px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .notebook {
+    /* No maximum: the column starts at the left gutter. */
+    --col-max: 1000rem;
+    --col-pad: 8.5rem;
+    --col-in: calc(1.5rem + 1px);
+    max-width: none;
+    margin-inline: 0;
+    padding-right: 0.5rem;
+  }
+}

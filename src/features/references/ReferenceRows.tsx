@@ -1,4 +1,4 @@
-import CopyButton from "@/components/CopyButton";
+import CopyButton from "@/features/references/CopyButton";
 
 /*
  * §4's references as rows: the number, a small icon drawn in pen, the

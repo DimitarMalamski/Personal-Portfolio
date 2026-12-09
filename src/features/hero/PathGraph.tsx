@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import PathGraphPin from "@/components/PathGraphPin";
+import PathGraphPin from "@/features/hero/PathGraphPin";
 import { pathNote, type PathEvent } from "@/data/path";
 import {
   layoutPath,
@@ -7,7 +7,7 @@ import {
   NOTE_SIZE,
   type PathLayout,
   type PlacedEvent,
-} from "@/lib/pathGraph";
+} from "@/features/hero/pathGraphLayout";
 
 /*
  * Figure 0 (spec 0008): the path from the first line of code to a degree,

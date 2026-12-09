@@ -1,7 +1,7 @@
-import CopyButton from "@/components/CopyButton";
+import CopyButton from "@/features/references/CopyButton";
 import { PaperSection, Statement } from "@/components/Paper";
-import PaperPlane from "@/components/PaperPlane";
-import ReferenceRows from "@/components/ReferenceRows";
+import PaperPlane from "@/features/references/PaperPlane";
+import ReferenceRows from "@/features/references/ReferenceRows";
 import { profile, references } from "@/data/profile";
 
 // For "Cite this page": a BibTeX entry, the way papers are cited.

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { rosePath } from "@/components/RoseCurve";
-import ScrollFrame from "@/components/ScrollFrame";
+import ScrollFrame from "@/features/theorems/ScrollFrame";
 import type { NumberedProject } from "@/data/projects";
 
 /*

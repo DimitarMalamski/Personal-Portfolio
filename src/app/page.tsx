@@ -1,9 +1,9 @@
-import Hero from "@/components/Hero";
+import Hero from "@/features/hero/Hero";
 import Footer from "@/components/Footer";
-import Definition from "@/sections/Definition";
-import Theorems from "@/sections/Theorems";
-import OpenProblems from "@/sections/OpenProblems";
-import References from "@/sections/References";
+import Definition from "@/features/definition/Definition";
+import Theorems from "@/features/theorems/Theorems";
+import OpenProblems from "@/features/open-problems/OpenProblems";
+import References from "@/features/references/References";
 import { profile, references, skills } from "@/data/profile";
 
 // Structured data so search engines know who the page is about.

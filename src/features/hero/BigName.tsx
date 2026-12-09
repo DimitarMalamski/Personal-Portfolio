@@ -1,4 +1,4 @@
-import NameFit from "@/components/NameFit";
+import NameFit from "@/features/hero/NameFit";
 
 /*
  * The name, set so large it fills its column exactly, on a red rule (spec

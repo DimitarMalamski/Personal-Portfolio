@@ -1,6 +1,6 @@
-import BigName from "@/components/BigName";
-import FrontMatter from "@/components/FrontMatter";
-import PathGraph from "@/components/PathGraph";
+import BigName from "@/features/hero/BigName";
+import FrontMatter from "@/features/hero/FrontMatter";
+import PathGraph from "@/features/hero/PathGraph";
 import { pathEvents, pathYears } from "@/data/path";
 import { decimalYear, frontMatter, profile, references } from "@/data/profile";
 

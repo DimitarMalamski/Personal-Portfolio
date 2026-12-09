@@ -1,6 +1,6 @@
 import { PaperSection } from "@/components/Paper";
 import MarginNote from "@/components/MarginNote";
-import PlateStrip from "@/components/PlateStrip";
+import PlateStrip from "@/features/theorems/PlateStrip";
 import { cameFromText } from "@/components/Proof";
 import { plateOrder } from "@/data/projects";
 

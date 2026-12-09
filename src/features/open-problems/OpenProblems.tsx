@@ -1,7 +1,7 @@
 import GoldenSpiral, {
   GoldenSpiralNote,
   type SpiralSquare,
-} from "@/components/GoldenSpiral";
+} from "@/features/open-problems/GoldenSpiral";
 import MarginDoodle from "@/components/MarginDoodle";
 import MarginNote from "@/components/MarginNote";
 import { PaperSection, Statement } from "@/components/Paper";
