@@ -183,7 +183,7 @@ the cover, the rest of the title block (the statement label in the
 margin, the meta line, `CameFrom`, `LeadsTo`), the proof as steps, the
 links, then "← Previous project" / "Next project →".
 
-- `ProjectCover` (`components/ProjectCover.tsx`): the cover, like the first
+- `ProjectCover` (`features/project-page/ProjectCover.tsx`): the cover, like the first
   page of a chapter. About one window tall (`min-height: 100svh`, the
   navbar included; 80svh on phones), content centred. "← All projects" at
   the top left, on the content's left edge. The project's rose
@@ -198,7 +198,7 @@ links, then "← Previous project" / "Next project →".
   The title and theorem are always in the HTML. In print only the label,
   title and theorem remain. `example` (on `/system`) makes it as tall as
   its content and the title a plain paragraph.
-- `ProofSteps` (`components/ProofSteps.tsx`): a proof as numbered steps,
+- `ProofSteps` (`features/project-page/ProofSteps.tsx`): a proof as numbered steps,
   one per proof line in `projects.ts`. "Proof." (italic) hangs in the
   margin from `lg`. A 1px `--pen` hairline joins numbered circles (40px,
   32px on phones; 1.5px `--pen` outline on `--paper`, 15px lining figures).
@@ -270,14 +270,14 @@ At most one or two marks per statement. Marks are emphasis, not decoration.
 | `BuildDiagram` | "How it is built" on a project page (data in `src/data/builds.ts`): an SVG of the project's parts. Its own parts are boxes with 1.5px `--pen` hairlines (a hexagon for a hexagonal domain), a team's parts `--graphite`, and things outside the project (a database, OpenAI, a visitor) dashed `--graphite`; arrows are open, hand-drawn `--graphite` heads meaning "uses"; a plain line means "part of"; optional rings in faint `--pen` (the layers of a hexagonal architecture) with 15px small-caps labels. Labels 19 units, notes 15 units in the viewBox (1000 wide). Pointing at or focusing a part lights it and its direct connections in `--margin` (the part gets a 7% `--margin` wash) and steps the rest back to 25% (only strokes and words; fills stay opaque), 200ms, instant with reduced motion. Lines and boxes draw themselves once when scrolled into view (InkReveal); dashed outlines fade in. Every part is focusable and named ("JPA adapters (3 repository adapters). Uses Domain, PostgreSQL."), and a hidden paragraph describes the whole figure. Below `lg` it keeps a 56rem width and scrolls sideways; in print it is static. A hand note on wide screens, beside its caption, pointing up at it: "point at a part / to see what it talks to". A `flow` diagram (CareerPath's CI pipeline: one row of stages, with `--pen` lines above them naming the branch each part runs on) reads its arrows as "then" ("Trivy (image scan). Then Docker images. After Integration tests."), and takes its own name (`label`) and caption. Every label comes from FACTS.md (facts read from code are listed there as sourced). |
 | `InkShot` | A project screenshot drawn in pen ink with the plates' `--shot-*` treatment, at full content width (a lead screenshot) or four to a row (the gallery). On hover or keyboard focus it shows its real colours (250ms, instant with reduced motion). A click or tap opens it large in its real colours in a modal `<dialog>` (`.ink-shot-dialog`: `--paper` frame, dimmed backdrop, a "Close" button; Esc or any click closes it, and focus returns to the screenshot). The lead one carries a small hand tag "hover for colour, click to zoom" ("tap to zoom" on touch) that fades. Alt text "Screenshot of <page> in <project>". In print, real colours. A project without screenshots shows its rose, large, instead. |
 | `ProofChart` | Line chart in a proof: dashed reference series vs solid main series, drawn at real pixel width so labels stay 12px on phones, with a plain-language takeaway underneath. |
-| `PathGraph` | The hero's Figure 0 (spec 0008): the path from the first line of code to a degree. A time axis with a tick and a year each January (`--graphite`, 14 units), no vertical axis; one smooth S-curve in `--pen` rising from bottom left to top right (its height has no units, it only shows growth), solid (2.6) up to now and dashed (2) after it. A dot per event (`pathEvents` in `src/data/path.ts`, built from `profile.ts` and `projects.ts`), filled `--pen`, open (`--paper` fill) when still to come, with a `--rule` leader to a two-line label: the title (15 units, `--ink`) and a note (13 units, `--graphite`). Labels alternate above and below and are placed when the page is built (`lib/pathGraph.ts`) so none covers another label, a dot, a leader or the curve: centred if there is room, else starting or ending at the dot, else further out, else on the other side. A project's label is a link to its page (title in `--pen`, underlined), with a `--margin` ring round the label on keyboard focus; an event with several projects ends its note with their names, each a link (the usual focus ring). "now" is a `--margin` dot with the hand-lettered "now" (Caveat), worked out when the page is built (`decimalYear`, like the golden spiral). The figure is drawn at four widths so its text stays near its real size: a compact one for phones (numbers instead of labels, and the events as a numbered list under the figure, project names linked), and one each for tablets, laptops and wide screens (760, 960 and 1180 units; at most 85rem wide); only the one for the screen shows. From tablets up, with motion (`pinned`): the figure stays under the navbar (`position: sticky`) while the page scrolls through 2.4 screens, scaled to fit the window's height; `PathGraphPin` sets `--pg-p` (0–1) from the scroll, and the stylesheet draws the solid line (dash offset), shows each event as the line reaches it (opacity), then "now", then the dashed future and the events on it; a hand note "scroll ↓" in `--margin` shows until the drawing starts. Phones and figures that are not pinned draw once as they scroll in (InkReveal, 1.8s). Reduced motion, no JavaScript and print: complete at once, not pinned. Only dash offsets and opacity change. The SVG has a title and a description; tablets up, the events are also an ordered list for screen readers only. Caption: "Figure 0. From the first line of code to a degree. Solid = done, dashed = still to come." |
+| `PathGraph` | The hero's Figure 0 (spec 0008): the path from the first line of code to a degree. A time axis with a tick and a year each January (`--graphite`, 14 units), no vertical axis; one smooth S-curve in `--pen` rising from bottom left to top right (its height has no units, it only shows growth), solid (2.6) up to now and dashed (2) after it. A dot per event (`pathEvents` in `src/data/path.ts`, built from `profile.ts` and `projects.ts`), filled `--pen`, open (`--paper` fill) when still to come, with a `--rule` leader to a two-line label: the title (15 units, `--ink`) and a note (13 units, `--graphite`). Labels alternate above and below and are placed when the page is built (`features/hero/pathGraphLayout.ts`) so none covers another label, a dot, a leader or the curve: centred if there is room, else starting or ending at the dot, else further out, else on the other side. A project's label is a link to its page (title in `--pen`, underlined), with a `--margin` ring round the label on keyboard focus; an event with several projects ends its note with their names, each a link (the usual focus ring). "now" is a `--margin` dot with the hand-lettered "now" (Caveat), worked out when the page is built (`decimalYear`, like the golden spiral). The figure is drawn at four widths so its text stays near its real size: a compact one for phones (numbers instead of labels, and the events as a numbered list under the figure, project names linked), and one each for tablets, laptops and wide screens (760, 960 and 1180 units; at most 85rem wide); only the one for the screen shows. From tablets up, with motion (`pinned`): the figure stays under the navbar (`position: sticky`) while the page scrolls through 2.4 screens, scaled to fit the window's height; `PathGraphPin` sets `--pg-p` (0–1) from the scroll, and the stylesheet draws the solid line (dash offset), shows each event as the line reaches it (opacity), then "now", then the dashed future and the events on it; a hand note "scroll ↓" in `--margin` shows until the drawing starts. Phones and figures that are not pinned draw once as they scroll in (InkReveal, 1.8s). Reduced motion, no JavaScript and print: complete at once, not pinned. Only dash offsets and opacity change. The SVG has a title and a description; tablets up, the events are also an ordered list for screen readers only. Caption: "Figure 0. From the first line of code to a degree. Solid = done, dashed = still to come." |
 | `.graph-paper` | Squared paper (20px squares). Only behind the hero and the graph. |
 
-### 5.6 Hero (`components/Hero.tsx`, spec 0008)
+### 5.6 Hero (`features/hero/Hero.tsx`, spec 0008)
 
 The first screen, like a book's title page set very large:
 
-- **The name** (`BigName`, `components/BigName.tsx`): `profile.name`, the
+- **The name** (`BigName`, `features/hero/BigName.tsx`): `profile.name`, the
   page's only `h1`, in STIX Two Text 500 with −0.02em tracking, sized so it
   fills the content column exactly on one line at every width: its size is
   the column's width in container units over `--name-k`, the name's width
@@ -298,7 +298,7 @@ The first screen, like a book's title page set very large:
   boxes, the arrow in `--margin`, a quiet italic note under each (§2
   Theorems, PDF). On hover or focus a red pen line draws under them
   (500ms; at once with reduced motion). They do not print.
-- **The front matter** (`components/FrontMatter.tsx`), set as the key of
+- **The front matter** (`features/hero/FrontMatter.tsx`), set as the key of
   Figure 0: a hairline `--rule`, then three labelled fields, each with its
   mark from the graph: the red dot for Now, the open dot for Next, a pen
   for Contact (`frontMatter` in `profile.ts`; Contact reuses the email,
@@ -327,7 +327,7 @@ shown), `Footer`, `InkReveal` (plays ink marks once as they scroll in).
 
 **§4 References** (spec 0007):
 
-- `ReferenceRows` (`components/ReferenceRows.tsx`): one row per entry in
+- `ReferenceRows` (`features/references/ReferenceRows.tsx`): one row per entry in
   `references` (`profile.ts`), between `--rule` hairlines (one above the
   first, one under each). Columns: "[1]" in `--graphite`; a 28px line
   icon in `--pen` (1.6 stroke, round caps; our own drawings, never brand
@@ -347,7 +347,7 @@ shown), `Footer`, `InkReveal` (plays ink marks once as they scroll in).
   phones the line under the title runs on under the arrow, so the address
   has room. In print: the rows with their addresses written out, no
   arrows, no copy.
-- `PaperPlane` (`components/PaperPlane.tsx`): a large paper plane in
+- `PaperPlane` (`features/references/PaperPlane.tsx`): a large paper plane in
   `--pen` (2.4 stroke) with a dashed `--graphite` loop from its tail; it
   draws itself once as it scrolls in (`ink-draw`; the loop fades in).
   Under its wing the hand note "click to send it ↑" (Caveat, `--pen`). It
@@ -368,7 +368,7 @@ The cross-reference slip (§5.2) is not one of them: it uses the theme's
 `--paper` and a pencil hairline, with no shadow, because it is a page of
 the paper itself.
 
-### 5.9 Living style guide (`app/system/page.tsx`, `components/TokenSwatches.tsx`)
+### 5.9 Living style guide (`app/system/page.tsx`, `features/system/TokenSwatches.tsx`)
 
 `/system` shows the whole system with the real components, written as an
 appendix to the paper (Appendix N, parts N.1–N.9). It is public but
