@@ -13,6 +13,7 @@ is approved when Dimitar says so; the date goes in its status line.
 | [0005](0005-cover-and-proof-steps.md) | Project pages open with a cover (the rose draws itself), then the proof as numbered steps with evidence to open | approved |
 | [0006](0006-open-problems-golden-spiral.md) | §3 Open problems gets a golden spiral figure: one Fibonacci square per semester, with "what is this curve?" | approved |
 | [0007](0007-references-rows-and-paper-plane.md) | §4 References: four rows with drawn icons and a copy icon; a paper plane on the right opens the email | approved |
+| [0008](0008-hero-big-name-and-path-graph.md) | The first screen: the name huge across the width, then his path as a scroll-drawn graph (Figure 0) | approved |
 
 ## Template
 
