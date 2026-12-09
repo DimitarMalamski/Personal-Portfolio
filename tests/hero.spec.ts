@@ -43,6 +43,14 @@ test("the name is the only h1 and fills its column on one line", async ({
       "Dimitar Malamski",
     );
 
+    // Wait until NameFit has run (after hydration) and the name fits.
+    await expect
+      .poll(() =>
+        page
+          .locator("h1.big-name")
+          .evaluate((h) => h.scrollWidth - h.clientWidth),
+      )
+      .toBeLessThanOrEqual(0);
     const fit = await page.locator("h1.big-name").evaluate((h) => {
       const letters = h
         .querySelector(".big-name-letters")!

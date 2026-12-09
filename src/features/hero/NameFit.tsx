@@ -16,12 +16,16 @@ export default function NameFit() {
         const letters = name.querySelector<HTMLElement>(".big-name-letters");
         const width = name.clientWidth;
         if (!letters || !width) return;
-        const k = parseFloat(
-          getComputedStyle(name).getPropertyValue("--name-k"),
-        );
-        const ratio = letters.getBoundingClientRect().width / width;
-        if (k && Math.abs(ratio - 1) > 0.002) {
-          name.style.setProperty("--name-k", (k * ratio).toFixed(4));
+        // A few passes: where glyph widths are rounded to whole pixels
+        // (Chrome on Linux), one correction can land a pixel or two off.
+        for (let pass = 0; pass < 4; pass++) {
+          const k = parseFloat(
+            getComputedStyle(name).getPropertyValue("--name-k"),
+          );
+          const ratio = letters.getBoundingClientRect().width / width;
+          if (!k || (ratio <= 1 && ratio > 0.998)) break;
+          // Never wider than the column: aim a hair inside it.
+          name.style.setProperty("--name-k", (k * ratio * 1.001).toFixed(4));
         }
       });
     };
