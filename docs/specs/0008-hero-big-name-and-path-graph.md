@@ -142,3 +142,10 @@ Full-Stack", "semester 4: Runway, Dropout Predictor", "Keenfinity Group",
    win32 baselines updated on purpose.
 7. `docs/DESIGN_SYSTEM.md` has the big name and the path graph, with
    examples on `/system`.
+
+## Change (December 9, 2026, after the build)
+
+Dimitar: "move the buttons … below the graph … so the name is in the
+center and it is cleaner". The first screen now holds only the name and
+the tagline, centred vertically, with equal space left and right. "View
+projects" and "CV", then the front matter, come after Figure 0.
