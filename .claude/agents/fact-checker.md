@@ -16,8 +16,8 @@ interview.**
    awaiting approval" and "Known differences between the code and these
    facts". Read `docs/CONTENT_STYLE.md`.
 2. Find the text that changed: `git diff redesign/drawn-by-math...HEAD`
-   (content lives mostly in `src/data/` and `src/app/`). If asked to check
-   the whole site, read every file in `src/data/` and every page.
+   (content lives mostly in `src/data/`, `src/features/` and `src/app/`). If asked to check
+   the whole site, read every file in `src/data/`, the components in `src/features/`, and every page.
 
 ## Check each statement
 

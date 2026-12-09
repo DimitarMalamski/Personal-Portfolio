@@ -21,6 +21,32 @@ The rules are in `docs/` (start with `docs/README.md`). Order of authority:
 - **Never push, merge into `main`, or deploy without Dimitar's explicit OK.**
 - **Checks:** `npm run check` must pass before review (`docs/CHECKS.md`).
 
+## Where things go
+
+```
+src/
+  app/          routes only: pages, metadata, OG image, sitemap
+  features/     one folder per part of the site, with its components and CSS
+    hero/  definition/  theorems/  open-problems/  references/
+    project-page/  system/ (the /system appendix: examples.ts, parts/)
+  components/   shared building blocks (Paper, MarginNote, Marked, Navbar…)
+  styles/       shared CSS (tokens, ink, layout, print); globals.css imports
+                every CSS file in cascade order
+  data/         content (from docs/FACTS.md): profile, projects, path, builds
+  lib/          pure logic with no UI (Fourier series, the hero path)
+  hooks/        shared React hooks
+tests/          Playwright browser checks; visual baselines in __screenshots__
+scripts/        dev scripts (shots.mjs)
+docs/           the rules, specs, decisions and inspiration
+```
+
+- A new part of the site gets its own `src/features/<part>/` folder; its CSS
+  file goes there too and is added to `src/app/globals.css` at the right
+  place in the cascade.
+- Something used by two or more parts moves to `src/components/` (and its
+  CSS to `src/styles/`).
+- Node 22 (`.nvmrc`), the same as CI.
+
 ## Commands
 
 ```

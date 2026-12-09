@@ -27,7 +27,7 @@ system exactly.
 - **Only tokens** for colour, only the type scale for sizes, existing
   components first. Never hard-code a colour.
 - A new component gets its entry in `docs/DESIGN_SYSTEM.md` §5 and an
-  example on `/system` (`src/app/system/page.tsx`), in the same branch.
+  example on `/system` (a part file in `src/features/system/parts/`), in the same branch.
 - Content must come from `docs/FACTS.md`. Never invent a fact, number,
   date or claim. If the spec's text is not there, stop and ask.
 - Animation must respect reduced motion, and content must never wait for
