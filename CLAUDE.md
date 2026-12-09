@@ -51,7 +51,10 @@ docs/           the rules, specs, decisions and inspiration
 
 ```
 npm run dev          # local development
-npm run check        # lint, types, build, browser checks
+npm run check        # lint, types, unit tests, build, browser checks
+npm run test:unit    # unit tests for the maths (fast)
+npm run format       # format the code (Prettier; run before committing)
+npm run knip         # unused files, exports and packages
 npm run lighthouse   # speed and quality budget (after a build)
 npm run shots -- /   # screenshots for review, saved to .shots/
 ```

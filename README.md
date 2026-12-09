@@ -10,7 +10,8 @@ Live: [dimitarmalamski.com](https://dimitarmalamski.com/)
 
 - Next.js 16 (App Router) and React 19, with the React Compiler
 - TypeScript, Tailwind CSS 4
-- Playwright (with axe for accessibility) and Lighthouse CI for checks
+- Playwright (with axe for accessibility), Vitest, Lighthouse CI, Knip and
+  Prettier for checks
 - GitHub Actions for CI, Vercel for hosting
 
 ## Running locally
@@ -20,7 +21,7 @@ Node 22 (see `.nvmrc`).
 ```bash
 npm install
 npm run dev          # http://localhost:3000
-npm run check        # lint, types, build and browser checks
+npm run check        # lint, types, unit tests, build and browser checks
 npm run lighthouse   # speed and quality budget (after a build)
 npm run shots -- /   # screenshots for review, saved to .shots/
 ```

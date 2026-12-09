@@ -10,7 +10,10 @@ dark mode.
 | Check | Tool | Fails when |
 |---|---|---|
 | Lint | ESLint | The code breaks a lint rule. |
+| Format | Prettier (`.prettierrc.json`) | The code is not formatted. Run `npm run format`. Markdown is left as written. |
 | Types | TypeScript | The code has a type error. |
+| Unused code | Knip | A file, export or package is no longer used. |
+| Maths | Vitest (`tests/unit/`) | A pure function gives a wrong result: the Fourier series, the path graph's layout, dates and semester states. |
 | Build | Next.js | The site does not build. |
 | Accessibility | axe (`tests/a11y.spec.ts`) | Any page breaks WCAG 2.2 AA: contrast, labels, headings, keyboard names. |
 | Pages | Playwright (`tests/pages.spec.ts`) | A page has an error, scrolls sideways, hides content without JavaScript or with reduced motion, shows a colour below AA on `/system`, or exposes the `/draw` tool. |
@@ -23,7 +26,10 @@ New pages are checked automatically: the list comes from the project data
 ## Running them on your computer
 
 ```
-npm run check          # lint, types, build and all browser checks
+npm run check          # lint, types, unit tests, build and all browser checks
+npm run test:unit      # only the unit tests (fast, no build needed)
+npm run format         # format the code with Prettier
+npm run knip           # list unused files, exports and packages
 npm run lighthouse     # speed and quality (needs a build first)
 npm test               # only the browser checks (needs a build first)
 ```
