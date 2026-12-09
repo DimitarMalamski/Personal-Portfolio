@@ -323,6 +323,17 @@ body {
   color: #6b5418;
 }
 
+/* §1's sidebar: the note and the tools fill the column beside the story. */
+.sticky-note-wide {
+  max-width: none;
+}
+
+.tools-box {
+  border: 1px solid var(--rule);
+  padding: 1rem 1.25rem 1.25rem;
+  background: color-mix(in srgb, var(--paper) 94%, var(--ink) 6%);
+}
+
 /* Figures inside tables and charts line up. */
 .tabular {
   font-variant-numeric: lining-nums tabular-nums;

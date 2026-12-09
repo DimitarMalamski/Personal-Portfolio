@@ -101,7 +101,9 @@ white.
    ● Now        ○ Next         ✎ Contact [1] [2] [3]   <- the figure's key
 
  body = notebook page (left-aligned, one column)
-  §1 │ Definition 1.1. ...
+  §1 │ Definition 1.1, Remarks 1.2–1.3   [ right now note ] [ Notation 1.4 tools ]
+     │ (the story on the left; a sidebar on the right that stays in view;
+     │  the note and tools side by side from 2xl, under the story below lg)
   §2 │ Theorems   [ Figure: plate strip, edge to edge ]   Theorem 2.1 ... ∎
   §3 │ Open problems          [ Figure 2: golden spiral ]
   §4 │ Exercise 4.1, [1]–[4] as rows      [ paper plane ]
