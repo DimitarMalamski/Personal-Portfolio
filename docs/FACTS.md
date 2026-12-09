@@ -26,6 +26,7 @@ for Dimitar to approve).
 | Mathematics high school "Academic Sergey Pavlovich Korolyov", Blagoevgrad, 2019–2024 | confirmed |
 | High school diploma grade: 5.96 / 6.00 (confirmed by Dimitar, December 2026) | confirmed |
 | SoftUni (Software University, private programming academy in Sofia): started 2021, alongside high school | confirmed |
+| He first learned to code in high school; SoftUni (from 2021) was programming at a more advanced level. So SoftUni is not "his first line of code". (Confirmed by Dimitar, December 2026.) | confirmed |
 | SoftUni diploma "Software Engineer with C#", April 2024, Excellent (6.00/6.00). His first diploma. | confirmed |
 | SoftUni diploma "C# Full-Stack Developer", October 2026, Excellent (6.00/6.00) | confirmed |
 | SoftUni is finished. After the first diploma (April 2024) he took about a two-year break; an extra course in summer 2026, after his second year at Fontys, completed the second diploma (October 2026). On the site: "2021 – 2024, then 2026". | confirmed |
@@ -91,6 +92,9 @@ with SQL Server, Identity, the Admin and Identity areas and NUnit tests.
   multi-file upload. *(confirmed)*
 - Privacy by design: identifiers are masked before any call to an external
   LLM. *(confirmed)*
+- The build diagram on its page may show the flow Log files → Masking →
+  Document search → External LLM → Claim check → Report (approved by
+  Dimitar, December 2026). *(confirmed)*
 - **No** confidential details, internal names or repository links.
 
 ### Nanko (volunteer, Jun – Aug 2026)
@@ -107,6 +111,8 @@ with SQL Server, Identity, the Admin and Identity areas and NUnit tests.
 
 - Upload a garment, get outfit suggestions. 19 documented experiments.
   *(confirmed)*
+- The idea came from his interest in fashion. *(confirmed by Dimitar,
+  December 2026)*
 - 90 targeted training images raised real-world garment-type accuracy from
   75.0% to 88.75% (80-image test set). *(confirmed)*
 - MobileNetV3 replaced ResNet34 as the style model: best real-world style
