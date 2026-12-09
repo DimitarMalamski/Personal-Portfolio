@@ -14,11 +14,11 @@ document and that page disagree, fix the page.
    ballpoint ink; dark mode is a classroom blackboard with chalk. Every
    element should feel like it belongs in one of those two places.
 2. **One bold thing: the first screen.** The name, set huge across the
-   column, and Figure 0 under it, the path from the first line of code to a
+   column, and Figure 0 under it, the path from SoftUni to a
    degree (spec 0008), are the loudest elements. Everything else stays
    quiet.
 3. **Every mark means something.** Section numbers, statement labels
-   (Definition, Theorem, Lemma), Proof and ∎ come from the paper format; the
+   (Definition, Theorem, Lemma) and Proof come from the paper format; the
    red margin line is the notebook. Nothing is purely decorative except the
    margin doodles, which are explicitly the owner's hand.
 4. **Content first, in 30–60 seconds.** Recruiters must see who Dimitar is and
@@ -98,13 +98,13 @@ white.
    2021  2022  …  2026  2027  2028
    See the projects ↓    Open my CV ↗    <- big words, red line on hover
    ───────────────────────────────────────
-   ● Now        ○ Next         ✎ Contact [1] [2] [3]   <- the figure's key
+   ● Now        ○ Studying     ✎ Contact [1] [2] [3]   <- the figure's key
 
  body = notebook page (left-aligned, one column)
   §1 │ Definition 1.1, Remarks 1.2–1.3   [ right now note ] [ Notation 1.4 tools ]
      │ (the story on the left; a sidebar on the right that stays in view;
      │  the note and tools side by side from 2xl, under the story below lg)
-  §2 │ Theorems   [ Figure: plate strip, edge to edge ]   Theorem 2.1 ... ∎
+  §2 │ Theorems   [ Figure: plate strip, edge to edge ]   Theorem 2.1 ...  
   §3 │ Open problems          [ Figure 2: golden spiral ]
   §4 │ Exercise 4.1, [1]–[4] as rows      [ paper plane ]
      ^ red margin line; section numbers and labels hang in the margin
@@ -169,7 +169,6 @@ here in the same branch.
 | `PaperSection` | A numbered section (§1–§4) with its title hanging in the margin. `bleed` makes it the size container for a full-bleed figure. |
 | `StatementLabel` | "Definition 1.1.", "Theorem 2.3." in small caps, hanging in the margin on large screens. |
 | `Statement` | A labelled statement: label + body. In §3 each problem or conjecture is followed by a one-line status: "Status" in small caps, then 15px `--graphite` text, upright. |
-| `Qed` | The ∎ that ends a proof or the page. |
 
 ### 5.2 Proofs (`components/Proof.tsx`)
 
@@ -217,7 +216,7 @@ links, then "← Previous project" / "Next project →".
   find-in-page) opens its step. After the steps: "Built with …" (15px
   `--graphite`), then a line with "open all steps" / "close all steps"
   (15px `--pen`, `ProofStepsControl`, only with JavaScript and only when
-  more than one step has evidence) and the ∎ at its end. A hand note on
+  more than one step has evidence). No ∎: the owner prefers proofs without it. A hand note on
   wide screens beside the first open step: "click a step / to see its
   evidence". The summary's name is "Step n: <text>"; its state is the
   native `<details>` state. In print every step is open, without toggles
@@ -270,7 +269,7 @@ At most one or two marks per statement. Marks are emphasis, not decoration.
 | `BuildDiagram` | "How it is built" on a project page (data in `src/data/builds.ts`): an SVG of the project's parts. Its own parts are boxes with 1.5px `--pen` hairlines (a hexagon for a hexagonal domain), a team's parts `--graphite`, and things outside the project (a database, OpenAI, a visitor) dashed `--graphite`; arrows are open, hand-drawn `--graphite` heads meaning "uses"; a plain line means "part of"; optional rings in faint `--pen` (the layers of a hexagonal architecture) with 15px small-caps labels. Labels 19 units, notes 15 units in the viewBox (1000 wide). Pointing at or focusing a part lights it and its direct connections in `--margin` (the part gets a 7% `--margin` wash) and steps the rest back to 25% (only strokes and words; fills stay opaque), 200ms, instant with reduced motion. Lines and boxes draw themselves once when scrolled into view (InkReveal); dashed outlines fade in. Every part is focusable and named ("JPA adapters (3 repository adapters). Uses Domain, PostgreSQL."), and a hidden paragraph describes the whole figure. Below `lg` it keeps a 56rem width and scrolls sideways; in print it is static. A hand note on wide screens, beside its caption, pointing up at it: "point at a part / to see what it talks to". A `flow` diagram (CareerPath's CI pipeline: one row of stages, with `--pen` lines above them naming the branch each part runs on) reads its arrows as "then" ("Trivy (image scan). Then Docker images. After Integration tests."), and takes its own name (`label`) and caption. Every label comes from FACTS.md (facts read from code are listed there as sourced). |
 | `InkShot` | A project screenshot drawn in pen ink with the plates' `--shot-*` treatment, at full content width (a lead screenshot) or four to a row (the gallery). On hover or keyboard focus it shows its real colours (250ms, instant with reduced motion). A click or tap opens it large in its real colours in a modal `<dialog>` (`.ink-shot-dialog`: `--paper` frame, dimmed backdrop, a "Close" button; Esc or any click closes it, and focus returns to the screenshot). The lead one carries a small hand tag "hover for colour, click to zoom" ("tap to zoom" on touch) that fades. Alt text "Screenshot of <page> in <project>". In print, real colours. A project without screenshots shows its rose, large, instead. |
 | `ProofChart` | Line chart in a proof: dashed reference series vs solid main series, drawn at real pixel width so labels stay 12px on phones, with a plain-language takeaway underneath. |
-| `PathGraph` | The hero's Figure 0 (spec 0008): the path from the first line of code to a degree. A time axis with a tick and a year each January (`--graphite`, 14 units), no vertical axis; one smooth S-curve in `--pen` rising from bottom left to top right (its height has no units, it only shows growth), solid (2.6) up to now and dashed (2) after it. A dot per event (`pathEvents` in `src/data/path.ts`, built from `profile.ts` and `projects.ts`), filled `--pen`, open (`--paper` fill) when still to come, with a `--rule` leader to a two-line label: the title (15 units, `--ink`) and a note (13 units, `--graphite`). Labels alternate above and below and are placed when the page is built (`features/hero/pathGraphLayout.ts`) so none covers another label, a dot, a leader or the curve: centred if there is room, else starting or ending at the dot, else further out, else on the other side. A project's label is a link to its page (title in `--pen`, underlined), with a `--margin` ring round the label on keyboard focus; an event with several projects ends its note with their names, each a link (the usual focus ring). "now" is a `--margin` dot with the hand-lettered "now" (Caveat), worked out when the page is built (`decimalYear`, like the golden spiral). The figure is drawn at four widths so its text stays near its real size: a compact one for phones (numbers instead of labels, and the events as a numbered list under the figure, project names linked), and one each for tablets, laptops and wide screens (760, 960 and 1180 units; at most 85rem wide); only the one for the screen shows. From tablets up, with motion (`pinned`): the figure stays under the navbar (`position: sticky`) while the page scrolls through 2.4 screens, scaled to fit the window's height; `PathGraphPin` sets `--pg-p` (0–1) from the scroll, and the stylesheet draws the solid line (dash offset), shows each event as the line reaches it (opacity), then "now", then the dashed future and the events on it; a hand note "scroll ↓" in `--margin` shows until the drawing starts. Phones and figures that are not pinned draw once as they scroll in (InkReveal, 1.8s). Reduced motion, no JavaScript and print: complete at once, not pinned. Only dash offsets and opacity change. The SVG has a title and a description; tablets up, the events are also an ordered list for screen readers only. Caption: "Figure 0. From the first line of code to a degree. Solid = done, dashed = still to come." |
+| `PathGraph` | The hero's Figure 0 (spec 0008): the path from SoftUni to a degree. A time axis with a tick and a year each January (`--graphite`, 14 units), no vertical axis; one smooth S-curve in `--pen` rising from bottom left to top right (its height has no units, it only shows growth), solid (2.6) up to now and dashed (2) after it. A dot per event (`pathEvents` in `src/data/path.ts`, built from `profile.ts` and `projects.ts`), filled `--pen`, open (`--paper` fill) when still to come, with a `--rule` leader to a two-line label: the title (15 units, `--ink`) and a note (13 units, `--graphite`). Labels alternate above and below and are placed when the page is built (`features/hero/pathGraphLayout.ts`) so none covers another label, a dot, a leader or the curve: centred if there is room, else starting or ending at the dot, else further out, else on the other side. A project's label is a link to its page (title in `--pen`, underlined), with a `--margin` ring round the label on keyboard focus; an event with several projects ends its note with their names, each a link (the usual focus ring). "now" is a `--margin` dot with the hand-lettered "now" (Caveat), worked out when the page is built (`decimalYear`, like the golden spiral). The figure is drawn at four widths so its text stays near its real size: a compact one for phones (numbers instead of labels, and the events as a numbered list under the figure, project names linked), and four for wider screens (660, 760, 960 and 1180 units; at most 85rem wide), of which only the one nearest the figure's own width shows (a container query: 660 below 700px, 760 up to 860px, 960 up to 1120px, 1180 above), so its text stays near its real size. From tablets up, with motion (`pinned`): the figure stays under the navbar (`position: sticky`) while the page scrolls through 2.4 screens, scaled to fit the window's height; `PathGraphPin` sets `--pg-p` (0–1) from the scroll, and the stylesheet draws the solid line (dash offset), shows each event as the line reaches it (opacity), then "now", then the dashed future and the events on it; a hand note "scroll ↓" in `--margin` shows until the drawing starts. Phones and figures that are not pinned draw once as they scroll in (InkReveal, 1.8s). Reduced motion, no JavaScript and print: complete at once, not pinned. Only dash offsets and opacity change. The SVG has a title and a description; tablets up, the events are also an ordered list for screen readers only. Caption: "Figure 0. From SoftUni to a degree. Solid = done, dashed = still to come." |
 | `.graph-paper` | Squared paper (20px squares). Only behind the hero and the graph. |
 
 ### 5.6 Hero (`features/hero/Hero.tsx`, spec 0008)

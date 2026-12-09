@@ -7,7 +7,7 @@ import { decimalYear, frontMatter, profile, references } from "@/data/profile";
 /*
  * The first screen (spec 0008): the name, set huge across the column on a
  * red rule, its letters rising into place, and the tagline, centred on
- * the first screen; then Figure 0, the path from the first line of code to
+ * the first screen; then Figure 0, the path from SoftUni to
  * a degree; then the two ways on (the projects, the CV) and the front
  * matter, set as the figure's key. The text is in the HTML and readable at
  * once; motion only plays with JavaScript and no reduced-motion preference.
@@ -91,8 +91,8 @@ export default function Hero() {
           to={pathYears.to}
           now={now}
           number="0"
-          title="Figure 0: my path from the first line of code to a degree"
-          caption="From the first line of code to a degree. Solid = done, dashed = still to come."
+          title="Figure 0: my path from SoftUni to a degree"
+          caption="From SoftUni to a degree. Solid = done, dashed = still to come."
           pinned
         />
 

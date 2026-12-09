@@ -10,7 +10,7 @@ import {
 } from "@/features/hero/pathGraphLayout";
 
 /*
- * Figure 0 (spec 0008): the path from the first line of code to a degree,
+ * Figure 0 (spec 0008): the path from SoftUni to a degree,
  * as a curve that rises over a time axis, with a dot and a two-line label
  * per event. Solid up to now, dashed after it; future events have open
  * dots. "now" is worked out when the page is built.
@@ -30,10 +30,12 @@ type Variant = {
   className: string;
 };
 
-type Size = "md" | "lg" | "xl";
+type Size = "sm" | "md" | "lg" | "xl";
 
-/* The compact one for phones; one per breakpoint from tablets up, about as
-   wide as the column there (720–800, 807–1062 and 1063px up). */
+/* The compact one for phones; from tablets up, the one nearest the figure's
+   own width (a container query), so its text shows at about its real size:
+   660 below 700px, 760 up to 860px, 960 up to 1120px, 1180 above. The
+   first one used also shows on any narrower tablet. */
 const COMPACT: Variant = {
   key: "s",
   width: 360,
@@ -45,14 +47,16 @@ const WIDE: Record<
   Size,
   { key: string; width: number; height: number; show: string }
 > = {
-  md: { key: "m", width: 760, height: 480, show: "md:block" },
-  lg: { key: "l", width: 960, height: 480, show: "lg:block" },
-  xl: { key: "x", width: 1180, height: 480, show: "xl:block" },
+  sm: { key: "t", width: 660, height: 480, show: "md:block" },
+  md: { key: "m", width: 760, height: 480, show: "@min-[700px]:block" },
+  lg: { key: "l", width: 960, height: 480, show: "@min-[860px]:block" },
+  xl: { key: "x", width: 1180, height: 480, show: "@min-[1120px]:block" },
 };
 const HIDE: Record<Size, string> = {
-  md: "md:hidden",
-  lg: "lg:hidden",
-  xl: "xl:hidden",
+  sm: "md:hidden",
+  md: "@min-[700px]:hidden",
+  lg: "@min-[860px]:hidden",
+  xl: "@min-[1120px]:hidden",
 };
 
 /** Keep events a little short of their line's end, so they show in full. */
@@ -69,7 +73,7 @@ function EventLabel({ e }: { e: PlacedEvent<PathEvent> }) {
       <text {...textProps} y={e.labelY + NOTE_SIZE + 4} className="pg-note">
         {event.note}
         {event.links?.map((l, i) => (
-          <Fragment key={l.href}>
+          <Fragment key={`${i}-${l.text}`}>
             {i > 0 ? ", " : " "}
             <a href={l.href} className="pg-inline-link">
               {l.text}
@@ -273,7 +277,7 @@ export default function PathGraph({
   caption,
   title,
   pinned = false,
-  sizes = ["md", "lg", "xl"],
+  sizes = ["sm", "md", "lg", "xl"],
   id = "path-graph",
   className = "",
 }: {
@@ -301,10 +305,11 @@ export default function PathGraph({
     .map((e) => `${e.title}, ${pathNote(e)}`)
     .join("; ")}.`;
 
-  // From tablets up: the given sizes, each shown at its breakpoint; the
-  // last one also covers every wider screen.
+  // From tablets up: the given sizes, each shown from its width; the last
+  // one also covers every wider figure.
   const wide = sizes.map((s, i): Variant => {
-    const { show, ...v } = WIDE[s];
+    const { show: from, ...v } = WIDE[s];
+    const show = i === 0 ? "md:block" : from;
     const next = sizes[i + 1];
     return {
       ...v,
@@ -314,7 +319,10 @@ export default function PathGraph({
   const variants = [COMPACT, ...wide];
 
   return (
-    <div className={`path-graph ${className}`} data-now={now.toFixed(3)}>
+    <div
+      className={`path-graph @container ${className}`}
+      data-now={now.toFixed(3)}
+    >
       <PathGraphPin pinned={pinned}>
         <div className="pg-stick">
           <figure className="pg-figure">
@@ -363,7 +371,7 @@ export default function PathGraph({
               <span className="text-graphite">
                 : {e.note}
                 {e.links?.map((l, j) => (
-                  <Fragment key={l.href}>
+                  <Fragment key={`${j}-${l.text}`}>
                     {j > 0 ? ", " : " "}
                     <a href={l.href} className="pg-list-link">
                       {l.text}

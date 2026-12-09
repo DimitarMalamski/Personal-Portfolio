@@ -14,6 +14,7 @@ describe("Figure 0 layout", () => {
   for (const [width, height, compact] of [
     // The sizes PathGraph draws: phone, tablet, laptop, wide.
     [360, 300, true],
+    [660, 480, false],
     [760, 480, false],
     [960, 480, false],
     [1180, 480, false],

@@ -33,7 +33,7 @@ export const frontMatter = [
     text: "Software Engineering Intern at Keenfinity Group, Eindhoven, until Feb 2027",
   },
   {
-    label: "Next",
+    label: "Studying",
     text: "Bachelor of ICT at Fontys, graduation expected June 2028",
   },
 ];

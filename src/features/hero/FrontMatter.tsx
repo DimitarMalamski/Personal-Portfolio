@@ -55,12 +55,15 @@ export default function FrontMatter({
 }) {
   return (
     <dl
-      className={`front-matter grid gap-x-10 gap-y-6 border-t border-rule pt-6 text-left sm:grid-cols-3 ${className}`}
+      className={`front-matter grid gap-x-10 gap-y-6 border-t border-rule pt-6 text-left sm:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_max-content] ${className}`}
     >
       {fields.map((f) => (
         // The mark sits inside the <dt> (a <dl> group may hold only <dt> and
         // <dd>), placed in the gutter on the left.
-        <div key={f.label} className={f.marker ? "relative pl-10" : ""}>
+        <div
+          key={f.label}
+          className={f.marker ? "relative min-w-0 pl-10" : "min-w-0"}
+        >
           <dt className="smallcaps text-[0.9375rem] text-graphite">
             {f.marker && <Marker kind={f.marker} />}
             {f.label}
@@ -74,7 +77,7 @@ export default function FrontMatter({
                     <span aria-hidden className="tabular text-pen">
                       [{i + 1}]
                     </span>
-                    <a href={link.href} className="fm-link">
+                    <a href={link.href} className="fm-link min-w-0">
                       {link.text}
                     </a>
                     {link.note && (

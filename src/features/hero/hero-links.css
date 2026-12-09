@@ -59,6 +59,8 @@
 /* Links numbered like a paper's references: ink, a pen line on hover. */
 .fm-link {
   color: var(--ink);
+  /* A long address may break rather than push the page sideways. */
+  overflow-wrap: anywhere;
   text-decoration: none;
   background-image: linear-gradient(var(--pen), var(--pen));
   background-size: 0 1px;

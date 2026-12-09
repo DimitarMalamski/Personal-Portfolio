@@ -2,7 +2,7 @@ import { axioms, fontysSemesters, openProblems } from "@/data/profile";
 import { projects } from "@/data/projects";
 
 /*
- * Figure 0 under the hero (spec 0008): the path from the first line of code
+ * Figure 0 under the hero (spec 0008): the path from SoftUni
  * to a degree, as events on a rising curve. Every fact is in docs/FACTS.md;
  * names and dates come from the other data files where they exist.
  */
