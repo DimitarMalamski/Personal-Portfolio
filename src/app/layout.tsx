@@ -53,13 +53,13 @@ export const viewport: Viewport = {
   ],
 };
 
-// Runs before the first paint, so a saved light/dark choice never flashes and
-// the hero drawing animates only where it should (wide screen, no
-// reduced-motion preference); elsewhere the finished drawing is shown.
-// data-motion (no reduced-motion preference) lets a project page's cover
-// draw itself; without JavaScript it is simply shown. data-js shows controls
-// that only work with JavaScript (the Email row's copy in §4).
-const bootScript = `(function(){var d=document.documentElement;d.dataset.js="on";try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")d.dataset.theme=t}catch(e){}if(!matchMedia("(prefers-reduced-motion: reduce)").matches){d.dataset.motion="on";if(innerWidth>=768)d.dataset.intro="play"}})()`;
+// Runs before the first paint, so a saved light/dark choice never flashes.
+// data-motion (no reduced-motion preference) lets things move: the hero's
+// name rises and its graph draws with scroll, a project page's cover draws
+// itself; without it (or without JavaScript) everything is simply shown.
+// data-js shows controls that only work with JavaScript (the Email row's
+// copy in §4).
+const bootScript = `(function(){var d=document.documentElement;d.dataset.js="on";try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")d.dataset.theme=t}catch(e){}if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.dataset.motion="on"})()`;
 
 export default function RootLayout({
   children,

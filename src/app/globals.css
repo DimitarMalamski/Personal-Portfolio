@@ -329,19 +329,6 @@ body {
 }
 
 /*
- * Hero intro. While html[data-intro] is set, the canvas animation plays and
- * the finished SVG drawing is hidden. The text is always visible.
- */
-html[data-intro] .hero-final {
-  opacity: 0;
-}
-
-html:not([data-intro]) .hero-canvas,
-html:not([data-intro]) .hero-skip {
-  display: none;
-}
-
-/*
  * The page column (NotebookColumn). Below `lg` it is a centred column.
  * From `lg` it uses the whole window (spec 0004): a 32px gutter, a 104px
  * margin column for section numbers and statement labels, a 24px gap, the
@@ -745,20 +732,13 @@ html:not([data-intro]) .hero-skip {
   .margin-note,
   #references button,
   a[href="#main"],
-  .hero-canvas,
-  .hero-skip,
-  #top .hero-actions,
-  #top details {
+  #top .hero-actions {
     display: none !important;
   }
 
   #top {
     min-height: auto !important;
     padding: 0 0 1rem !important;
-  }
-
-  .hero-final {
-    opacity: 1 !important;
   }
 
   .notebook-col {
@@ -1981,6 +1961,351 @@ html:not([data-js]) .copy-hand {
   }
 
   .ref-row {
+    break-inside: avoid;
+  }
+}
+
+/*
+ * The first screen (spec 0008). The name (BigName) fills its column: its
+ * size is the column's width (a size container) over the name's width in
+ * em, `--name-k`, measured for STIX Two Text at weight 500 (NameFit
+ * corrects it for the font that is showing). It sits on a 1.5px red rule;
+ * with html[data-motion] each letter rises from below the rule, clipped by
+ * it (700ms, 35ms apart, transform only).
+ */
+.big-name-box {
+  container-type: inline-size;
+}
+
+.big-name {
+  --name-k: 7.758;
+  margin: 0;
+  /* Letters below the rule are hidden; above it nothing is cut off. */
+  clip-path: inset(-0.5em 0 0 0);
+  padding-bottom: 0.02em;
+  border-bottom: 1.5px solid var(--margin);
+  font-size: calc(100cqw / var(--name-k));
+  font-weight: 500;
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.big-name-letters {
+  display: inline-block;
+}
+
+.big-name-letter {
+  display: inline-block;
+}
+
+.big-name-letter:last-child {
+  letter-spacing: 0;
+}
+
+html[data-motion] .big-name-letter {
+  animation: name-rise 700ms cubic-bezier(0.2, 0.9, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 35ms);
+}
+
+@keyframes name-rise {
+  from {
+    transform: translateY(110%);
+  }
+}
+
+/*
+ * The squared paper behind the hero fades out towards its end; with
+ * html[data-motion] it first appears from the top down, once (800ms).
+ */
+@property --paper-reveal {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.hero-paper {
+  --paper-reveal: 1000rem;
+  mask-image:
+    linear-gradient(black var(--paper-reveal), transparent calc(var(--paper-reveal) + 12rem)),
+    linear-gradient(black calc(100% - 50svh), transparent);
+  mask-composite: intersect;
+}
+
+html[data-motion] .hero-paper {
+  animation: paper-reveal 800ms ease-out;
+}
+
+@keyframes paper-reveal {
+  from {
+    --paper-reveal: -12rem;
+  }
+  to {
+    --paper-reveal: 100svh;
+  }
+}
+
+/*
+ * The path graph (PathGraph, spec 0008). `--pg-p` is how far it is drawn,
+ * 0 to 1: 1 by default (complete), set by PathGraphPin while pinned. From
+ * it: `--pg-d`, the solid line up to now; `--pg-f`, the dashed line after
+ * it. Each event shows when its line reaches it (`--at`). Only dash
+ * offsets and opacity change.
+ */
+@property --pg-p {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+.pg-pin {
+  --pg-p: 1;
+  --pg-top: 64;
+  --pg-d: clamp(0, calc((var(--pg-p) - 0.04) / 0.68), 1);
+  --pg-f: clamp(0, calc((var(--pg-p) - 0.78) / 0.14), 1);
+}
+
+.pg-svg {
+  width: 100%;
+  overflow: visible;
+}
+
+.pg-compact {
+  max-width: 30rem;
+}
+
+.pg-axis line {
+  stroke: var(--graphite);
+  stroke-width: 1;
+}
+
+.pg-year {
+  fill: var(--graphite);
+  font-size: 14px;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.pg-compact .pg-year {
+  font-size: 12px;
+}
+
+.pg-solid,
+.pg-future {
+  fill: none;
+  stroke: var(--pen);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pg-solid {
+  stroke-width: 2.6;
+  /* The gap is longer than the line, so no dot of the next dash shows. */
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: calc(1.001 - var(--pg-d));
+}
+
+.pg-future {
+  stroke-width: 2;
+  stroke-dasharray: 6 7;
+}
+
+.pg-future-mask {
+  stroke-width: 8;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: calc(1.001 - var(--pg-f));
+}
+
+.pg-compact .pg-solid {
+  stroke-width: 2.2;
+}
+
+.pg-compact .pg-future {
+  stroke-width: 1.6;
+  stroke-dasharray: 4 5;
+}
+
+.pg-event {
+  opacity: clamp(0, calc((var(--pg-d) - var(--at)) * 30), 1);
+}
+
+.pg-event[data-future] {
+  opacity: clamp(0, calc((var(--pg-f) - var(--at)) * 12), 1);
+}
+
+.pg-dot {
+  fill: var(--pen);
+  stroke: var(--pen);
+  stroke-width: 1.6;
+}
+
+.pg-event[data-future] .pg-dot {
+  fill: var(--paper);
+}
+
+.pg-leader {
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+.pg-title {
+  fill: var(--ink);
+  font-size: 15px;
+}
+
+.pg-note {
+  fill: var(--graphite);
+  font-size: 13px;
+}
+
+.pg-number {
+  fill: var(--ink);
+  font-size: 13px;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* A project's label is a link: its title in pen, underlined. */
+.pg-link .pg-title,
+.pg-inline-link {
+  fill: var(--pen);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--pen) 40%, transparent);
+  text-underline-offset: 3px;
+}
+
+.pg-link:hover .pg-title,
+.pg-inline-link:hover {
+  text-decoration-color: var(--pen);
+}
+
+/* A whole event's link: a ring round its label (drawn in the SVG). A link
+   inside a label keeps the usual focus ring and also turns red pen, for
+   browsers that draw no outline on SVG. */
+.pg-link:focus-visible {
+  outline: none;
+}
+
+.pg-ring {
+  fill: none;
+  stroke: none;
+}
+
+.pg-link:focus-visible .pg-ring {
+  stroke: var(--margin);
+  stroke-width: 2;
+}
+
+.pg-inline-link:focus-visible {
+  fill: var(--margin);
+  text-decoration-color: var(--margin);
+  text-decoration-thickness: 2px;
+}
+
+.pg-now {
+  fill: var(--margin);
+}
+
+.pg-now-label {
+  font-family: var(--font-hand), cursive;
+  fill: var(--margin);
+}
+
+.pg-now-g {
+  opacity: clamp(0, calc((var(--pg-d) - 0.985) * 60), 1);
+}
+
+.pg-hint {
+  display: none;
+  font-family: var(--font-hand), cursive;
+  font-size: 24px;
+  fill: var(--margin);
+}
+
+.pg-list-link {
+  color: var(--pen);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--pen) 40%, transparent);
+  text-underline-offset: 4px;
+}
+
+/* Phones (and figures that are not pinned): drawn once, as it scrolls in
+   (InkReveal). */
+html[data-motion] .pg-pin {
+  transition: --pg-p 1.8s ease;
+}
+
+.pg-pin.ink-wait {
+  --pg-p: 0;
+}
+
+/*
+ * From tablets up, with motion: the figure is pinned under the navbar
+ * while the page scrolls through 2.4 screens, and draws with the scroll.
+ * It is scaled down to fit shorter windows.
+ */
+@media (min-width: 768px) {
+  html[data-motion] .pg-pin[data-pinned] {
+    --pg-p: 0;
+    height: 240svh;
+    transition: none;
+  }
+
+  html[data-motion] .pg-pin[data-pinned] .pg-stick {
+    position: sticky;
+    top: 4rem;
+    display: flex;
+    height: calc(100svh - 4rem);
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  html[data-motion] .pg-pin[data-pinned] .pg-svg {
+    width: min(100%, calc((100svh - 4rem - 7rem) * var(--pg-ar)));
+  }
+
+  html[data-motion] .pg-pin[data-pinned] .pg-hint {
+    display: block;
+    opacity: calc(1 - clamp(0, calc(var(--pg-d) * 40), 1));
+  }
+}
+
+.pg-svg:not(.pg-compact) {
+  max-width: 85rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .big-name-letter,
+  .hero-paper {
+    animation: none !important;
+  }
+
+  .pg-pin {
+    --pg-p: 1 !important;
+    transition: none !important;
+  }
+}
+
+@media print {
+  .big-name-letter,
+  .hero-paper {
+    animation: none !important;
+  }
+
+  .pg-pin {
+    --pg-p: 1 !important;
+    height: auto !important;
+  }
+
+  .pg-stick {
+    position: static !important;
+    height: auto !important;
+  }
+
+  .pg-hint {
+    display: none !important;
+  }
+
+  .pg-figure {
     break-inside: avoid;
   }
 }

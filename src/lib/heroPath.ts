@@ -10,16 +10,17 @@ import {
 } from "@/lib/fourier";
 
 /*
- * The hero drawing as circles, shared by the hero animation and the
- * generated images (link preview, Apple touch icon).
+ * Dimitar's drawing (recorded on /draw) as a Fourier series, for the
+ * generated link-preview image. The home page no longer draws it (spec
+ * 0008).
  */
 
 /** How many points the drawing is resampled to (= max number of circles). */
-export const POINTS = 320;
+const POINTS = 320;
 /** Resolution of the finished line. */
 const SAMPLES = 900;
 
-export const heroCycles: Epicycle[] = dft(
+const heroCycles: Epicycle[] = dft(
   resample(
     normalise(
       heroDrawing.smooth
@@ -31,7 +32,7 @@ export const heroCycles: Epicycle[] = dft(
 );
 
 /** Points along the finished line, drawn with the first `count` circles. */
-export function sampleHeroPath(count = POINTS, samples = SAMPLES): Point[] {
+function sampleHeroPath(count = POINTS, samples = SAMPLES): Point[] {
   return Array.from({ length: samples + 1 }, (_, i) =>
     tipAt(heroCycles, (i / samples) * 2 * Math.PI, count),
   );
