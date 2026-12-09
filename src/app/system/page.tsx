@@ -10,7 +10,6 @@ import InkShot from "@/components/InkShot";
 import MarginDoodle from "@/components/MarginDoodle";
 import MarginNote from "@/components/MarginNote";
 import Marked from "@/components/Marked";
-import { ResultGraph, type GraphNode } from "@/components/LemmaGraph";
 import { NotebookColumn, Qed, Statement } from "@/components/Paper";
 import PaperPlane from "@/components/PaperPlane";
 import PathGraph from "@/components/PathGraph";
@@ -90,79 +89,6 @@ const MARKS = [
   { syntax: "~~text~~", text: "Something replaced is ~~struck through~~." },
   { syntax: "__text__", text: "A phrase to stress gets __a wavy underline__." },
 ];
-
-/* A neutral example of the time-ordered graph: one of each kind of node. */
-const GROUP = {
-  name: "Part 1",
-  detail: "A group",
-  // Its brace, under the results it groups.
-  from: 2005.2,
-  to: 2005.55,
-  brace: true,
-};
-
-const GRAPH: GraphNode[] = [
-  {
-    id: "example-axiom",
-    kind: "Axiom",
-    number: "N.7",
-    title: "A starting point",
-    href: "#figures",
-    uses: [],
-    start: 2001,
-    when: "2001",
-  },
-  {
-    id: "example-lemma",
-    kind: "Lemma",
-    number: "N.8",
-    title: "A small result",
-    href: "#figures",
-    uses: ["example-axiom"],
-    // Late enough that its group's brace shows at the newest end.
-    start: 2005.25,
-    when: "Apr 2005",
-    group: GROUP,
-  },
-  {
-    id: "example-theorem",
-    kind: "Theorem",
-    number: "N.9",
-    title: "A main result",
-    href: "#figures",
-    uses: ["example-axiom"],
-    start: 2005.5,
-    when: "Jul 2005",
-    group: GROUP,
-  },
-  {
-    id: "example-problem",
-    kind: "Problem",
-    number: "N.10",
-    title: "Still to do",
-    href: "#figures",
-    uses: ["example-theorem"],
-    start: 2005.75,
-    when: "expected Oct 2005",
-  },
-  {
-    id: "example-conjecture",
-    kind: "Conjecture",
-    number: "N.11",
-    title: "A hope",
-    href: "#figures",
-    uses: ["example-problem"],
-    when: "a plan",
-  },
-];
-
-const GRAPH_LANES = {
-  "example-axiom": 0,
-  "example-lemma": 1,
-  "example-theorem": 0,
-  "example-problem": 1,
-  "example-conjecture": 0,
-};
 
 const link =
   "underline decoration-rule underline-offset-4 hover:text-ink hover:decoration-ink";
@@ -473,45 +399,10 @@ export default function SystemPage() {
                 </figcaption>
               </figure>
               <p>
-                The graph of results puts every result in order of its start
-                date, left to right, with the years underneath; the spacing
-                is order, not scale. An arrow from A to B means A leads to
-                B. Axioms are solid graphite, lemmas and theorems ink with
-                their fingerprint, and dashed boxes have not happened yet. A
-                brace under the years, its tip under the middle of the
-                boxes, groups results that belong together, like a brace in
-                a proof. Phones get the same nodes as a list,
-                with the arrows as arcs on the left and each group as a small
-                heading.
-              </p>
-              <figure>
-                <ResultGraph
-                  nodes={GRAPH}
-                  lanes={GRAPH_LANES}
-                  linkedTo="figures"
-                />
-                <figcaption className="mt-3 text-[0.9375rem] text-graphite">
-                  Figure N.2. A graph of results with one node of each kind
-                  and one group. Point at one to light up what led to it. On
-                  wide screens it sits in a frame that scrolls sideways and
-                  opens at the newest end: a fade marks each side with more
-                  to see, and the buttons under it move along.
-                </figcaption>
-              </figure>
-              <p id="theorem-example-lemma" data-statement="example-lemma">
-                <i>Lemma N.8 (a small result).</i> Point at this statement to
-                light its node in Figure N.2, and the other statement steps
-                back to graphite.
-              </p>
-              <p id="theorem-example-theorem" data-statement="example-theorem">
-                <i>Theorem N.9 (a main result).</i> Pointing at its node in
-                the figure marks this statement the same way.
-              </p>
-              <p>
                 A proof chart draws the dashed reference series against the
                 solid main series, with the takeaway in its caption.
               </p>
-              {runway?.chart && <ProofChart chart={runway.chart} number="N.3" />}
+              {runway?.chart && <ProofChart chart={runway.chart} number="N.2" />}
               <p>
                 The plate strip shows every result as a large plate with its
                 fingerprint, newest first, in a row that runs from window
@@ -523,7 +414,7 @@ export default function SystemPage() {
               </p>
               <PlateStrip
                 projects={PLATES}
-                number="N.4"
+                number="N.3"
                 linkPrefix="#theorem-"
               />
               <p id="theorem-example-plate">
@@ -539,7 +430,7 @@ export default function SystemPage() {
               <figure>
                 <BuildDiagram diagram={EXAMPLE_BUILD} title="an example" />
                 <figcaption className="mt-3 text-[0.9375rem]">
-                  <span className="font-bold">Figure N.5.</span> How it is
+                  <span className="font-bold">Figure N.4.</span> How it is
                   built (BuildDiagram).
                 </figcaption>
               </figure>
@@ -555,7 +446,7 @@ export default function SystemPage() {
                   tag
                 />
                 <figcaption className="mt-3 text-[0.9375rem]">
-                  <span className="font-bold">Figure N.6.</span> A screenshot in
+                  <span className="font-bold">Figure N.5.</span> A screenshot in
                   ink (InkShot).
                 </figcaption>
               </figure>
@@ -591,7 +482,7 @@ export default function SystemPage() {
                       <figure>
                         <BuildDiagram diagram={EXAMPLE_BUILD} title="an example" />
                         <figcaption className="mt-3 text-[0.9375rem]">
-                          <span className="font-bold">Figure N.7.</span> The
+                          <span className="font-bold">Figure N.6.</span> The
                           evidence for step 1.
                         </figcaption>
                       </figure>
@@ -608,7 +499,7 @@ export default function SystemPage() {
                           sizes="32rem"
                         />
                         <figcaption className="mt-3 text-[0.9375rem]">
-                          <span className="font-bold">Figure N.8.</span> The
+                          <span className="font-bold">Figure N.7.</span> The
                           evidence for step 3.
                         </figcaption>
                       </figure>
@@ -627,7 +518,7 @@ export default function SystemPage() {
               <div className="max-w-[36rem]">
                 <GoldenSpiral
                   squares={SPIRAL}
-                  number="N.9"
+                  number="N.8"
                   end="The goal"
                   endNote="A date · Problem N.1"
                   next="next? · Conjecture N.2"
@@ -647,8 +538,8 @@ export default function SystemPage() {
                 from={2001}
                 to={2008}
                 now={2006.5}
-                number="N.10"
-                title="Figure N.10: an example path over time"
+                number="N.9"
+                title="Figure N.9: an example path over time"
                 caption="An example path. Solid = done, dashed = still to come."
                 sizes={["md"]}
               />

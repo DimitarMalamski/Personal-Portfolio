@@ -584,12 +584,6 @@ body {
   text-decoration-color: var(--ink);
 }
 
-/* A lit result is hidden that way (GraphHighlight): the button turns to pen. */
-.scroll-control[data-hint] {
-  color: var(--pen);
-  text-decoration-color: var(--pen);
-}
-
 /* At that end already: graphite, no underline. */
 .scroll-control[aria-disabled="true"] {
   color: var(--graphite);
@@ -601,69 +595,6 @@ body {
   .scroll-fade {
     transition: none;
   }
-}
-
-/* §2 lemma graph: hovering a result dims everything that didn't lead to it. */
-.lemma-node,
-.lemma-edge {
-  transition: opacity 200ms ease;
-}
-
-[data-active] .lemma-node:not(.is-on),
-[data-active] .lemma-edge:not(.is-on) {
-  opacity: 0.2;
-}
-
-.lemma-edge.is-on {
-  stroke: var(--pen);
-  stroke-width: 2;
-}
-
-.lemma-graph-wide .lemma-edge.is-on {
-  marker-end: url(#lemma-arrow-wide-on);
-}
-
-.lemma-graph-narrow .lemma-edge.is-on {
-  marker-end: url(#lemma-arrow-narrow-on);
-}
-
-/*
- * §2 ↔ Figure 1: while a result is lit, the other statements step back to
- * graphite (still AA). Only the colour changes, at once.
- */
-[data-statement-active] [data-statement]:not(.is-on),
-[data-statement-active] [data-statement]:not(.is-on) * {
-  color: var(--graphite);
-  text-decoration-color: var(--rule);
-}
-
-/*
- * Their hand marks step back too: only the pen and highlighter strokes
- * fade, so the words under them stay graphite at full AA contrast.
- */
-[data-statement-active] [data-statement]:not(.is-on) .ink-circle svg,
-[data-statement-active] [data-statement]:not(.is-on) .ink-strike::after,
-[data-statement-active] [data-statement]:not(.is-on) .ink-underline::after {
-  opacity: 0.4;
-}
-
-[data-statement-active] [data-statement]:not(.is-on) .ink-mark {
-  background-image: linear-gradient(
-    100deg,
-    transparent 0.2em,
-    color-mix(in srgb, var(--marker) 40%, transparent) 0.2em,
-    color-mix(in srgb, var(--marker) 40%, transparent) calc(100% - 0.2em),
-    transparent calc(100% - 0.2em)
-  );
-}
-
-.lemma-node:focus-visible {
-  outline: none;
-}
-
-.lemma-node:focus-visible rect {
-  stroke: var(--margin);
-  stroke-width: 2;
 }
 
 /*
@@ -768,16 +699,6 @@ body {
   .scroll-fade,
   .scroll-controls,
   .cite-slip {
-    display: none !important;
-  }
-
-  .lemma-graph-wide {
-    display: block !important;
-    width: 100% !important;
-    height: auto !important;
-  }
-
-  .lemma-graph-narrow {
     display: none !important;
   }
 

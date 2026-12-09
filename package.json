@@ -15,8 +15,6 @@
     "shots": "node scripts/shots.mjs"
   },
   "dependencies": {
-    "framer-motion": "^12.30.0",
-    "gsap": "^3.14.2",
     "lucide-react": "^0.563.0",
     "next": "16.1.4",
     "react": "19.2.3",
