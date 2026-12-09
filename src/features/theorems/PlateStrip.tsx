@@ -85,7 +85,7 @@ function Plate({
     <li data-plate className="shrink-0 snap-start">
       <a
         href={href}
-        aria-labelledby={`plate-${p.slug}-title plate-${p.slug}-number`}
+        // Named by its whole visible text (label in name, WCAG 2.5.3).
         draggable={false}
         data-shot={p.shot ? "" : undefined}
         className="plate group block w-[80vw] max-w-[25rem] md:w-[25rem]"

@@ -48,7 +48,7 @@ export default function PaperPlane({
 
   return (
     <div className={`paper-plane ${className}`} data-flight={flight}>
-      <a href={href} onClick={send} aria-label="Send me an email" className="plane-link">
+      <a href={href} onClick={send} aria-label="Send me an email, click to send it" className="plane-link">
         <span aria-hidden data-ink className="plane-ink ink-draw">
           <svg
             className="plane-svg"

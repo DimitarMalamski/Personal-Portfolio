@@ -156,11 +156,8 @@ function Graph({
         if (e.event.href) {
           return (
             <g key={e.event.id} {...common}>
-              <a
-                href={e.event.href}
-                className="pg-link"
-                aria-label={`${e.event.title}: ${pathNote(e.event)}`}
-              >
+              {/* Named by its visible label (label in name, WCAG 2.5.3). */}
+              <a href={e.event.href} className="pg-link">
                 <rect
                   className="pg-ring"
                   x={e.box.x - 5}

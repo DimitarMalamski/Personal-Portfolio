@@ -56,7 +56,7 @@ export default function Navbar() {
         <Link
           href="/#top"
           className="text-lg text-ink transition-opacity hover:opacity-70"
-          aria-label="Back to top"
+          aria-label="DM, back to top"
         >
           DM
         </Link>
