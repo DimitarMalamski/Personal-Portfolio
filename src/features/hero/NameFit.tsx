@@ -16,17 +16,30 @@ export default function NameFit() {
         const letters = name.querySelector<HTMLElement>(".big-name-letters");
         const width = name.clientWidth;
         if (!letters || !width) return;
-        // A few passes: where glyph widths are rounded to whole pixels
-        // (Chrome on Linux), one correction can land a pixel or two off.
-        for (let pass = 0; pass < 4; pass++) {
-          const k = parseFloat(
-            getComputedStyle(name).getPropertyValue("--name-k"),
-          );
-          const ratio = letters.getBoundingClientRect().width / width;
-          if (!k || (ratio <= 1 && ratio > 0.998)) break;
-          // Never wider than the column: aim a hair inside it.
-          name.style.setProperty("--name-k", (k * ratio * 1.001).toFixed(4));
+        const k0 = parseFloat(
+          getComputedStyle(name).getPropertyValue("--name-k"),
+        );
+        if (!k0) return;
+        const set = (k: number) =>
+          name.style.setProperty("--name-k", k.toFixed(4));
+        const fits = (k: number) => {
+          set(k);
+          return letters.getBoundingClientRect().width <= width;
+        };
+        // One step is enough where text widths scale smoothly. Where glyph
+        // widths are rounded to whole pixels (Chrome on Linux) they jump, so
+        // search for the largest size (smallest k) that still fits.
+        const guess = (k0 * letters.getBoundingClientRect().width) / width;
+        let big = guess * 0.97; // likely too wide
+        let small = guess * 1.03; // likely fits
+        if (fits(big)) return;
+        if (!fits(small)) small *= 1.1;
+        for (let i = 0; i < 14; i++) {
+          const mid = (big + small) / 2;
+          if (fits(mid)) small = mid;
+          else big = mid;
         }
+        set(small);
       });
     };
     fit();

@@ -61,12 +61,13 @@ test("the name is the only h1 and fills its column on one line", async ({
         width: letters.width,
         height: letters.height,
         size: parseFloat(getComputedStyle(h).fontSize),
+        k: h.style.getPropertyValue("--name-k"),
       };
     });
     expect(fit.overflow, `overflows at ${width}px`).toBeLessThanOrEqual(0);
     expect(
       Math.abs(fit.width - fit.column) / fit.column,
-      `fills ${width}px`,
+      `fills ${width}px (${JSON.stringify(fit)})`,
     ).toBeLessThan(0.01);
     expect(fit.height, `one line at ${width}px`).toBeLessThan(fit.size * 1.5);
     expect(await page.evaluate(sideways)).toBeLessThanOrEqual(0);
