@@ -77,6 +77,10 @@ export default function ProofChart({
       <div ref={boxRef} className="mt-2 w-full">
         <svg
           viewBox={`0 0 ${W} ${H}`}
+          // A fixed height, so the page does not jump by a few pixels while
+          // the width is measured again (for example as a scrollbar comes
+          // or goes).
+          height={H}
           className="tabular block w-full"
           // A group, not one image: each step below is its own focusable
           // point with a label, which an image role would hide.
