@@ -369,19 +369,32 @@ export default function SystemPage() {
               </p>
               <BigName as="p" name="Title on a rule" k={NAME_K} />
               <p id="front-matter">
-                <i>Front matter.</i> Under the title page, like a
-                paper&apos;s byline: a few labelled fields that read in two
-                seconds.
+                <i>Front matter.</i> After Figure 0, as its key: a few
+                labelled fields that read in two seconds, each with its mark
+                from the graph; links numbered like references.
               </p>
               <FrontMatter
                 fields={[
-                  { label: "Now", text: "What is happening at the moment" },
-                  { label: "Studying", text: "A degree, and when it ends" },
+                  {
+                    label: "Now",
+                    marker: "now",
+                    text: "What is happening at the moment",
+                  },
+                  {
+                    label: "Next",
+                    marker: "next",
+                    text: "What is still to come, and when",
+                  },
                   {
                     label: "Contact",
+                    marker: "pen",
                     links: [
                       { text: "One link", href: "#front-matter" },
-                      { text: "another", href: "#front-matter" },
+                      {
+                        text: "Another",
+                        href: "#front-matter-2",
+                        note: "a note",
+                      },
                     ],
                   },
                 ]}

@@ -1,17 +1,50 @@
-import { Fragment } from "react";
-
 /*
- * A paper's front matter, under the title: a few labelled fields in small
- * caps over plain text, so the key facts read in two seconds. Quiet on
- * purpose; the drawing above stays the one bold thing.
+ * A paper's front matter, set as the key of Figure 0 (spec 0008): a few
+ * labelled fields, each with the mark it has on the graph (the red "now"
+ * dot, the open dot of what is still to come, a pen for contact), so the
+ * key facts read in two seconds. Links are numbered like a paper's
+ * references, [1] [2] [3].
  */
 
 export type FrontMatterField = {
   label: string;
+  /** The mark beside the field, as on the graph. */
+  marker?: "now" | "next" | "pen";
   text?: string;
-  /** Links written as a list in words: "a, b and c". */
-  links?: { text: string; href: string }[];
+  /** Links as a numbered list, with an optional quiet note after each. */
+  links?: { text: string; href: string; note?: string }[];
 };
+
+function Marker({ kind }: { kind: NonNullable<FrontMatterField["marker"]> }) {
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 28 24"
+      className="absolute left-0 top-0 h-6 w-7 overflow-visible"
+    >
+      {kind === "now" && <circle cx="10" cy="12" r="7" fill="var(--margin)" />}
+      {kind === "next" && (
+        <circle
+          cx="10"
+          cy="12"
+          r="6"
+          fill="var(--paper)"
+          stroke="var(--pen)"
+          strokeWidth="2"
+        />
+      )}
+      {kind === "pen" && (
+        <path
+          d="M3 19 L19 6 L24 11 L8 23 L1 24 Z"
+          fill="none"
+          stroke="var(--ink)"
+          strokeWidth="1.5"
+          strokeLinejoin="round"
+        />
+      )}
+    </svg>
+  );
+}
 
 export default function FrontMatter({
   fields,
@@ -22,27 +55,37 @@ export default function FrontMatter({
 }) {
   return (
     <dl
-      className={`front-matter grid gap-x-8 gap-y-2 border-t border-rule pt-4 text-left sm:grid-cols-3 sm:gap-y-0 ${className}`}
+      className={`front-matter grid gap-x-10 gap-y-6 border-t border-rule pt-6 text-left sm:grid-cols-3 ${className}`}
     >
       {fields.map((f) => (
-        <div
-          key={f.label}
-          className="grid grid-cols-[5.5rem_1fr] items-baseline sm:block"
-        >
-          <dt className="smallcaps text-[0.9375rem] text-graphite">{f.label}</dt>
-          <dd className="text-[0.9375rem] leading-snug text-ink">
+        // The mark sits inside the <dt> (a <dl> group may hold only <dt> and
+        // <dd>), placed in the gutter on the left.
+        <div key={f.label} className={f.marker ? "relative pl-10" : ""}>
+          <dt className="smallcaps text-[0.9375rem] text-graphite">
+            {f.marker && <Marker kind={f.marker} />}
+            {f.label}
+          </dt>
+          <dd className="mt-1 leading-snug text-ink">
             {f.text}
-            {f.links?.map((link, i, all) => (
-              <Fragment key={link.href}>
-                {i > 0 && (i === all.length - 1 ? " and " : ", ")}
-                <a
-                  href={link.href}
-                  className="text-pen underline decoration-pen/40 underline-offset-4 hover:decoration-pen"
-                >
-                  {link.text}
-                </a>
-              </Fragment>
-            ))}
+            {f.links && (
+              <ol className="space-y-1.5">
+                {f.links.map((link, i) => (
+                  <li key={link.href} className="flex items-baseline gap-2">
+                    <span aria-hidden className="tabular text-pen">
+                      [{i + 1}]
+                    </span>
+                    <a href={link.href} className="fm-link">
+                      {link.text}
+                    </a>
+                    {link.note && (
+                      <i className="text-[0.875rem] text-graphite">
+                        {link.note}
+                      </i>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            )}
           </dd>
         </div>
       ))}

@@ -8,26 +8,72 @@ import { decimalYear, frontMatter, profile, references } from "@/data/profile";
  * The first screen (spec 0008): the name, set huge across the column on a
  * red rule, its letters rising into place, and the tagline, centred on
  * the first screen; then Figure 0, the path from the first line of code to
- * a degree; then the two buttons and the front matter. The text is in the HTML and readable at
+ * a degree; then the two ways on (the projects, the CV) and the front
+ * matter, set as the figure's key. The text is in the HTML and readable at
  * once; motion only plays with JavaScript and no reduced-motion preference.
  *
  * "now" on the graph is worked out here, on the server, when the page is
  * built, like the golden spiral in §3.
  */
 
-// Contact, as in §4: the email address, LinkedIn and GitHub.
+// Contact, as in §4: the email address, LinkedIn and GitHub (with the
+// GitHub user name after it).
 const contact = ["Email", "LinkedIn", "GitHub"].flatMap((label) =>
   references
     .filter((r) => r.label === label)
-    .map((r) => ({ text: label === "Email" ? r.text : label, href: r.href })),
+    .map((r) => ({
+      text: label === "Email" ? r.text : label,
+      href: r.href,
+      note: label === "GitHub" ? r.text.split("/").pop() : undefined,
+    })),
 );
+
+// The two ways on, as big words; a red pen line draws under on hover.
+function HeroLink({
+  href,
+  arrow,
+  note,
+  children,
+  external,
+}: {
+  href: string;
+  arrow: string;
+  note: string;
+  children: React.ReactNode;
+  external?: boolean;
+}) {
+  return (
+    <a
+      href={href}
+      className="hero-link"
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+    >
+      <span className="hero-link-words">
+        {children}
+        <span aria-hidden className="ml-2 text-margin">
+          {arrow}
+        </span>
+      </span>
+      <svg aria-hidden viewBox="0 0 300 14" preserveAspectRatio="none">
+        <path pathLength={1} d="M2 9 C 60 3, 140 12, 200 6 S 280 4, 298 8" />
+      </svg>
+      <small className="hero-link-note">{note}</small>
+    </a>
+  );
+}
 
 export default function Hero() {
   const now = decimalYear(new Date());
 
   return (
-    <section id="top" className="hero relative px-6 pb-12 pt-24 md:pt-28 lg:px-[11.5625rem]">
-      <div aria-hidden className="hero-paper graph-paper pointer-events-none absolute inset-0" />
+    <section
+      id="top"
+      className="hero relative px-6 pb-12 pt-24 md:pt-28 lg:px-[11.5625rem]"
+    >
+      <div
+        aria-hidden
+        className="hero-paper graph-paper pointer-events-none absolute inset-0"
+      />
 
       <div className="relative mx-auto w-full max-w-[50rem] lg:mx-0 lg:max-w-none">
         {/* The first screen: only the name and the tagline, centred. */}
@@ -50,27 +96,23 @@ export default function Hero() {
           pinned
         />
 
-        {/* After the figure: the two buttons, then the front matter. */}
-        <div className="hero-actions mt-12 flex gap-3">
-          <a
-            href="#projects"
-            className="inline-flex items-center justify-center rounded-sm bg-ink px-6 py-2.5 text-paper transition-opacity hover:opacity-85"
-          >
-            View projects
-          </a>
-          <a
-            href={profile.cv}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center rounded-sm border border-ink/40 px-6 py-2.5 text-ink transition-colors hover:border-ink"
-          >
-            CV
-          </a>
+        {/* After the figure: the two ways on, then the figure's key. */}
+        <div className="hero-actions mt-14 flex flex-col gap-8 sm:flex-row sm:items-start sm:gap-12">
+          <HeroLink href="#projects" arrow="↓" note="§2 Theorems">
+            See the projects
+          </HeroLink>
+          <HeroLink href={profile.cv} arrow="↗" note="PDF" external>
+            Open my CV
+          </HeroLink>
         </div>
 
         <FrontMatter
-          className="mt-10 max-w-2xl xl:max-w-4xl"
-          fields={[...frontMatter, { label: "Contact", links: contact }]}
+          className="mt-12"
+          fields={[
+            { ...frontMatter[0], marker: "now" },
+            { ...frontMatter[1], marker: "next" },
+            { label: "Contact", marker: "pen", links: contact },
+          ]}
         />
       </div>
     </section>
