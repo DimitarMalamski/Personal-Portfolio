@@ -13,8 +13,10 @@ document and that page disagree, fix the page.
 1. **A math paper in a school notebook.** Light mode is notebook paper with
    ballpoint ink; dark mode is a classroom blackboard with chalk. Every
    element should feel like it belongs in one of those two places.
-2. **One bold thing: the drawing.** The hero's Fourier drawing is the loudest
-   element. Everything else stays quiet.
+2. **One bold thing: the first screen.** The name, set huge across the
+   column, and Figure 0 under it, the path from the first line of code to a
+   degree (spec 0008), are the loudest elements. Everything else stays
+   quiet.
 3. **Every mark means something.** Section numbers, statement labels
    (Definition, Theorem, Lemma), Proof and ∎ come from the paper format; the
    red margin line is the notebook. Nothing is purely decorative except the
@@ -38,7 +40,7 @@ which keep their real-world colours in both modes.
 | `--paper` | `#fbfbf8` | `#1f2725` | Page background |
 | `--ink` | `#1a2238` | `#ecefe9` | Body text |
 | `--graphite` | `#5d6472` | `#a9b3ad` | Secondary text, axes, struck-through text |
-| `--pen` | `#2a4bb0` | `#8fb4ff` | The hero drawing, links, margin notes, the data that matters |
+| `--pen` | `#2a4bb0` | `#8fb4ff` | The hero's path graph, links, margin notes, the data that matters |
 | `--margin` | `#c73a3a` | `#ff8a80` | The margin line, focus rings, red-pen marks. Nothing else. |
 | `--rule` | ink at 14% | chalk at 16% | Hairlines and borders |
 | `--grid` | pen at 10% | chalk at 6% | Squared paper: only in the hero and the graph |
@@ -64,7 +66,8 @@ white.
 
 - No sans-serif and no monospace faces.
 - **Scale** (Bringhurst's classical scale, px): 13 · 15 · **19 (body)** · 23 ·
-  30 · 46 · 60. Use only these sizes.
+  30 · 46 · 60. Use only these sizes. The one exception is the hero's name
+  (`BigName`, §5.6), sized to fill its column.
 - Body: 19px, line-height 1.6, at most **66 characters** per line.
 - Labels use small caps (`.smallcaps`), never tracked-out ALL CAPS.
 - Numbers: old-style figures in text; `.tabular` (lining, tabular) in charts
@@ -85,15 +88,16 @@ white.
 ## 3. Layout
 
 ```
- hero = title page (centred below lg, like LaTeX's \maketitle;
-        from lg on the content's left edge)
-          ~ drawing traced by circles ~
-               Dimitar Malamski
-     I build software where art meets math.
-          [ View projects ]  [ CV ]
+ hero = title page (a centred column below lg; from lg on the content's
+        left edge and up to the right gutter)
+   D i m i t a r   M a l a m s k i      <- fills the column, on a red rule
+   ═══════════════════════════════════
+   I build software where art meets math.     [ View projects ] [ CV ]
+        ___----- - - -o                  <- Figure 0: the path as a graph,
+   ___--   (events on the curve)            pinned and drawn with scroll
+   2021  2022  …  2026  2027  2028
    ───────────────────────────────────────
    Now          Studying        Contact
-   ...          ...             ...
 
  body = notebook page (left-aligned, one column)
   §1 │ Definition 1.1. ...
@@ -141,7 +145,8 @@ Content lives in data files, never inside components:
 |---|---|
 | `src/data/profile.ts` | Name, tagline, "Now" note, axioms, Fontys semesters, open problems, skills, personal side, references |
 | `src/data/projects.ts` | Every project: theorem line, proof, summary, links, chart, where it came from |
-| `src/data/drawing.ts` | The hero drawing's points (recorded on `/draw`, dev only) |
+| `src/data/path.ts` | Figure 0's events (the path graph in the hero), built from the other data files where they hold the fact |
+| `src/data/drawing.ts` | Dimitar's drawing (recorded on `/draw`, dev only), now only for the link-preview image |
 
 Adding a project means adding an entry to `projects.ts`; the home page,
 graph, proof page, sitemap and numbering follow automatically. Every fact
@@ -263,25 +268,43 @@ At most one or two marks per statement. Marks are emphasis, not decoration.
 | `BuildDiagram` | "How it is built" on a project page (data in `src/data/builds.ts`): an SVG of the project's parts. Its own parts are boxes with 1.5px `--pen` hairlines (a hexagon for a hexagonal domain), a team's parts `--graphite`, and things outside the project (a database, OpenAI, a visitor) dashed `--graphite`; arrows are open, hand-drawn `--graphite` heads meaning "uses"; a plain line means "part of"; optional rings in faint `--pen` (the layers of a hexagonal architecture) with 15px small-caps labels. Labels 19 units, notes 15 units in the viewBox (1000 wide). Pointing at or focusing a part lights it and its direct connections in `--margin` (the part gets a 7% `--margin` wash) and steps the rest back to 25% (only strokes and words; fills stay opaque), 200ms, instant with reduced motion. Lines and boxes draw themselves once when scrolled into view (InkReveal); dashed outlines fade in. Every part is focusable and named ("JPA adapters (3 repository adapters). Uses Domain, PostgreSQL."), and a hidden paragraph describes the whole figure. Below `lg` it keeps a 56rem width and scrolls sideways; in print it is static. A hand note on wide screens, beside its caption, pointing up at it: "point at a part / to see what it talks to". A `flow` diagram (CareerPath's CI pipeline: one row of stages, with `--pen` lines above them naming the branch each part runs on) reads its arrows as "then" ("Trivy (image scan). Then Docker images. After Integration tests."), and takes its own name (`label`) and caption. Every label comes from FACTS.md (facts read from code are listed there as sourced). |
 | `InkShot` | A project screenshot drawn in pen ink with the plates' `--shot-*` treatment, at full content width (a lead screenshot) or four to a row (the gallery). On hover or keyboard focus it shows its real colours (250ms, instant with reduced motion). A click or tap opens it large in its real colours in a modal `<dialog>` (`.ink-shot-dialog`: `--paper` frame, dimmed backdrop, a "Close" button; Esc or any click closes it, and focus returns to the screenshot). The lead one carries a small hand tag "hover for colour, click to zoom" ("tap to zoom" on touch) that fades. Alt text "Screenshot of <page> in <project>". In print, real colours. A project without screenshots shows its rose, large, instead. |
 | `ProofChart` | Line chart in a proof: dashed reference series vs solid main series, drawn at real pixel width so labels stay 12px on phones, with a plain-language takeaway underneath. |
+| `PathGraph` | The hero's Figure 0 (spec 0008): the path from the first line of code to a degree. A time axis with a tick and a year each January (`--graphite`, 14 units), no vertical axis; one smooth S-curve in `--pen` rising from bottom left to top right (its height has no units, it only shows growth), solid (2.6) up to now and dashed (2) after it. A dot per event (`pathEvents` in `src/data/path.ts`, built from `profile.ts` and `projects.ts`), filled `--pen`, open (`--paper` fill) when still to come, with a `--rule` leader to a two-line label: the title (15 units, `--ink`) and a note (13 units, `--graphite`). Labels alternate above and below and are placed when the page is built (`lib/pathGraph.ts`) so none covers another label, a dot, a leader or the curve: centred if there is room, else starting or ending at the dot, else further out, else on the other side. A project's label is a link to its page (title in `--pen`, underlined), with a `--margin` ring round the label on keyboard focus; an event with several projects ends its note with their names, each a link (the usual focus ring). "now" is a `--margin` dot with the hand-lettered "now" (Caveat), worked out when the page is built (`decimalYear`, like the golden spiral). The figure is drawn at four widths so its text stays near its real size: a compact one for phones (numbers instead of labels, and the events as a numbered list under the figure, project names linked), and one each for tablets, laptops and wide screens (760, 960 and 1180 units; at most 85rem wide); only the one for the screen shows. From tablets up, with motion (`pinned`): the figure stays under the navbar (`position: sticky`) while the page scrolls through 2.4 screens, scaled to fit the window's height; `PathGraphPin` sets `--pg-p` (0–1) from the scroll, and the stylesheet draws the solid line (dash offset), shows each event as the line reaches it (opacity), then "now", then the dashed future and the events on it; a hand note "scroll ↓" in `--margin` shows until the drawing starts. Phones and figures that are not pinned draw once as they scroll in (InkReveal, 1.8s). Reduced motion, no JavaScript and print: complete at once, not pinned. Only dash offsets and opacity change. The SVG has a title and a description; tablets up, the events are also an ordered list for screen readers only. Caption: "Figure 0. From the first line of code to a degree. Solid = done, dashed = still to come." |
 | `.graph-paper` | Squared paper (20px squares). Only behind the hero and the graph. |
 
-### 5.6 Hero (`components/Hero.tsx`, `lib/fourier.ts`, `lib/heroPath.ts`)
+### 5.6 Hero (`components/Hero.tsx`, spec 0008)
 
-Fourier epicycles redraw Dimitar's own drawing, then the finished line
-stays. The text (name, tagline, buttons, front matter) is **always
-visible immediately**; the animation plays only on wide screens without reduced
-motion, pauses off screen, and has a skip control. The same path generates
-the link-preview image and the Apple touch icon.
+The first screen, like a book's title page set very large:
 
-Under the buttons sits the **front matter** (`components/FrontMatter.tsx`),
-like a paper's byline: a hairline `--rule`, then three labelled fields,
-Now, Studying and Contact (`frontMatter` in `profile.ts`; Contact reuses
-the email, LinkedIn and GitHub entries of §4). Labels are 15px small caps in
-`--graphite`, text is 15px `--ink`, links `--pen`. Three columns from
-`sm` up; on phones, one row per field with the label on the left. It must
-stay in the first screen at 1280×800 and on a phone, so the drawing is
-`clamp(160px, 33vh, 340px)` tall, and on phones `clamp(96px, 70svh − 352px, 340px)`: about 26svh on a tall phone (375×812), shorter on a small one, so it all fits at 360×640. The front matter replaced the old role line ("Software engineering student · Eindhoven"), which now appears only on the link-preview image. Quiet on purpose: the drawing stays the
-one bold thing. It prints; the buttons do not.
+- **The name** (`BigName`, `components/BigName.tsx`): `profile.name`, the
+  page's only `h1`, in STIX Two Text 500 with −0.02em tracking, sized so it
+  fills the content column exactly on one line at every width: its size is
+  the column's width in container units over `--name-k`, the name's width
+  in em (measured for STIX Two Text; `NameFit` corrects it once the page
+  runs, for whichever font is showing). It sits on a 1.5px `--margin` rule
+  with a small gap. With `html[data-motion]` its letters rise from below
+  the rule, clipped by it (700ms each, 35ms apart, transform only). The
+  letters are hidden from screen readers; the name is read once, as text.
+  It suits text without descenders (the rule would cross them). The one
+  exception to the type scale. `as="p"` and `k` make an example on
+  `/system`.
+- **Under the name**, one row: the tagline (`profile.tagline`) in italics,
+  `--graphite`, 30px (23px on phones), and "View projects" and "CV" on the
+  right; on phones they stack.
+- **Figure 0**, the path graph (`PathGraph`, §5.5), the full column wide.
+- **The front matter** (`components/FrontMatter.tsx`), like a paper's
+  byline: a hairline `--rule`, then three labelled fields, Now, Studying and
+  Contact (`frontMatter` in `profile.ts`; Contact reuses the email, LinkedIn
+  and GitHub entries of §4). Labels are 15px small caps in `--graphite`,
+  text is 15px `--ink`, links `--pen`. Three columns from `sm` up; on
+  phones, one row per field with the label on the left. It prints; the
+  buttons do not.
+
+The squared paper (`.graph-paper`) lies behind the whole hero and fades out
+towards its end; with `html[data-motion]` it first appears from the top
+down, once (a mask, 800ms). Below `lg` the hero is a centred column up to
+50rem; from `lg` it runs from the content's left edge to the right gutter,
+like the sections. The old Fourier drawing is no longer on the page;
+`lib/heroPath.ts` and `data/drawing.ts` still make the link-preview image.
 
 ### 5.7 Interface pieces
 
@@ -356,9 +379,15 @@ appendix to the paper (Appendix N, parts N.1–N.9). It is public but
   and without any animation.
 - Ink (marks, margin arrows, doodles) draws itself **once**, when it scrolls
   into view. Anything already on screen at load simply shows.
-  The one exception is a project page's cover (§5.2): its rose draws itself
-  at load, then the title fades in, all within about 1.2s, and only with
-  JavaScript and no reduced-motion preference.
+  The exceptions play at load, only with JavaScript and no reduced-motion
+  preference: a project page's cover (§5.2), whose rose draws itself, then
+  the title fades in, all within about 1.2s; and the hero (§5.6), whose
+  name rises letter by letter (about 1.2s in all) while the squared paper
+  appears from the top down (800ms). The name is in the page and readable
+  before and without it.
+- The hero's Figure 0 is drawn by the scroll (§5.5, from tablets up): the
+  page scrolls normally and the figure stays in place while it draws, so
+  scrolling back undraws it. It is never drawn by time alone there.
 - The paper plane in §4 flies (1s) only when clicked, and never with
   reduced motion.
 - The only repeating motion is the soft pulse around §3's "now" dot
@@ -377,8 +406,9 @@ appendix to the paper (Appendix N, parts N.1–N.9). It is public but
   element, including graph nodes.
 - Everything works with a keyboard; graph nodes are focusable and highlight
   on focus like on hover.
-- Decorative elements (margin notes, doodles, the hero canvas) are hidden
-  from screen readers; content never lives only in them.
+- Decorative elements (margin notes, doodles, the "scroll ↓" note) are
+  hidden from screen readers; content never lives only in them. Figure 0's
+  events are also a list for screen readers.
 - A skip-to-content link is the first focusable element.
 - Charts have a text takeaway; colour is never the only signal.
 
