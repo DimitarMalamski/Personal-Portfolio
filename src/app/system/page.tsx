@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import BigName from "@/components/BigName";
 import BuildDiagram from "@/components/BuildDiagram";
 import CitePreview from "@/components/CitePreview";
 import Footer from "@/components/Footer";
@@ -12,6 +13,7 @@ import Marked from "@/components/Marked";
 import { ResultGraph, type GraphNode } from "@/components/LemmaGraph";
 import { NotebookColumn, Qed, Statement } from "@/components/Paper";
 import PaperPlane from "@/components/PaperPlane";
+import PathGraph from "@/components/PathGraph";
 import PlateStrip, { type PlateProject } from "@/components/PlateStrip";
 import ProjectCover from "@/components/ProjectCover";
 import ProofChart from "@/components/ProofChart";
@@ -20,6 +22,7 @@ import ReferenceRows, { type Reference } from "@/components/ReferenceRows";
 import { rosePath } from "@/components/RoseCurve";
 import TokenSwatches from "@/components/TokenSwatches";
 import type { Diagram } from "@/data/builds";
+import type { PathEvent } from "@/data/path";
 import { numberedProjects, projects } from "@/data/projects";
 
 /*
@@ -40,6 +43,10 @@ export const metadata: Metadata = {
 
 const SCALE = [13, 15, 19, 23, 30, 46, 60];
 
+/** "Title on a rule" in BigName's type is this many em wide (measured).
+ * BigName suits text without descenders: the rule would cross them. */
+const NAME_K = 5.845;
+
 // Neutral example squares for the golden spiral: four done, one now,
 // three still to come.
 const SPIRAL: SpiralSquare[] = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({
@@ -49,6 +56,25 @@ const SPIRAL: SpiralSquare[] = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({
   projects: n > 1 && n < 6 ? ["A project"] : [],
   state: n < 5 ? "done" : n === 5 ? "now" : "later",
 }));
+
+// A neutral example path: plain events, one linked, one with two links,
+// and one still to come after "now".
+const PATH: PathEvent[] = [
+  { id: "example-start", at: 2001.5, title: "A start", note: "the first step" },
+  { id: "example-result", at: 2003.3, title: "A result", note: "links to its page", href: "#path-graph-example" },
+  { id: "example-school", at: 2004.7, title: "A school", note: "a month and year" },
+  {
+    id: "example-term",
+    at: 2005.9,
+    title: "A term",
+    note: "two results:",
+    links: [
+      { text: "one", href: "#path-graph-example" },
+      { text: "two", href: "#path-graph-example" },
+    ],
+  },
+  { id: "example-goal", at: 2007.5, title: "The goal", note: "still to come" },
+];
 
 // Neutral example references: one row of each icon, the quick one third.
 const REFS: Reference[] = [
@@ -336,6 +362,12 @@ export default function SystemPage() {
                 (example). Point at the reference, or focus it with the Tab
                 key, to see the cited statement on a slip.
               </p>
+              <p id="big-name">
+                <i>The title.</i> The first screen starts with the name, set
+                so large it fills the column, on a red rule; its letters rise
+                from below the rule as the page opens.
+              </p>
+              <BigName as="p" name="Title on a rule" k={NAME_K} />
               <p id="front-matter">
                 <i>Front matter.</i> Under the title page, like a
                 paper&apos;s byline: a few labelled fields that read in two
@@ -589,6 +621,24 @@ export default function SystemPage() {
                   label="Example squares on a golden spiral"
                 />
               </div>
+              <p id="path-graph-example">
+                A path over time: a curve that rises over the years, a dot and
+                two lines for each event, solid up to now and dashed after it.
+                On the home page it is pinned and draws itself as you scroll;
+                on phones the dots get numbers and the events a list.
+              </p>
+              <PathGraph
+                className="lg:w-[48rem]"
+                id="path-graph-n"
+                events={PATH}
+                from={2001}
+                to={2008}
+                now={2006.5}
+                number="N.10"
+                title="Figure N.10: an example path over time"
+                caption="An example path. Solid = done, dashed = still to come."
+                sizes={["md"]}
+              />
             </Part>
 
             <Part id="objects" number="N.7" title="Paper objects">
