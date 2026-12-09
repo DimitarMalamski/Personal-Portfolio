@@ -82,8 +82,9 @@ function TestPyramid({ number }: { number: number }) {
         ))}
       </svg>
       <Caption number={number}>
-        Over 80% test coverage at three levels, checked by GitLab CI with
-        SonarQube and Trivy, and shipped with Docker.
+        Over 80% test coverage across unit, integration and end-to-end tests.
+        GitLab CI runs the unit and integration tests with SonarQube and Trivy;
+        the end-to-end tests run outside it.
       </Caption>
     </figure>
   );

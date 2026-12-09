@@ -87,7 +87,7 @@ export default function ReferenceRows({
                 <i>{ref.title}</i>
               </a>
               <span aria-hidden className="ref-sub">
-                {ref.note ?? ref.label} ·{" "}
+                {ref.note ?? ref.label}:{" "}
                 <span className="ref-where">{ref.text}</span>
               </span>
               <svg

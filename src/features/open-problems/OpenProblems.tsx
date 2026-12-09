@@ -81,8 +81,8 @@ export default function OpenProblems() {
             squares={squares}
             number="2"
             end="Bachelor of ICT"
-            endNote={`June 2028 · ${graduation.kind} ${graduation.number}`}
-            next={`master’s? · ${masters.kind} ${masters.number}`}
+            endNote={`${graduation.kind} ${graduation.number}, June 2028`}
+            next={`${masters.kind} ${masters.number}, a master’s?`}
           />
         </div>
 

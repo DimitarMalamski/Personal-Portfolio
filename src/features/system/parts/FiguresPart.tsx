@@ -174,8 +174,8 @@ export default function FiguresPart() {
           squares={SPIRAL}
           number="N.8"
           end="The goal"
-          endNote="A date · Problem N.1"
-          next="next? · Conjecture N.2"
+          endNote="Problem N.1, a date"
+          next="Conjecture N.2, next?"
           label="Example squares on a golden spiral"
         />
       </div>
@@ -195,7 +195,7 @@ export default function FiguresPart() {
         number="N.9"
         title="Figure N.9: an example path over time"
         caption="An example path. Solid = done, dashed = still to come."
-        sizes={["md"]}
+        sizes={["sm", "md"]}
       />
     </Part>
   );

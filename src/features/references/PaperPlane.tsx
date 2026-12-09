@@ -79,7 +79,7 @@ export default function PaperPlane({
         </span>
       </a>
       <p aria-live="polite" className="plane-msg hand-note">
-        {flight === "flying" ? "off it goes · opening your email…" : ""}
+        {flight === "flying" ? "off it goes, opening your email…" : ""}
       </p>
     </div>
   );

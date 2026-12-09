@@ -1,7 +1,7 @@
 import BigName from "@/features/hero/BigName";
 import CitePreview from "@/components/CitePreview";
 import FrontMatter from "@/features/hero/FrontMatter";
-import { Qed, Statement } from "@/components/Paper";
+import { Statement } from "@/components/Paper";
 import { NAME_K } from "../examples";
 import Part from "../Part";
 
@@ -24,8 +24,7 @@ export default function StatementsPart() {
       </Statement>
       <div>
         <p>
-          <i>Proof.</i> What was done and measured, in a few short sentences,
-          ending with the square. <Qed />
+          <i>Proof.</i> What was done and measured, in a few short sentences.
         </p>
       </div>
       <Statement kind="Remark" number="N.4">

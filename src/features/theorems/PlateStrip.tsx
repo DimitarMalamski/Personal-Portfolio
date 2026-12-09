@@ -135,11 +135,10 @@ function Plate({ project: p, href }: { project: PlateProject; href: string }) {
             <span className="mt-0.5 block text-[0.9375rem] italic leading-snug text-graphite">
               {p.theorem}
             </span>
-            {p.origin && (
-              <span className="mt-1 block text-[0.8125rem] text-graphite">
-                {p.origin}
-              </span>
-            )}
+            {/* Always there, so the titles line up from plate to plate. */}
+            <span className="mt-1 block min-h-[1lh] text-[0.8125rem] text-graphite">
+              {p.origin}
+            </span>
           </span>
         </span>
       </a>

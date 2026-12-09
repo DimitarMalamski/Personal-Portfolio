@@ -15,6 +15,11 @@
   print-color-adjust: exact;
 }
 
+/* Waiting for the picture (InkShot sets it): paper, not a block of ink. */
+.ink-shot[data-waiting] {
+  background: var(--paper) padding-box;
+}
+
 .ink-shot img {
   display: block;
   width: 100%;

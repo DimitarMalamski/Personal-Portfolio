@@ -278,7 +278,7 @@ export default async function ProjectPage({ params }: Props) {
                 {p.kind} {p.number}
               </p>
               <p className="text-[0.9375rem] text-graphite">
-                {meta.join(" · ")}
+                {meta.join(". ")}.
               </p>
               <CameFrom uses={p.uses} />
               <LeadsTo slug={p.slug} />

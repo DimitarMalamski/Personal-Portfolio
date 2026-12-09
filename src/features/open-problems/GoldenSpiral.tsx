@@ -118,7 +118,7 @@ function squareTitle(s: SpiralSquare) {
   return `Semester ${s.number}${s.name ? `: ${s.name}` : ""}`;
 }
 
-/** The slip's last line: projects, "still to come", "· now". */
+/** The slip's last line: projects, "still to come", "(now)". */
 function squareNote(s: SpiralSquare) {
   const what = s.projects.length
     ? s.projects.join(", ")
@@ -126,7 +126,7 @@ function squareNote(s: SpiralSquare) {
       ? "still to come"
       : "";
   if (s.state !== "now") return what;
-  return what ? `${what} · now` : "now";
+  return what ? `${what} (now)` : "now";
 }
 
 function squareLabel(s: SpiralSquare) {
@@ -151,7 +151,7 @@ export default function GoldenSpiral({
   number: string;
   /** Where the spiral ends: "Bachelor of ICT". */
   end: string;
-  /** Under it: "June 2028 · Problem 3.1". */
+  /** Under it: "Problem 3.1, June 2028". */
   endNote: string;
   /** The dashed next turn's hand label. */
   next: string;

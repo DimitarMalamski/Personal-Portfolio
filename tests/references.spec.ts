@@ -37,8 +37,8 @@ test("each reference is one row and one link to the right place", async ({
     const where = ref.href.startsWith("mailto:") ? ref.text : ref.label;
     await expect(links).toHaveAccessibleName(`${ref.title}, ${where}`);
   }
-  await expect(rows.nth(0)).toContainText(`GitHub · ${references[0].text}`);
-  await expect(rows.nth(2)).toContainText(`the fastest way · ${email.text}`);
+  await expect(rows.nth(0)).toContainText(`GitHub: ${references[0].text}`);
+  await expect(rows.nth(2)).toContainText(`the fastest way: ${email.text}`);
 
   // The margin plane and "the fastest way" note are gone.
   await expect(page.locator("#references .margin-note")).toHaveCount(0);
@@ -76,7 +76,7 @@ test("the paper plane flies off, then comes back", async ({ page }) => {
 
   const box = page.locator("#references .paper-plane");
   await expect(box).toHaveAttribute("data-flight", "flying");
-  await expect(box).toContainText("off it goes · opening your email…");
+  await expect(box).toContainText("off it goes, opening your email…");
   expect(
     await page.evaluate(
       () => (window as unknown as { prevented: boolean }).prevented,

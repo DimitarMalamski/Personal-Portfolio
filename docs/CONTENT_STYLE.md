@@ -26,7 +26,7 @@ their role:
 | **Axiom** | A starting point the work came from (schools) | "A.1 High school" |
 | **Theorem** | A main project, stated as its lesson | "Theorem 2.1 (Runway AI Stylist). Real-world data beats a clean test score." |
 | **Lemma** | A smaller, supporting project | "Lemma 2.6 (Nanko)." |
-| **Proof** | What was done and measured, ending in ∎ | |
+| **Proof** | What was done and measured (no ∎) | |
 | **Problem / Conjecture** | What's next: certain (problem) or hoped-for (conjecture) | "Conjecture 3.2. A master's, possibly at TU Delft." |
 | **Figure** | A captioned graph or chart | "Figure 2. What led to what." |
 

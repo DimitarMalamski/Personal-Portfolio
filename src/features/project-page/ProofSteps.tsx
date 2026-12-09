@@ -1,6 +1,5 @@
 import Marked from "@/components/Marked";
 import MarginNote from "@/components/MarginNote";
-import { Qed } from "@/components/Paper";
 import ProofStepsControl from "@/features/project-page/ProofStepsControl";
 import { listInWords } from "@/components/Proof";
 
@@ -10,7 +9,7 @@ import { listInWords } from "@/components/Proof";
  * opens and closes without JavaScript, with the keyboard, and by
  * find-in-page; its summary is the step's text and a "show the evidence"
  * toggle. The first step with evidence is open at load. After the steps:
- * "Built with …", the ∎ and, when more than one step has evidence, an
+ * "Built with …" and, when more than one step has evidence, an
  * "open all steps" control (JavaScript only).
  */
 
@@ -100,10 +99,9 @@ export default function ProofSteps({
       </ol>
 
       <div className="steps-end mt-6 max-w-[calc(var(--step-indent)+40rem)] text-[0.9375rem]">
-        <p className="text-graphite">
-          {tech.length > 0 && <>Built with {listInWords(tech)}. </>}
-          <Qed />
-        </p>
+        {tech.length > 0 && (
+          <p className="text-graphite">Built with {listInWords(tech)}.</p>
+        )}
         {withEvidence > 1 && (
           <p className="mt-1">
             <ProofStepsControl target={id} />

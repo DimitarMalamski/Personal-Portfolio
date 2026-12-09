@@ -24,11 +24,23 @@ for (const theme of THEMES) {
       test(`${p.name} looks as approved`, async ({ page }) => {
         await page.goto(p.path);
         await page.evaluate(() => document.fonts.ready);
+        // Load and decode every picture, lazy ones too, before the shot.
+        await page.evaluate(async () => {
+          const images = [...document.images];
+          for (const img of images) img.loading = "eager";
+          await Promise.all(images.map((img) => img.decode().catch(() => {})));
+          await new Promise((done) =>
+            requestAnimationFrame(() => requestAnimationFrame(done)),
+          );
+        });
+        await expect(page.locator("[data-waiting]")).toHaveCount(0);
         if (p.name === "system") {
           await expect(page.locator("#colour table")).not.toContainText("…");
         }
         await expect(page).toHaveScreenshot(`${p.name}-${theme}.png`, {
           fullPage: true,
+          // A long page under load can need a few captures to settle.
+          timeout: 15_000,
         });
       });
     }

@@ -1,8 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useRef } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import type { Screenshot } from "@/data/builds";
+
+const noop = () => () => {};
 
 /*
  * A screenshot drawn in pen ink, like a plate's (the --shot-* treatment):
@@ -27,6 +29,14 @@ export default function InkShot({
   sizes: string;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  // Until the picture arrives the box is plain paper, not a block of pen
+  // ink. Only once the page runs, so without JavaScript nothing waits.
+  const ready = useSyncExternalStore(
+    noop,
+    () => true,
+    () => false,
+  );
+  const [loaded, setLoaded] = useState(false);
   return (
     <>
       <button
@@ -34,6 +44,7 @@ export default function InkShot({
         aria-haspopup="dialog"
         onClick={() => dialog.current?.showModal()}
         className={shot.dark ? "ink-shot ink-shot-dark" : "ink-shot"}
+        data-waiting={ready && !loaded ? "" : undefined}
       >
         <Image
           src={shot.src}
@@ -42,6 +53,10 @@ export default function InkShot({
           height={shot.height}
           sizes={sizes}
           priority={priority}
+          ref={(img) => {
+            if (img?.complete && img.naturalWidth) setLoaded(true);
+          }}
+          onLoad={() => setLoaded(true)}
         />
         <span className="sr-only">, open it large</span>
         <span className="ink-shot-veil" />
