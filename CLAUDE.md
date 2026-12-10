@@ -65,4 +65,4 @@ npm run shots -- /   # screenshots for review, saved to .shots/
 ## Design changes with agents
 
 Use `/design-change <request>`, or the agents in `.claude/agents/` directly.
-See `docs/AGENTS.md`.
+See `docs/AGENTS.md`. How the code fits together: `docs/ARCHITECTURE.md`.

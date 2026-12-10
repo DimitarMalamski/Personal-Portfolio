@@ -44,6 +44,7 @@ tests/          browser checks and visual baselines
 docs/           design system, facts, specs, decisions
 ```
 
+How the code fits together is in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 The rules for changing the site are in [`docs/`](docs/README.md): the design
 system (also shown live at `/system`), the facts, the writing style, the
 checks and the workflow.
