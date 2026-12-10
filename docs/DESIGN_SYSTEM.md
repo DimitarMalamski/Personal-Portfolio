@@ -74,8 +74,9 @@ white.
 - **Scale** (Bringhurst's classical scale, px): 13 · 15 · **19 (body)** · 23 ·
   30 · 46 · 60. Use only these sizes, by name: `text-note`, `text-small`,
   `text-body`, `text-large`, `text-title`, `text-display`, `text-hero` (in
-  CSS, `var(--text-…)`). Never a raw size. The one exception is the hero's
-  name (`BigName`, §5.6), sized to fill its column. Text inside an SVG or a
+  CSS, `var(--text-…)`). Never a raw size. Two exceptions: the hero's name
+  (`BigName`, §5.6), sized to fill its column, and the hero links' words
+  (36px from tablets up, approved by Dimitar, December 2026). Text inside an SVG or a
   scaled figure is in the figure's own units.
 - The hand (Caveat) runs small, so it has its own steps: `text-hand-sm`
   (18), `text-hand` (21), `text-hand-lg` (23), `text-hand-xl` (26).

@@ -59,7 +59,7 @@ it broke (no monospace, small caps instead of tracked capitals, sizes on
 the scale). `GoldenSpiral` keeps its drawing and its geometry moved to
 `spiral.ts` (tested); `PathGraph` is split into `PathGraphSvg` and
 `PathEventList`; `AgentCanvas` uses `useDragCards`, `useExampleRun` and
-`AgentDetails`. Open: the hero links' 36px words are off the scale (ask).
+`AgentDetails`. The hero links' 36px words stay, as an approved exception.
 
 ## Recommendation
 
