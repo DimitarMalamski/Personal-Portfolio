@@ -11,6 +11,7 @@ const PAGES = [
   { name: "home", path: "/" },
   { name: "proof-runway", path: "/proofs/runway" },
   { name: "system", path: "/system" },
+  { name: "how-its-made", path: "/how-its-made" },
 ];
 
 for (const theme of THEMES) {

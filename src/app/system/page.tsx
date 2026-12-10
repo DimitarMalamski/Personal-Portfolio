@@ -57,6 +57,10 @@ export default function SystemPage() {
               >
                 the design system document
               </a>
+              ; how the site is made, by AI agents, is in{" "}
+              <Link href="/how-its-made" className={link}>
+                Appendix A
+              </Link>
               .
             </p>
 

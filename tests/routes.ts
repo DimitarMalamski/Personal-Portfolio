@@ -14,6 +14,7 @@ export const ROUTES: Route[] = [
     path: `/proofs/${p.slug}`,
   })),
   { name: "system", path: "/system" },
+  { name: "how-its-made", path: "/how-its-made" },
 ];
 
 export const THEMES = ["light", "dark"] as const;
