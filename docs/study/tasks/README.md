@@ -21,7 +21,9 @@ experiments, and every change is noted at the bottom of this file.
 5. Run `npm run study:usage -- <session-id> --trial <task>-<trial> --out
    docs/study/<topic>/data/<task>-<trial>.json`. Check that each agent
    shows under its own name with its own model; a `general-purpose` entry
-   means the real agents didn't load, and the trial is run again.
+   means the real agents didn't load, and the trial is run again. Do this
+   before the session is closed: deleting a session deletes its
+   transcript, and the numbers with it.
 6. Fill in a [score sheet](score-sheet.md), then delete the trial's copy
    and branch, and the builder's own copy and branch too. Trial branches
    are never merged.
