@@ -120,7 +120,7 @@ export default function ScrollFrame({
         <div
           role="group"
           aria-label={`Scroll ${label.split(",")[0]}`}
-          className="scroll-controls mt-2 flex justify-between text-[0.9375rem]"
+          className="scroll-controls mt-2 flex justify-between text-small"
         >
           <span className="flex gap-5">
             {button("start", newestFirst ? "Latest" : "Earliest")}

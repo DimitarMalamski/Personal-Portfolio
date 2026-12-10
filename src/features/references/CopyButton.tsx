@@ -100,14 +100,11 @@ export default function CopyButton({
       <button
         type="button"
         onClick={copy}
-        className={`rounded-sm border border-rule px-2 py-0.5 text-[0.875rem] text-graphite transition-colors hover:border-ink hover:text-ink ${className}`}
+        className={`rounded-sm border border-rule px-2 py-0.5 text-note text-graphite transition-colors hover:border-ink hover:text-ink ${className}`}
       >
         {label}
       </button>
-      <span
-        role="status"
-        className="hand-note text-[1.3rem] leading-none text-pen"
-      >
+      <span role="status" className="hand-note text-hand leading-none text-pen">
         {reply}
       </span>
     </span>

@@ -11,18 +11,19 @@
   text-decoration: none;
 }
 .hero-link-words {
-  font-size: 1.875rem;
+  font-size: var(--text-title);
   line-height: 1.2;
 }
 @media (min-width: 768px) {
   .hero-link-words {
+    /* Off the scale on purpose (DESIGN_SYSTEM §2). */
     font-size: 2.25rem;
   }
 }
 .hero-link-note {
   display: block;
   margin-top: 0.125rem;
-  font-size: 0.9375rem;
+  font-size: var(--text-small);
   font-style: italic;
   color: var(--graphite);
 }

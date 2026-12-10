@@ -34,7 +34,7 @@ export default function StatementsPart() {
         <Statement kind="Problem" number="N.5" name="example">
           A problem is still open but certain, set upright.
         </Statement>
-        <p className="mt-1 text-[0.9375rem] text-graphite">
+        <p className="mt-1 text-small text-graphite">
           <span className="smallcaps">Status</span> One line on where it stands.
         </p>
       </div>
@@ -42,12 +42,12 @@ export default function StatementsPart() {
         <Statement kind="Conjecture" number="N.6" name="example" italic>
           A conjecture is only a plan, set in italics.
         </Statement>
-        <p className="mt-1 text-[0.9375rem] text-graphite">
+        <p className="mt-1 text-small text-graphite">
           <span className="smallcaps">Status</span> Says plainly that it is not
           certain.
         </p>
       </div>
-      <p className="text-[0.9375rem] text-graphite">
+      <p className="text-small text-graphite">
         Cross-references cite like a paper: from{" "}
         <CitePreview
           href="#statements"

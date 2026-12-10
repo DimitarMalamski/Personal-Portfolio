@@ -69,7 +69,7 @@
   border-radius: 50%;
   background: var(--paper);
   color: var(--pen);
-  font-size: 0.9375rem;
+  font-size: var(--text-small);
   font-variant-numeric: lining-nums tabular-nums;
   transition:
     background-color 200ms ease,
@@ -89,7 +89,7 @@
   display: inline-block;
   margin-top: 0.25rem;
   color: var(--pen);
-  font-size: 0.9375rem;
+  font-size: var(--text-small);
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, var(--pen) 40%, transparent);
   text-underline-offset: 4px;

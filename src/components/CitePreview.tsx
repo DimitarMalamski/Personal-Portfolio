@@ -65,14 +65,14 @@ export default function CitePreview({
       </Link>
       <span id={id} role="tooltip" hidden={!open} className="cite-slip">
         <span className="cite-slip-paper">
-          <span className="smallcaps block text-[0.8125rem] text-graphite">
+          <span className="smallcaps block text-note text-graphite">
             {cited.heading}
           </span>
           <span className={`block text-ink ${cited.italic ? "italic" : ""}`}>
             {cited.text}
           </span>
           {cited.note && (
-            <span className="mt-1 block text-[0.8125rem] text-graphite">
+            <span className="mt-1 block text-note text-graphite">
               {cited.note}
             </span>
           )}

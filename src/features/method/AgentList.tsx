@@ -1,5 +1,5 @@
 import type { Card } from "@/features/method/cards";
-import { CardIcon, Details } from "@/features/method/AgentCanvas";
+import { CardIcon, Details } from "@/features/method/AgentDetails";
 import { modelName } from "@/features/method/flow";
 
 /*

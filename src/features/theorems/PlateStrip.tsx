@@ -62,7 +62,7 @@ function Ruler({ projects }: { projects: PlateProject[] }) {
             style={{ left: at(i, n) }}
           />
           <span
-            className="tabular absolute bottom-3.5 ml-1 text-[0.8125rem] leading-none text-graphite"
+            className="tabular absolute bottom-3.5 ml-1 text-note leading-none text-graphite"
             style={{ left: at(i, n) }}
           >
             {year}
@@ -87,7 +87,7 @@ function Plate({ project: p, href }: { project: PlateProject; href: string }) {
         data-shot={p.shot ? "" : undefined}
         className="plate group block w-[80vw] max-w-[25rem] md:w-[25rem]"
       >
-        <span className="mb-1.5 flex justify-between gap-4 text-[0.8125rem] text-graphite">
+        <span className="mb-1.5 flex justify-between gap-4 text-note text-graphite">
           <span id={`plate-${p.slug}-number`}>
             {p.kind} {p.number}
           </span>
@@ -128,15 +128,15 @@ function Plate({ project: p, href }: { project: PlateProject; href: string }) {
           <span className="absolute inset-x-5 bottom-4 block">
             <span
               id={`plate-${p.slug}-title`}
-              className="block text-[1.4375rem] leading-tight text-ink"
+              className="block text-large leading-tight text-ink"
             >
               {p.title}
             </span>
-            <span className="mt-0.5 block text-[0.9375rem] italic leading-snug text-graphite">
+            <span className="mt-0.5 block text-small italic leading-snug text-graphite">
               {p.theorem}
             </span>
             {/* Always there, so the titles line up from plate to plate. */}
-            <span className="mt-1 block min-h-[1lh] text-[0.8125rem] text-graphite">
+            <span className="mt-1 block min-h-[1lh] text-note text-graphite">
               {p.origin}
             </span>
           </span>
@@ -263,7 +263,7 @@ export default function PlateStrip({
     <figure className="plate-strip">
       <div ref={box} className="bleed">
         <div className="bleed-pad">
-          <p className="mb-2 flex justify-between gap-4 text-[0.9375rem] text-graphite">
+          <p className="mb-2 flex justify-between gap-4 text-small text-graphite">
             <span>Plates 1–{n}, newest first</span>
             <span className="tabular plate-count">
               <span ref={count}>1</span> / {n}
@@ -283,7 +283,7 @@ export default function PlateStrip({
           </ol>
         </ScrollFrame>
       </div>
-      <figcaption className="mt-4 max-w-[38rem] text-[0.9375rem]">
+      <figcaption className="mt-4 max-w-measure text-small">
         <span className="font-bold">Figure {number}.</span> The projects, newest
         first. Scroll sideways{ready && ", or use the buttons"}; select a plate
         to open its project.

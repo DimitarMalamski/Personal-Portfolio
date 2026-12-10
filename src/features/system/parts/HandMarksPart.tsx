@@ -13,7 +13,7 @@ export default function HandMarksPart() {
       <dl className="space-y-4">
         {MARKS.map((m) => (
           <div key={m.syntax}>
-            <dt className="text-[0.9375rem] text-graphite">
+            <dt className="text-small text-graphite">
               Written as “{m.syntax}”
             </dt>
             <dd>

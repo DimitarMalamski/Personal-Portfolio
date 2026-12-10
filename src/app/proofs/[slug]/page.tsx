@@ -69,13 +69,11 @@ export default async function ProjectPage({ params }: Props) {
             <div className="relative mt-8 max-w-[56rem]">
               <p
                 aria-hidden
-                className="absolute right-full top-0 mr-12 hidden w-[6.5rem] text-right text-[0.9375rem] text-graphite lg:block"
+                className="absolute right-full top-0 mr-12 hidden w-[6.5rem] text-right text-small text-graphite lg:block"
               >
                 {p.kind} {p.number}
               </p>
-              <p className="text-[0.9375rem] text-graphite">
-                {meta.join(". ")}.
-              </p>
+              <p className="text-small text-graphite">{meta.join(". ")}.</p>
               <CameFrom uses={p.uses} />
               <LeadsTo slug={p.slug} />
             </div>
@@ -84,12 +82,12 @@ export default async function ProjectPage({ params }: Props) {
               <ProofSteps steps={stepsWithEvidence(p, build)} tech={p.tech} />
             </div>
 
-            <div className="mt-12 max-w-[38rem]">
+            <div className="mt-12 max-w-measure">
               <ProjectLinks project={p} />
             </div>
             <nav
               aria-label="Other projects"
-              className="mt-8 flex flex-col gap-4 border-t border-rule pt-6 text-[0.9375rem] sm:flex-row sm:justify-between"
+              className="mt-8 flex flex-col gap-4 border-t border-rule pt-6 text-small sm:flex-row sm:justify-between"
             >
               {prev ? (
                 <Link href={`/proofs/${prev.slug}`} className="group">

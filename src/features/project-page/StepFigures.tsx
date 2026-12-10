@@ -18,7 +18,7 @@ import type { NumberedProject } from "@/data/projects";
 
 const shotSizes = "(min-width: 1024px) calc(100vw - 16rem), 100vw";
 
-const captionClass = "relative mt-3 max-w-[38rem] text-[0.9375rem]";
+const captionClass = "relative mt-3 max-w-measure text-small";
 
 /** "Figure n." */
 function FigureLabel({ n }: { n: number }) {
@@ -138,7 +138,7 @@ function Figure({
       return (
         <div
           id={`figure-${f.n}`}
-          className="max-w-[38rem] scroll-mt-20 [&>figure]:my-0"
+          className="max-w-measure scroll-mt-20 [&>figure]:my-0"
         >
           <ProofChart chart={p.chart!} number={String(f.n)} />
         </div>

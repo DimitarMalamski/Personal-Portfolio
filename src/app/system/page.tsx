@@ -36,7 +36,7 @@ export default function SystemPage() {
       <main id="main" tabIndex={-1} className="px-6 outline-none @container">
         <article aria-labelledby="system-title">
           <NotebookColumn className="pb-16 pt-28 sm:pb-24">
-            <p className="text-[0.9375rem] text-graphite">
+            <p className="text-small text-graphite">
               Appendix to{" "}
               <Link href="/" className="text-link">
                 the main paper
@@ -44,11 +44,11 @@ export default function SystemPage() {
             </p>
             <h1
               id="system-title"
-              className="mt-6 text-[1.875rem] leading-tight sm:text-[2.875rem]"
+              className="mt-6 text-title leading-tight sm:text-display"
             >
               Appendix N. Notation and conventions
             </h1>
-            <p className="mt-6 max-w-[38rem]">
+            <p className="mt-6 max-w-measure">
               The design system behind this site, shown with the real
               components. The written rules live in{" "}
               <a href={repoFile("docs/DESIGN_SYSTEM.md")} className="text-link">

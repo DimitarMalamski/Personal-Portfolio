@@ -1,7 +1,7 @@
 import GoldenSpiral, {
   GoldenSpiralNote,
-  type SpiralSquare,
 } from "@/features/open-problems/GoldenSpiral";
+import type { SpiralSquare } from "@/features/open-problems/spiral";
 import MarginDoodle from "@/components/MarginDoodle";
 import MarginNote from "@/components/MarginNote";
 import { PaperSection, Statement } from "@/components/Paper";
@@ -48,7 +48,7 @@ export default function OpenProblems() {
                 >
                   {p.statement}
                 </Statement>
-                <p className="relative mt-1 max-w-[66ch] text-[0.9375rem] text-graphite">
+                <p className="relative mt-1 max-w-[66ch] text-small text-graphite">
                   {conjecture && (
                     <MarginDoodle kind="curve" className="top-6" />
                   )}

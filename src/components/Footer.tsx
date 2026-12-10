@@ -7,7 +7,7 @@ export default function Footer() {
   return (
     <footer className="px-6">
       <NotebookColumn className="pb-12">
-        <div className="border-t border-rule pt-6 text-[0.9375rem] text-graphite">
+        <div className="border-t border-rule pt-6 text-small text-graphite">
           <p>
             © {new Date().getFullYear()} {profile.name}. No trackers.{" "}
             <a href={REPO_URL} className="text-link">

@@ -40,11 +40,11 @@ export default function FiguresPart() {
                   strokeWidth={1.2}
                 />
               </svg>
-              <span className="text-[0.8125rem] text-graphite">{p.short}</span>
+              <span className="text-note text-graphite">{p.short}</span>
             </div>
           ))}
         </div>
-        <figcaption className="mt-3 text-[0.9375rem] text-graphite">
+        <figcaption className="mt-3 text-small text-graphite">
           Figure N.1. Project fingerprints on squared paper.
         </figcaption>
       </figure>
@@ -73,7 +73,7 @@ export default function FiguresPart() {
       </p>
       <figure>
         <BuildDiagram diagram={EXAMPLE_BUILD} title="an example" />
-        <figcaption className="mt-3 text-[0.9375rem]">
+        <figcaption className="mt-3 text-small">
           <span className="font-bold">Figure N.4.</span> How it is built
           (BuildDiagram).
         </figcaption>
@@ -94,7 +94,7 @@ export default function FiguresPart() {
           sizes="32rem"
           tag
         />
-        <figcaption className="mt-3 text-[0.9375rem]">
+        <figcaption className="mt-3 text-small">
           <span className="font-bold">Figure N.5.</span> A screenshot in ink
           (InkShot).
         </figcaption>
@@ -130,7 +130,7 @@ export default function FiguresPart() {
             evidence: (
               <figure>
                 <BuildDiagram diagram={EXAMPLE_BUILD} title="an example" />
-                <figcaption className="mt-3 text-[0.9375rem]">
+                <figcaption className="mt-3 text-small">
                   <span className="font-bold">Figure N.6.</span> The evidence
                   for step 1.
                 </figcaption>
@@ -153,7 +153,7 @@ export default function FiguresPart() {
                   alt="Screenshot of another project page"
                   sizes="32rem"
                 />
-                <figcaption className="mt-3 text-[0.9375rem]">
+                <figcaption className="mt-3 text-small">
                   <span className="font-bold">Figure N.7.</span> The evidence
                   for step 3.
                 </figcaption>

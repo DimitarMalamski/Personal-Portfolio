@@ -38,7 +38,7 @@ export default function References() {
 
           <ReferenceRows refs={references} />
 
-          <p className="text-[0.9375rem] text-graphite">
+          <p className="text-small text-graphite">
             Writing something about this site?{" "}
             <CopyButton text={bibtex} label="Cite this page (BibTeX)" />
           </p>
