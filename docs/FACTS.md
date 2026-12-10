@@ -236,6 +236,16 @@ with SQL Server, Identity, the Admin and Identity areas and NUnit tests.
   Core Identity) → Core → Infrastructure (Entity Framework Core,
   SQL Server); Tests (NUnit) reference all three.
 
+## How the site is made
+
+- The site's design is changed with five Claude Code agents (inspiration
+  scout, design director, builder, visual critic, fact checker) and two
+  approvals by Dimitar; see docs/AGENTS.md. *(confirmed)*
+- This setup is **stage 1**. He plans to grow it, stage by stage, into a
+  multi-agent architecture that is good at making websites, and to use the
+  portfolio to show his knowledge of AI and agent architectures. *(confirmed
+  by Dimitar, December 2026)*
+
 ## Skills
 
 Python, Java, C#, TypeScript, JavaScript, SQL; React, Angular, React Native,

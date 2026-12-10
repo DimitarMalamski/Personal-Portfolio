@@ -381,6 +381,26 @@ appendix to the paper (Appendix N, parts N.1–N.9). It is public but
 - **When a token or component is added or changed, add or update its example
   on `/system` in the same branch.**
 
+### 5.10 Agent canvas (`features/method/`, spec 0009)
+
+`/how-its-made` (Appendix A. Method, linked from the footer) shows how the
+site is made as Figure A.1, a node canvas in the notebook's own materials:
+cards on the graph paper, pen-blue wires between ports, gates and the fix
+loop in red pen, optional steps dashed.
+
+- The cards come from the agents' own files (`.claude/agents/*.md`) at build
+  time: name, job, tools and model are never copied by hand. A unit test
+  checks that every agent file has a card.
+- From `xl` the canvas: drawn in its own units (1120 × 670) and scaled with
+  container units, so it fills the column without sideways scrolling. Cards
+  are buttons: click or Enter opens the details beside the card; drag moves
+  it; "Run a change" sends a red dot along the wires with a log under it
+  (with reduced motion, the whole log at once).
+- Below `xl`, and without JavaScript, the same cards as a list in the flow's
+  order, each with its details to open.
+- The page carries its stage ("Stage 1, December 2026"); new stages are
+  added to it, never invented.
+
 ## 6. Motion
 
 - **Content never waits for motion.** Everything is readable before, during

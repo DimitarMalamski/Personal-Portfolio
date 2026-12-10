@@ -24,6 +24,7 @@
 @import "../features/hero/hero.css";
 @import "../features/hero/path-graph.css";
 @import "../features/hero/hero-links.css";
+@import "../features/method/agent-canvas.css";
 
 /* Scan all of src explicitly; automatic detection skipped new folders. */
 @source "../";

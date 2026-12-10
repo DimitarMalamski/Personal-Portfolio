@@ -29,6 +29,7 @@ src/
   features/     one folder per part of the site, with its components and CSS
     hero/  definition/  theorems/  open-problems/  references/
     project-page/  system/ (the /system appendix: examples.ts, parts/)
+    method/ (the /how-its-made agent canvas, read from .claude/agents/)
   components/   shared building blocks (Paper, MarginNote, Marked, Navbar…)
   styles/       shared CSS (tokens, ink, layout, print); globals.css imports
                 every CSS file in cascade order

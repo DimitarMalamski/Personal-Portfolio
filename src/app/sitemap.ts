@@ -8,5 +8,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${SITE}/proofs/${p.slug}`,
     priority: 0.7,
   }));
-  return [{ url: SITE, priority: 1 }, ...proofs];
+  return [
+    { url: SITE, priority: 1 },
+    ...proofs,
+    { url: `${SITE}/how-its-made`, priority: 0.5 },
+  ];
 }
