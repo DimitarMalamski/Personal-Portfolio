@@ -99,7 +99,11 @@ console.log(
   `\n${result.trial ?? result.session}: ${usd(result.total.cost)}, ` +
     `${result.total.calls} replies, ` +
     `${Math.round(result.seconds.working / 60)} min working, ` +
-    `${Math.round(result.seconds.waitingForDimitar / 60)} min waiting for Dimitar\n`,
+    `${Math.round(result.seconds.waitingForDimitar / 60)} min waiting for Dimitar` +
+    (result.seconds.pausedByUsageLimit > 0
+      ? `, ${Math.round(result.seconds.pausedByUsageLimit / 60)} min paused by the usage limit`
+      : "") +
+    "\n",
 );
 for (const [name, a] of Object.entries(result.agents)) {
   console.log(

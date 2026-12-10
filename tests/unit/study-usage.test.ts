@@ -5,6 +5,7 @@ import {
   costOf,
   humanWaitSeconds,
   isHumanTurn,
+  limitPauseSeconds,
   summarize,
   tokensOf,
 } from "../../scripts/study/usage-lib.mjs";
@@ -98,6 +99,62 @@ describe("waiting for Dimitar", () => {
       said("2026-12-10T10:24:00Z", "accept"), // 2 minutes
     ];
     expect(humanWaitSeconds(rows)).toBe(720);
+  });
+
+  it("does not count messages the app sends in his place", () => {
+    const at = "2026-12-10T10:00:00Z";
+    expect(
+      isHumanTurn(said(at, "<task-notification> <task-id>a1</task-id>")),
+    ).toBe(false);
+    expect(
+      isHumanTurn(said(at, "I hit my usage limit while you were working")),
+    ).toBe(false);
+    expect(
+      isHumanTurn({
+        type: "user",
+        timestamp: at,
+        message: { content: [{ type: "text", text: "Approved." }] },
+      }),
+    ).toBe(true);
+  });
+});
+
+describe("usage-limit pauses", () => {
+  const limitNotice = (time: string) => ({
+    type: "assistant",
+    timestamp: time,
+    message: {
+      model: "<synthetic>",
+      content: [{ type: "text", text: "You've hit your 5-hour limit" }],
+    },
+  });
+
+  it("counts from the notice to the next real reply", () => {
+    const rows = [
+      said("2026-12-10T13:00:00Z", "/design-change ..."),
+      reply("a", "2026-12-10T13:14:00Z"),
+      limitNotice("2026-12-10T13:15:00Z"),
+      said("2026-12-10T14:00:00Z", "I hit my usage limit while you were"),
+      reply("b", "2026-12-10T14:00:05Z"),
+    ];
+    expect(limitPauseSeconds(rows)).toBe(2705);
+    expect(humanWaitSeconds(rows)).toBe(0);
+  });
+
+  it("keeps the pause out of working time", () => {
+    const main = [
+      said("2026-12-10T13:00:00Z", "/design-change ..."),
+      limitNotice("2026-12-10T13:10:00Z"),
+      reply("a", "2026-12-10T13:40:00Z"),
+      reply("b", "2026-12-10T13:50:00Z"),
+    ];
+    const { seconds } = summarize({ main, subagents: [], prices });
+    expect(seconds).toEqual({
+      wall: 3000,
+      waitingForDimitar: 0,
+      pausedByUsageLimit: 1800,
+      working: 1200,
+    });
   });
 });
 

@@ -135,19 +135,58 @@ function totalsOf(calls, prices) {
 }
 
 /**
+ * Messages the app sends in the user's place: a helper finishing in the
+ * background, and the note that resumes work after a usage limit.
+ */
+const APP_MESSAGES = [/^\s*<task-notification>/, /^I hit my usage limit/];
+
+/**
  * Is this row something Dimitar typed (not a tool result, not text the
- * app added, such as a skill's instructions)?
+ * app added, such as a skill's instructions or a background helper's
+ * notice)?
  * @param {any} row
  */
 export function isHumanTurn(row) {
   if (row?.type !== "user" || row.isMeta || row.isCompactSummary) return false;
   const content = row.message?.content;
-  if (typeof content === "string") return true;
-  if (!Array.isArray(content)) return false;
-  return (
-    content.some((part) => part?.type === "text") &&
-    !content.some((part) => part?.type === "tool_result")
-  );
+  /** @type {string} */
+  let text;
+  if (typeof content === "string") {
+    text = content;
+  } else if (Array.isArray(content)) {
+    if (content.some((part) => part?.type === "tool_result")) return false;
+    const parts = content.filter((part) => part?.type === "text");
+    if (parts.length === 0) return false;
+    text = parts.map((part) => part.text ?? "").join(" ");
+  } else {
+    return false;
+  }
+  return !APP_MESSAGES.some((pattern) => pattern.test(text));
+}
+
+/**
+ * Time the work stood still because the plan's usage limit was reached, in
+ * seconds: from the app's "limit" notice to the model's next real reply.
+ * @param {any[]} rows the main session's rows, in order
+ */
+export function limitPauseSeconds(rows) {
+  let since = null;
+  let pause = 0;
+  for (const row of rows) {
+    if (row?.type !== "assistant" || !row.timestamp) continue;
+    const time = Date.parse(row.timestamp);
+    if (row.message?.model === "<synthetic>") {
+      const content = row.message?.content;
+      const text = Array.isArray(content)
+        ? content.map((part) => part?.text ?? "").join(" ")
+        : String(content ?? "");
+      if (since === null && /hit your .*limit/i.test(text)) since = time;
+    } else if (since !== null) {
+      pause += Math.max(0, time - since) / 1000;
+      since = null;
+    }
+  }
+  return round(pause, 1);
 }
 
 /**
@@ -206,6 +245,7 @@ export function summarize({ main, subagents, prices }) {
   const span = timeSpan([main, ...subagents.map((s) => s.rows)].flat());
   const wallSeconds = span ? round((span.end - span.start) / 1000, 1) : 0;
   const waitSeconds = humanWaitSeconds(main);
+  const pauseSeconds = limitPauseSeconds(main);
 
   return {
     started: span ? new Date(span.start).toISOString() : null,
@@ -213,7 +253,8 @@ export function summarize({ main, subagents, prices }) {
     seconds: {
       wall: wallSeconds,
       waitingForDimitar: waitSeconds,
-      working: round(wallSeconds - waitSeconds, 1),
+      pausedByUsageLimit: pauseSeconds,
+      working: round(wallSeconds - waitSeconds - pauseSeconds, 1),
     },
     pricesFrom: prices.date,
     total: totalsOf(all, prices),
