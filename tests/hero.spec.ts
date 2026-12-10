@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { pathEvents } from "../src/data/path";
-import { decimalYear } from "../src/data/profile";
+import { decimalYear } from "../src/lib/dates";
 
 /*
  * The first screen (spec 0008): the name fills its column on one line and

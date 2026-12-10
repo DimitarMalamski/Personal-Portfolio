@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { decimalYear, fontysTerms, termState } from "@/data/profile";
+import { fontysTerms } from "@/data/profile";
+import { decimalYear, termState } from "@/lib/dates";
 import { monthYear } from "@/features/hero/pathGraphLayout";
 
 describe("dates as decimal years", () => {
