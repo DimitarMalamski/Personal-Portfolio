@@ -18,6 +18,7 @@ collaborator or an AI agent.
 | [inspiration/](inspiration/) | Reference sites and why they work. | A useful reference is found. |
 | [decisions/](decisions/) | Why is it this way? One short record per big decision. | A big decision is made or reversed. |
 | [reviews/](reviews/) | What did a code review find, and what was fixed? | A review is done. |
+| [study/](study/) | How well do the AI agents work, and how do we make them better? The method, research and results. | An experiment is planned or run. |
 
 ## Order of authority
 
