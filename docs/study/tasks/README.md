@@ -6,14 +6,21 @@ experiments, and every change is noted at the bottom of this file.
 
 ## How a task is run
 
-1. Start a fresh branch `study/<experiment>/<task>-<trial>` from the
+1. Open a **new Claude Code session in the project folder**, so the five
+   agents load from `.claude/agents/` with their own models and tools.
+   One session per trial, nothing else done in it.
+2. Start a fresh branch `study/<experiment>/<task>-<trial>` from the
    experiment's starting commit.
-2. Give the team the task's **request**, word for word, with
+3. Give the team the task's **request**, word for word, with
    `/design-change <request>`. Nothing else is said, so every trial gets
    the same input.
-3. Dimitar acts at the two gates as he normally would, and writes down
+4. Dimitar acts at the two gates as he normally would, and writes down
    his gate-2 verdict.
-4. Save the scores and the transcript extract, then delete the branch.
+5. Run `npm run study:usage -- <session-id> --trial <task>-<trial> --out
+   docs/study/<topic>/data/<task>-<trial>.json`. Check that each agent
+   shows under its own name with its own model; a `general-purpose` entry
+   means the real agents didn't load, and the trial is run again.
+6. Fill in a [score sheet](score-sheet.md), then delete the branch.
    Trial branches are never merged.
 
 ## Criteria every task shares

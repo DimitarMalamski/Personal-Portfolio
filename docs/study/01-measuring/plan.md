@@ -13,7 +13,7 @@ to this one.
 starting commit. Nothing is tuned first.
 
 **Status:** task list and trial count approved by Dimitar (December
-2026). Next: steps 2 and 3.
+2026). Step 2 done; next a test trial, then the run.
 
 ### Step 1. The task set (approved)
 
@@ -25,14 +25,18 @@ team should push back instead of building it.
 
 ### Step 2. Make results countable
 
-- A fixed format for the visual critic's and fact-checker's reports: each
-  finding with a level (must fix, should fix, note).
-- A small form for Dimitar's gate-2 verdict: accept, accept with small
-  fixes, or reject, plus one line why.
-- A script, `scripts/study/usage.mjs`, that reads the transcripts of a
-  trial and writes tokens, cost and time per agent to a results file. It
-  reads only the usage numbers, model names and timestamps, never the
-  message text.
+- **Done:** a [score sheet](../tasks/score-sheet.md) per trial, with
+  Dimitar's two gate decisions, every criterion met or not, and the fix
+  rounds and review findings.
+- **Done:** `npm run study:usage` (`scripts/study/usage.mjs`) reads a
+  trial's session files and writes tokens, cost and time per agent. It
+  reads only token counts, model names and timestamps, never the message
+  text. Prices are in [prices.json](../prices.json), copied from
+  Anthropic's price list with the date. Unit tested in
+  `tests/unit/study-usage.test.ts`.
+- **Already there:** the visual critic and fact-checker already report
+  findings by level and give a verdict, so their files don't need to
+  change (changing them would change the baseline).
 
 ### Step 3. The run
 

@@ -142,10 +142,23 @@ Checked in December 2026 against this computer's Claude Code data:
 | Critic and fact-check findings | The reviewers' reports in the transcript | Yes, but not yet in a fixed format |
 | Dimitar's verdict | Not recorded anywhere yet | No |
 
-**A gap we found:** none of the saved sessions contains a run of the five
-design agents as sub-agents. The site so far was built in the main
-session, not through the agent flow. So there is **no baseline yet**,
-and the first experiment has to create one.
+**A gap we found:** the five agents have been used about 26 times so
+far (specs 0001 to 0008 and the reviews of PR #3), but never as
+themselves. The sessions were not opened in the project folder, so Claude
+Code didn't load `.claude/agents/`. Instead a general-purpose helper was
+told to read the agent's file and act as it. That differs from the real
+setup in two ways:
+
+- **Model:** most of those runs used the session's model (Opus) instead of
+  the one in the agent's file, so the fact-checker and scout ran on Opus,
+  not Sonnet.
+- **Tools:** a general-purpose helper can edit files, so the reviewers
+  weren't read-only, though their instructions told them not to edit.
+
+Those runs were also on different requests, with no fixed criteria. They
+show roughly what the work costs, but they can't serve as a baseline. The
+first experiment has to create one, with the real agents (see the run
+rules in [tasks/](../tasks/README.md)).
 
 ## What this means for the method
 
@@ -153,7 +166,7 @@ and the first experiment has to create one.
 2. Make the reviewers' reports and Dimitar's verdict easy to record (a
    fixed format), so they can be counted.
 3. Write a small script that reads the transcripts and adds up tokens,
-   cost and time per agent and per trial.
+   cost and time per agent and per trial (done: `npm run study:usage`).
 4. Run the baseline: every task, 3 trials, the current five agents.
 5. Only then start topics 2 to 6.
 

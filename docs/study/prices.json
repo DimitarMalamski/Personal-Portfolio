@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-10",
+  "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+  "unit": "US dollars per million tokens",
+  "note": "Cache reads are 0.05x the input price on Opus 5.5 and Sonnet 5.5, and 0.1x on Haiku 5.5. 5-minute cache writes are 1.25x and 1-hour writes 2x.",
+  "models": {
+    "claude-opus-5-5": {
+      "input": 4,
+      "output": 20,
+      "cacheWrite5m": 5,
+      "cacheWrite1h": 8,
+      "cacheRead": 0.2
+    },
+    "claude-sonnet-5-5": {
+      "input": 2,
+      "output": 10,
+      "cacheWrite5m": 2.5,
+      "cacheWrite1h": 4,
+      "cacheRead": 0.1
+    },
+    "claude-haiku-5-5": {
+      "tiers": [
+        {
+          "maxPrompt": 100000,
+          "input": 0.1,
+          "output": 0.5,
+          "cacheWrite5m": 0.125,
+          "cacheWrite1h": 0.2,
+          "cacheRead": 0.01
+        },
+        {
+          "input": 0.5,
+          "output": 2.5,
+          "cacheWrite5m": 0.625,
+          "cacheWrite1h": 1,
+          "cacheRead": 0.05
+        }
+      ]
+    }
+  }
+}

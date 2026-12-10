@@ -17,6 +17,7 @@
     "lighthouse": "npx --yes @lhci/cli@0.16.1 autorun",
     "check": "npm run lint && npm run typecheck && npm run test:unit && npm run build && npm test",
     "shots": "node scripts/shots.mjs",
+    "study:usage": "node scripts/study/usage.mjs",
     "knip": "knip",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
