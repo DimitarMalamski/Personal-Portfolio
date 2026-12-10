@@ -13,7 +13,8 @@ to this one.
 starting commit. Nothing is tuned first.
 
 **Status:** task list and trial count approved by Dimitar (December
-2026). Step 2 done; next a test trial, then the run.
+2026). Step 2 and the test trial done; next the main session's model is
+chosen, then the run.
 
 ### Step 1. The task set (approved)
 
@@ -46,6 +47,13 @@ team should push back instead of building it.
   is about 60 short decisions, so the run is spread over several sessions.
 - Before the full run: one test trial, to check that every number is
   recorded and none is empty or zero by mistake.
+- Test trial, December 10, 2026 (T01, not counted): every agent showed
+  under its own name and model, and the cost came out at $5.73 with 18
+  minutes of agent work. It found two gaps in the run rules, both now
+  fixed in the [tasks README](../tasks/README.md): the main session's
+  model is whatever the new session starts with (Sonnet here), so it must
+  be set on purpose; and the builder makes its own branch, which has to be
+  deleted too.
 
 ### Step 4. Opus or Sonnet as the judge
 

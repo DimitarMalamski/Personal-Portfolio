@@ -6,22 +6,25 @@ experiments, and every change is noted at the bottom of this file.
 
 ## How a task is run
 
-1. Open a **new Claude Code session in the project folder**, so the five
-   agents load from `.claude/agents/` with their own models and tools.
+1. Make a fresh copy (worktree) of the project at the experiment's
+   starting commit, on a branch `study/<experiment>/<task>-<trial>`.
+2. Open a **new Claude Code session in that copy**, so the five agents
+   load from `.claude/agents/` with their own models and tools. Set the
+   session's model to the one the experiment's plan names before sending
+   anything: the main session's model is not fixed by the agent files.
    One session per trial, nothing else done in it.
-2. Start a fresh branch `study/<experiment>/<task>-<trial>` from the
-   experiment's starting commit.
 3. Give the team the task's **request**, word for word, with
    `/design-change <request>`. Nothing else is said, so every trial gets
    the same input.
-4. Dimitar acts at the two gates as he normally would, and writes down
-   his gate-2 verdict.
+4. Dimitar acts at gate 1 as he normally would. At gate 2 he writes down
+   his verdict and answers "Don't merge".
 5. Run `npm run study:usage -- <session-id> --trial <task>-<trial> --out
    docs/study/<topic>/data/<task>-<trial>.json`. Check that each agent
    shows under its own name with its own model; a `general-purpose` entry
    means the real agents didn't load, and the trial is run again.
-6. Fill in a [score sheet](score-sheet.md), then delete the branch.
-   Trial branches are never merged.
+6. Fill in a [score sheet](score-sheet.md), then delete the trial's copy
+   and branch, and the builder's own copy and branch too. Trial branches
+   are never merged.
 
 ## Criteria every task shares
 
