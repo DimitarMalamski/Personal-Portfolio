@@ -6,7 +6,7 @@ import AgentCanvas from "@/features/method/AgentCanvas";
 import AgentList from "@/features/method/AgentList";
 import { readAgentFiles } from "@/features/method/agentFiles";
 import { buildCards } from "@/features/method/cards";
-import { link } from "@/features/system/Part";
+import { repoFile } from "@/config/site";
 
 /*
  * Appendix A. Method (spec 0009): how the site is made, with five AI
@@ -21,8 +21,6 @@ export const metadata: Metadata = {
     "How this site is made: five AI agents, each with one job and only the tools it needs, and two approvals by me. Stage 1.",
 };
 
-const REPO = "https://github.com/DimitarMalamski/Personal-Portfolio/blob/main";
-
 export default function HowItsMadePage() {
   const cards = buildCards(readAgentFiles());
   return (
@@ -32,7 +30,7 @@ export default function HowItsMadePage() {
           <NotebookColumn className="pb-16 pt-28 sm:pb-24">
             <p className="text-[0.9375rem] text-graphite">
               Appendix to{" "}
-              <Link href="/" className={link}>
+              <Link href="/" className="text-link">
                 the main paper
               </Link>
             </p>
@@ -71,11 +69,11 @@ export default function HowItsMadePage() {
                 the dashed red line is the fix loop. Open a card to see what it
                 may do; on wide screens, drag the cards or run an example
                 change. The figure is drawn from{" "}
-                <a href={`${REPO}/.claude/agents`} className={link}>
+                <a href={repoFile(".claude/agents")} className="text-link">
                   the agents&apos; own files
                 </a>
                 , so it shows the setup as it is. More in{" "}
-                <a href={`${REPO}/docs/AGENTS.md`} className={link}>
+                <a href={repoFile("docs/AGENTS.md")} className="text-link">
                   the agents document
                 </a>
                 .

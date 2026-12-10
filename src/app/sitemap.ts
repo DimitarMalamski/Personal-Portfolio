@@ -1,16 +1,15 @@
 import type { MetadataRoute } from "next";
 import { numberedProjects } from "@/data/projects";
-
-const SITE = "https://dimitarmalamski.com";
+import { SITE_URL } from "@/config/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const proofs = numberedProjects.map((p) => ({
-    url: `${SITE}/proofs/${p.slug}`,
+    url: `${SITE_URL}/proofs/${p.slug}`,
     priority: 0.7,
   }));
   return [
-    { url: SITE, priority: 1 },
+    { url: SITE_URL, priority: 1 },
     ...proofs,
-    { url: `${SITE}/how-its-made`, priority: 0.5 },
+    { url: `${SITE_URL}/how-its-made`, priority: 0.5 },
   ];
 }

@@ -1,4 +1,4 @@
-import Part, { link } from "../Part";
+import Part from "../Part";
 
 /** N.9. Motion and access. */
 export default function MotionAndAccessPart() {
@@ -11,7 +11,7 @@ export default function MotionAndAccessPart() {
         margin pen.
       </p>
       <p>
-        <a href="#main" className={link}>
+        <a href="#main" className="text-link">
           Focus me with the Tab key
         </a>{" "}
         to see the focus ring.

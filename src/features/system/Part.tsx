@@ -1,7 +1,4 @@
 /** A numbered part of the appendix (N.1, N.2, …), its number in the margin. */
-export const link =
-  "underline decoration-rule underline-offset-4 hover:text-ink hover:decoration-ink";
-
 export default function Part({
   id,
   number,

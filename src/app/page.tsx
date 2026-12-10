@@ -5,6 +5,7 @@ import Theorems from "@/features/theorems/Theorems";
 import OpenProblems from "@/features/open-problems/OpenProblems";
 import References from "@/features/references/References";
 import { profile, references, skills } from "@/data/profile";
+import { SITE_URL } from "@/config/site";
 
 // Structured data so search engines know who the page is about.
 // Only facts that are already on the page.
@@ -12,8 +13,8 @@ const person = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: profile.name,
-  url: "https://dimitarmalamski.com",
-  image: "https://dimitarmalamski.com/me.jpg",
+  url: SITE_URL,
+  image: `${SITE_URL}/me.jpg`,
   description: profile.tagline,
   jobTitle: "Software Engineering Intern",
   worksFor: { "@type": "Organization", name: "Keenfinity Group" },

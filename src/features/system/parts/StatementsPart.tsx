@@ -56,7 +56,7 @@ export default function StatementsPart() {
             text: "A theorem states a lesson in one sentence, set in italics.",
             italic: true,
           }}
-          className="cite underline decoration-rule underline-offset-4 hover:text-ink hover:decoration-ink"
+          className="cite text-link"
         >
           Theorem N.2
         </CitePreview>{" "}

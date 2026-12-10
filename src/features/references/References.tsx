@@ -3,13 +3,14 @@ import { PaperSection, Statement } from "@/components/Paper";
 import PaperPlane from "@/features/references/PaperPlane";
 import ReferenceRows from "@/features/references/ReferenceRows";
 import { profile, references } from "@/data/profile";
+import { SITE_URL } from "@/config/site";
 
 // For "Cite this page": a BibTeX entry, the way papers are cited.
 const bibtex = `@misc{malamski${new Date().getFullYear()},
   author = {${profile.name}},
   title  = {${profile.tagline.replace(/\.$/, "")}},
   year   = {${new Date().getFullYear()}},
-  url    = {https://dimitarmalamski.com}
+  url    = {${SITE_URL}}
 }`;
 
 const email = references.find((r) => r.href.startsWith("mailto:"));
