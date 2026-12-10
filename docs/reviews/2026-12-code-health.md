@@ -41,6 +41,17 @@ lines of TypeScript, 22 client components, 4 runtime dependencies.
   the new framework isn't React. Fix 6 makes the content fully portable.
 - **A CMS** for project texts: needs fix 6 first.
 
+## Done (branch refactor/code-health)
+
+1, 2, 4, 7, 8 and 9 are fixed: `src/config/site.ts` and `src/config/palette.ts`;
+the project page's logic in `features/project-page/figurePlan.ts` (tested)
+and `StepFigures.tsx`, so the route is 124 lines instead of 328; date
+helpers in `lib/dates.ts`; a `text-link` utility; `tests/unit/data.test.ts`
+checks the data, the palette and that no component spells out a colour or
+the address; `AGENTS.md` (written by Next.js for AI agents) is committed.
+Every visual baseline still matches, so nothing changed on screen. Still
+open: 3 and 5 (next), 6 (only if needed).
+
 ## Recommendation
 
 Do 1, 2, 4, 7, 8 and 9 now (small, low risk, one branch). Do 3 and 5 next.

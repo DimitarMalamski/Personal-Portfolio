@@ -34,7 +34,9 @@ src/
   styles/       shared CSS (tokens, ink, layout, print); globals.css imports
                 every CSS file in cascade order
   data/         content (from docs/FACTS.md): profile, projects, path, builds
-  lib/          pure logic with no UI (Fourier series, the hero path)
+  lib/          pure logic with no UI (Fourier series, the hero path, dates)
+  config/       site.ts (address, repo) and palette.ts (colours for the OG
+                image, icon and theme colour); never spell these out elsewhere
   hooks/        shared React hooks
 tests/          Playwright browser checks; visual baselines in __screenshots__
 scripts/        dev scripts (shots.mjs)

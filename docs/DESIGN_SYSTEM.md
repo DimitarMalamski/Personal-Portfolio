@@ -35,6 +35,12 @@ which keep their real-world colours in both modes.
 
 ### Colour
 
+The values live once, in `src/styles/base.css`. Places that can't read CSS
+variables (the share image, the home-screen icon, the browser's theme
+colour) take them from `src/config/palette.ts`; a unit test keeps the two,
+`print.css` and the paper objects' fixed colours in step. Links in running
+text use the `text-link` utility.
+
 | Token | Light: notebook | Dark: blackboard | Role |
 |---|---|---|---|
 | `--paper` | `#fbfbf8` | `#1f2725` | Page background |
