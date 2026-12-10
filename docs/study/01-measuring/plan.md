@@ -10,11 +10,13 @@ cost and time on a fixed set of tasks. Every later experiment is compared
 to this one.
 
 **Variant:** the agents exactly as they are in `.claude/agents/` at the
-starting commit. Nothing is tuned first.
+starting commit. Nothing is tuned first. The main session runs on Opus
+5.5, the model Dimitar normally uses.
+
+**Starting commit:** `3a2b770` on `redesign/drawn-by-math`.
 
 **Status:** task list and trial count approved by Dimitar (December
-2026). Step 2 and the test trial done; next the main session's model is
-chosen, then the run.
+2026). Step 2 and the test trial done; next the run.
 
 ### Step 1. The task set (approved)
 
@@ -92,3 +94,6 @@ For the baseline, per task and in total:
 - December 2026: Dimitar approved the task list (three drafts swapped for
   real changes, see [tasks/](../tasks/README.md#changes)) and 3 trials per
   task, and chose to compare Opus and Sonnet as judges.
+- December 10, 2026: the main session runs on Opus for the baseline,
+  because that is how Dimitar normally works. Whether Sonnet does as well
+  for less is measured later, under topic 4 (Models).
