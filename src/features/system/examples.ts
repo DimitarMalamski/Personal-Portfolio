@@ -1,4 +1,4 @@
-import type { SpiralSquare } from "@/features/open-problems/GoldenSpiral";
+import type { SpiralSquare } from "@/features/open-problems/spiral";
 import type { PlateProject } from "@/features/theorems/PlateStrip";
 import type { Reference } from "@/features/references/ReferenceRows";
 import type { Diagram } from "@/data/builds";
