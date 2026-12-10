@@ -16,7 +16,7 @@ below, so the results can be compared across topics.
 |---|---|---|---|
 | 1 | [Measuring](01-measuring/) | How do we measure quality, cost and time in a fair way? | Research done, tasks approved, baseline next |
 | 2 | Prompts | Which way of writing agent instructions gives better work? | Not started |
-| 3 | Context | Does each agent get the right information, and not too much? | Not started |
+| 3 | [Context](03-context/) | Does each agent get the right information, and not too much? | Reading list started |
 | 4 | Models | Which model fits each agent's job best? | Not started |
 | 5 | Cost and speed | What can be made cheaper or faster without losing quality? | Not started |
 | 6 | Scaling | Which new agents (stage 2) are worth adding? | Not started |
