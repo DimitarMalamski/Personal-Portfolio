@@ -28,7 +28,7 @@ export default function HowItsMadePage() {
       <main id="main" tabIndex={-1} className="px-6 outline-none">
         <article aria-labelledby="method-title">
           <NotebookColumn className="pb-16 pt-28 sm:pb-24">
-            <p className="text-[0.9375rem] text-graphite">
+            <p className="text-small text-graphite">
               Appendix to{" "}
               <Link href="/" className="text-link">
                 the main paper
@@ -36,18 +36,18 @@ export default function HowItsMadePage() {
             </p>
             <h1
               id="method-title"
-              className="mt-6 text-[1.875rem] leading-tight sm:text-[2.875rem]"
+              className="mt-6 text-title leading-tight sm:text-display"
             >
               Appendix A. Method
             </h1>
-            <p className="mt-2 text-[0.9375rem] text-graphite">
+            <p className="mt-2 text-small text-graphite">
               Stage 1, December 2026{" "}
               <span className="hand-note method-stage-note">
                 more agents to come
               </span>
             </p>
 
-            <div className="mt-8 max-w-[38rem] space-y-7">
+            <div className="mt-8 max-w-measure space-y-7">
               <p>
                 This site&apos;s design is changed with five AI agents, each
                 with one job and only the tools it needs. I approve the plan
@@ -63,7 +63,7 @@ export default function HowItsMadePage() {
             <figure className="method-figure mt-12">
               <AgentCanvas cards={cards} />
               <AgentList cards={cards} />
-              <figcaption className="mt-4 max-w-[48rem] text-[0.9375rem]">
+              <figcaption className="mt-4 max-w-[48rem] text-small">
                 <span className="font-bold">Figure A.1.</span> How a design
                 change flows. Blue cards are agents, red ones are my approvals;
                 the dashed red line is the fix loop. Open a card to see what it

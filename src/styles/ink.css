@@ -29,7 +29,7 @@
 
 .margin-note {
   font-family: var(--font-hand), cursive;
-  font-size: 1.45rem;
+  font-size: var(--text-hand-lg);
   line-height: 1.05;
   color: var(--pen);
   transform: rotate(-3deg);

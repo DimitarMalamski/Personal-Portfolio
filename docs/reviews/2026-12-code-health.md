@@ -52,6 +52,15 @@ the address; `AGENTS.md` (written by Next.js for AI agents) is committed.
 Every visual baseline still matches, so nothing changed on screen. Still
 open: 3 and 5 (next), 6 (only if needed).
 
+**Then (branch refactor/type-scale-and-splits):** 3 and 5 are fixed. The
+scale has names (`text-small` …, a hand scale, `max-w-measure`); the four
+off-scale sizes moved onto it, and the agent canvas now follows the rules
+it broke (no monospace, small caps instead of tracked capitals, sizes on
+the scale). `GoldenSpiral` keeps its drawing and its geometry moved to
+`spiral.ts` (tested); `PathGraph` is split into `PathGraphSvg` and
+`PathEventList`; `AgentCanvas` uses `useDragCards`, `useExampleRun` and
+`AgentDetails`. Open: the hero links' 36px words are off the scale (ask).
+
 ## Recommendation
 
 Do 1, 2, 4, 7, 8 and 9 now (small, low risk, one branch). Do 3 and 5 next.

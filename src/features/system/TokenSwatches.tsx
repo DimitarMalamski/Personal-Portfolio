@@ -88,7 +88,7 @@ export default function TokenSwatches() {
   const paper = values["--paper"];
 
   return (
-    <table className="tabular w-full border-collapse text-left text-[0.9375rem]">
+    <table className="tabular w-full border-collapse text-left text-small">
       <caption className="sr-only">
         Colour tokens with their current value and contrast on paper
       </caption>

@@ -42,7 +42,7 @@ export default function ProjectCover({
     >
       <Link
         href={backHref}
-        className="cover-back self-start text-[0.9375rem] text-pen underline decoration-pen/40 underline-offset-4 hover:decoration-pen"
+        className="cover-back self-start text-small text-pen underline decoration-pen/40 underline-offset-4 hover:decoration-pen"
       >
         ← All projects
       </Link>
@@ -59,20 +59,20 @@ export default function ProjectCover({
           />
         </svg>
         <div className="cover-text">
-          <p className="text-[1.1875rem] text-graphite">{label}</p>
+          <p className="text-body text-graphite">{label}</p>
           <Title
             id={titleId}
-            className="mt-1 text-[2.875rem] leading-tight lg:text-[3.75rem]"
+            className="mt-1 text-display leading-tight lg:text-hero"
           >
             {title}
           </Title>
-          <p className="mx-auto mt-3 max-w-[38rem] text-[1.4375rem] italic leading-snug text-graphite">
+          <p className="mx-auto mt-3 max-w-measure text-large italic leading-snug text-graphite">
             {theorem}
           </p>
         </div>
       </div>
 
-      <a href={next} className="cover-cue text-[0.9375rem] text-graphite">
+      <a href={next} className="cover-cue text-small text-graphite">
         scroll to read <span aria-hidden>↓</span>
       </a>
     </header>

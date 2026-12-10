@@ -68,6 +68,21 @@
   --color-margin: var(--margin);
   --color-rule: var(--rule);
   --font-serif: var(--font-stix), "Times New Roman", serif;
+  /* The type scale (§2 Typography): 13 · 15 · 19 · 23 · 30 · 46 · 60 px. */
+  --text-note: 0.8125rem;
+  --text-small: 0.9375rem;
+  --text-body: 1.1875rem;
+  --text-large: 1.4375rem;
+  --text-title: 1.875rem;
+  --text-display: 2.875rem;
+  --text-hero: 3.75rem;
+  /* The hand (Caveat) runs small, so it has its own steps. */
+  --text-hand-sm: 1.125rem;
+  --text-hand: 1.3rem;
+  --text-hand-lg: 1.45rem;
+  --text-hand-xl: 1.6rem;
+  /* The reading measure: about 66 characters of body text. */
+  --container-measure: 38rem;
 }
 
 /* A link in running text: a pencil underline that inks on hover. */

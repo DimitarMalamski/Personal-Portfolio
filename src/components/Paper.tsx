@@ -58,7 +58,7 @@ export function PaperSection({
       <NotebookColumn className="py-16 sm:py-24">
         <h2
           id={`${id}-title`}
-          className="relative mb-8 text-[1.875rem] leading-tight sm:text-[2.875rem]"
+          className="relative mb-8 text-title leading-tight sm:text-display"
         >
           {/* On wide screens the number hangs left of the margin line. */}
           <span className="mr-3 text-graphite md:absolute md:right-full md:mr-14 lg:mr-12">
@@ -66,7 +66,7 @@ export function PaperSection({
           </span>
           {title}
         </h2>
-        <div className={`space-y-7 ${wide ? "" : "max-w-[38rem]"}`}>
+        <div className={`space-y-7 ${wide ? "" : "max-w-measure"}`}>
           {children}
         </div>
       </NotebookColumn>
@@ -96,13 +96,13 @@ function StatementLabel({
   return (
     <>
       <span
-        className={`absolute right-full top-0 hidden w-max max-w-[8.5rem] text-right text-[0.9375rem] lg:block ${offsetClass}`}
+        className={`absolute right-full top-0 hidden w-max max-w-[8.5rem] text-right text-small lg:block ${offsetClass}`}
       >
         <span className="whitespace-nowrap font-bold">
           {kind} {number}
         </span>
         {name && (
-          <span className="block text-[0.9375rem] italic leading-snug text-graphite">
+          <span className="block text-small italic leading-snug text-graphite">
             {name}
           </span>
         )}

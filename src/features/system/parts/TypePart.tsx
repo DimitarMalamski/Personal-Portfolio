@@ -12,7 +12,7 @@ export default function TypePart() {
       <ul className="space-y-3" aria-label="Type scale in pixels">
         {SCALE.map((px) => (
           <li key={px} className="flex items-baseline gap-4">
-            <span className="tabular w-10 shrink-0 text-[0.8125rem] text-graphite">
+            <span className="tabular w-10 shrink-0 text-note text-graphite">
               {px}
             </span>
             <span style={{ fontSize: px, lineHeight: 1.2 }}>
@@ -28,7 +28,7 @@ export default function TypePart() {
         <span className="tabular">lining figures 1234567890</span> in tables and
         charts.
       </p>
-      <p className="hand-note text-[1.45rem] leading-none text-pen">
+      <p className="hand-note text-hand-lg leading-none text-pen">
         the owner&apos;s hand, for notes only
       </p>
     </Part>

@@ -72,8 +72,14 @@ white.
 
 - No sans-serif and no monospace faces.
 - **Scale** (Bringhurst's classical scale, px): 13 · 15 · **19 (body)** · 23 ·
-  30 · 46 · 60. Use only these sizes. The one exception is the hero's name
-  (`BigName`, §5.6), sized to fill its column.
+  30 · 46 · 60. Use only these sizes, by name: `text-note`, `text-small`,
+  `text-body`, `text-large`, `text-title`, `text-display`, `text-hero` (in
+  CSS, `var(--text-…)`). Never a raw size. The one exception is the hero's
+  name (`BigName`, §5.6), sized to fill its column. Text inside an SVG or a
+  scaled figure is in the figure's own units.
+- The hand (Caveat) runs small, so it has its own steps: `text-hand-sm`
+  (18), `text-hand` (21), `text-hand-lg` (23), `text-hand-xl` (26).
+- The reading measure is `max-w-measure` (38rem, about 66 characters).
 - Body: 19px, line-height 1.6, at most **66 characters** per line.
 - Labels use small caps (`.smallcaps`), never tracked-out ALL CAPS.
 - Numbers: old-style figures in text; `.tabular` (lining, tabular) in charts

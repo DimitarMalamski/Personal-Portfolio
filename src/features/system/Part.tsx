@@ -14,14 +14,14 @@ export default function Part({
     <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-16">
       <h2
         id={`${id}-title`}
-        className="relative mb-6 mt-16 text-[1.4375rem] leading-tight sm:text-[1.875rem]"
+        className="relative mb-6 mt-16 text-large leading-tight sm:text-title"
       >
         <span className="mr-3 text-graphite md:absolute md:right-full md:mr-14 lg:mr-12">
           {number}
         </span>
         {title}
       </h2>
-      <div className="max-w-[38rem] space-y-6">{children}</div>
+      <div className="max-w-measure space-y-6">{children}</div>
     </section>
   );
 }

@@ -80,7 +80,7 @@ export default function Hero() {
         {/* The first screen: only the name and the tagline, centred. */}
         <div className="hero-cover flex min-h-[calc(100svh-9rem)] flex-col justify-center md:min-h-[calc(100svh-10rem)]">
           <BigName name={profile.name} />
-          <p className="mt-5 text-[1.4375rem] italic leading-snug text-balance text-graphite md:mt-6 md:text-[1.875rem]">
+          <p className="mt-5 text-large italic leading-snug text-balance text-graphite md:mt-6 md:text-title">
             {profile.tagline}
           </p>
         </div>

@@ -242,63 +242,79 @@ export function wire(e: FlowEdge, pos: Positions) {
   };
 }
 
+export type LogLine = [who: string, what: string];
+
 /** An example run, step by step: wires to travel, cards at work, log lines. */
 export type RunStep =
   | { travel: string[] }
-  | { work: string[]; log: string[]; gate?: boolean; again?: boolean };
+  | {
+      work: string[];
+      /** Who, then what happened. */
+      log: LogLine[];
+      gate?: boolean;
+      again?: boolean;
+    };
 
 export const RUN: RunStep[] = [
   {
     work: ["request"],
-    log: ["> /design-change make the hero a big name and a graph of my path"],
+    log: [
+      [
+        "request",
+        "/design-change make the hero a big name and a graph of my path",
+      ],
+    ],
   },
   { travel: ["request-scout"] },
   {
     work: ["scout"],
-    log: ["scout      references saved in docs/inspiration/"],
+    log: [["scout", "references saved in docs/inspiration/"]],
   },
   { travel: ["scout-director"] },
-  { work: ["director"], log: ["director   spec written in docs/specs/"] },
+  { work: ["director"], log: [["director", "spec written in docs/specs/"]] },
   { travel: ["director-gate1"] },
   {
     work: ["gate1"],
-    log: ["gate 1     I read the spec and approve it"],
+    log: [["gate 1", "I read the spec and approve it"]],
     gate: true,
   },
   { travel: ["gate1-builder"] },
   {
     work: ["builder"],
-    log: ["builder    built on its own branch, small commits"],
+    log: [["builder", "built on its own branch, small commits"]],
   },
   { travel: ["builder-critic", "builder-facts"] },
   {
     work: ["critic", "facts"],
     log: [
-      "critic     round 1: a label overlaps on phones",
-      "facts      round 1: every sentence matches the facts",
+      ["critic", "round 1: a label overlaps on phones"],
+      ["facts", "round 1: every sentence matches the facts"],
     ],
   },
   { travel: ["loop"] },
   {
     work: ["builder"],
-    log: ["builder    fixes the label (round 2)"],
+    log: [["builder", "fixes the label (round 2)"]],
     again: true,
   },
   { travel: ["builder-critic", "builder-facts"] },
   {
     work: ["critic", "facts"],
-    log: ["critic     round 2: looks right", "facts      round 2: still fine"],
+    log: [
+      ["critic", "round 2: looks right"],
+      ["facts", "round 2: still fine"],
+    ],
     again: true,
   },
   { travel: ["critic-gate2", "facts-gate2"] },
   {
     work: ["gate2"],
-    log: ["gate 2     I look at the screenshots and both reviews, then merge"],
+    log: [["gate 2", "I look at the screenshots and both reviews, then merge"]],
     gate: true,
   },
 ];
 
-export const RUN_END = "done. Going live is a separate decision.";
+export const RUN_END: LogLine = ["done", "Going live is a separate decision."];
 
 /** "opus" → "Opus"; an agent that inherits uses the session's model. */
 export function modelName(model: string, long = false) {

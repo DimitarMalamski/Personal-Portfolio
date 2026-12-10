@@ -12,7 +12,7 @@
 
 .polaroid figcaption {
   font-family: var(--font-hand), cursive;
-  font-size: 1.35rem;
+  font-size: var(--text-hand);
   line-height: 1;
   color: var(--pen-light);
   text-align: center;
@@ -42,7 +42,7 @@
 
 .sticky-note .sticky-title {
   font-family: var(--font-hand), cursive;
-  font-size: 1.6rem;
+  font-size: var(--text-hand-xl);
   line-height: 1;
   color: var(--pen-light);
   margin-bottom: 0.4rem;

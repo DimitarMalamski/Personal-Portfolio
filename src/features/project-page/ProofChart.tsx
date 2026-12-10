@@ -55,7 +55,7 @@ export default function ProofChart({
   return (
     <figure className="my-8">
       {/* Legend */}
-      <ul className="flex flex-wrap gap-x-6 gap-y-1 text-[0.9375rem] text-ink">
+      <ul className="flex flex-wrap gap-x-6 gap-y-1 text-small text-ink">
         {chart.series.map((s, i) => (
           <li key={s.name} className="flex items-center gap-2">
             <svg width="28" height="10" aria-hidden>
@@ -233,12 +233,12 @@ export default function ProofChart({
         </svg>
       </div>
 
-      <figcaption className="mt-3 text-[0.9375rem]">
+      <figcaption className="mt-3 text-small">
         <span className="font-bold">Figure {number}.</span> {chart.title}.{" "}
         <span className="text-graphite">{chart.caption}</span> {chart.takeaway}
       </figcaption>
 
-      <details className="mt-2 text-[0.9375rem]">
+      <details className="mt-2 text-small">
         <summary className="cursor-pointer text-graphite hover:text-ink">
           Show the numbers
         </summary>

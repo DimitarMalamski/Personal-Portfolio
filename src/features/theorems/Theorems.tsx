@@ -14,7 +14,7 @@ export default function Theorems() {
 
   return (
     <PaperSection id="projects" number={2} title="Theorems" wide bleed>
-      <p className="relative max-w-[38rem]">
+      <p className="relative max-w-measure">
         Each project is a theorem: a one-line lesson, with its full proof on its
         own page. Smaller results are lemmas.
         <MarginNote arrow="down-left" className="top-2">

@@ -72,7 +72,7 @@ export default function Definition() {
           </div>
 
           <section aria-labelledby="tools-title" className="tools-box">
-            <h3 id="tools-title" className="mb-3 text-[0.9375rem]">
+            <h3 id="tools-title" className="mb-3 text-small">
               <span className="font-bold">Notation 1.4</span>{" "}
               <i className="text-graphite">tools</i>
             </h3>

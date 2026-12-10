@@ -56,7 +56,7 @@ export function listInWords(items: string[]) {
 function CitationList({ lead, items }: { lead: string; items: Citation[] }) {
   if (!items.length) return null;
   return (
-    <p className="mt-1 text-[0.9375rem] text-graphite">
+    <p className="mt-1 text-small text-graphite">
       {lead}{" "}
       {items.map((item, i) => (
         <Fragment key={item.label}>
@@ -132,7 +132,7 @@ const linkText = { github: "Source code", live: "Live demo" };
 export function ProjectLinks({ project: p }: { project: NumberedProject }) {
   const note = p.links.find((l) => l.note)?.note;
   return (
-    <div className="space-y-1 text-[0.9375rem] text-graphite">
+    <div className="space-y-1 text-small text-graphite">
       {p.slug === "keenfinity" && (
         <p>An internal tool, so there is no public code.</p>
       )}

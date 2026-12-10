@@ -64,7 +64,7 @@ export default function FrontMatter({
           key={f.label}
           className={f.marker ? "relative min-w-0 pl-10" : "min-w-0"}
         >
-          <dt className="smallcaps text-[0.9375rem] text-graphite">
+          <dt className="smallcaps text-small text-graphite">
             {f.marker && <Marker kind={f.marker} />}
             {f.label}
           </dt>
@@ -81,9 +81,7 @@ export default function FrontMatter({
                       {link.text}
                     </a>
                     {link.note && (
-                      <i className="text-[0.875rem] text-graphite">
-                        {link.note}
-                      </i>
+                      <i className="text-note text-graphite">{link.note}</i>
                     )}
                   </li>
                 ))}

@@ -14,7 +14,7 @@ function Caption({
   children: React.ReactNode;
 }) {
   return (
-    <figcaption className="mt-3 max-w-[38rem] text-[0.9375rem]">
+    <figcaption className="mt-3 max-w-measure text-small">
       <span className="font-bold">Figure {number}.</span> {children}
     </figcaption>
   );
@@ -103,10 +103,10 @@ function DropoutNumbers({ number }: { number: number }) {
         {figures.map((f) => (
           <div key={f.value} className="border-t border-rule pt-3">
             <dt className="sr-only">{f.label}</dt>
-            <dd className="tabular text-[2.875rem] leading-none text-pen sm:text-[3.75rem]">
+            <dd className="tabular text-display leading-none text-pen sm:text-hero">
               {f.value}
             </dd>
-            <dd aria-hidden className="mt-2 text-[0.9375rem] text-graphite">
+            <dd aria-hidden className="mt-2 text-small text-graphite">
               {f.label}
             </dd>
           </div>

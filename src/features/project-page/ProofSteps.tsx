@@ -45,7 +45,7 @@ export default function ProofSteps({
       {/* "Proof." hangs in the margin on wide screens, like a label. */}
       <h2
         id={`${id}-label`}
-        className="mb-4 text-[1.1875rem] italic lg:absolute lg:right-full lg:top-0.5 lg:mb-0 lg:mr-12 lg:w-[6.5rem] lg:text-right lg:text-[0.9375rem]"
+        className="mb-4 text-body italic lg:absolute lg:right-full lg:top-0.5 lg:mb-0 lg:mr-12 lg:w-[6.5rem] lg:text-right lg:text-small"
       >
         Proof.
       </h2>
@@ -98,7 +98,7 @@ export default function ProofSteps({
         })}
       </ol>
 
-      <div className="steps-end mt-6 max-w-[calc(var(--step-indent)+40rem)] text-[0.9375rem]">
+      <div className="steps-end mt-6 max-w-[calc(var(--step-indent)+40rem)] text-small">
         {tech.length > 0 && (
           <p className="text-graphite">Built with {listInWords(tech)}.</p>
         )}

@@ -49,7 +49,7 @@
   padding: 0 0.4rem;
   background: var(--paper);
   color: var(--pen);
-  font-size: 1.4375rem;
+  font-size: var(--text-large);
   line-height: 1.3;
   pointer-events: none;
   transition: opacity 250ms ease-out;
@@ -134,7 +134,7 @@
 
 .ink-shot-close {
   color: var(--pen);
-  font-size: 0.9375rem;
+  font-size: var(--text-small);
   text-decoration: underline;
   text-underline-offset: 4px;
   cursor: pointer;
