@@ -1,89 +1,30 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * The site's styles, in cascade order (later files win ties). Shared styles
+ * live in src/styles/; each part of the site keeps its own file next to its
+ * components in src/features/<part>/. See docs/DESIGN_SYSTEM.md.
+ */
+@import "../styles/base.css";
+@import "../styles/ink.css";
+@import "../styles/paper-objects.css";
+@import "../styles/layout.css";
+@import "../features/theorems/plates.css";
+@import "../styles/wide-figures.css";
+@import "../features/theorems/scroll-frame.css";
+@import "../styles/cite-preview.css";
+@import "../styles/graph-paper.css";
+@import "../styles/print.css";
+@import "../features/project-page/build-diagram.css";
+@import "../features/project-page/ink-shot.css";
+@import "../features/project-page/cover.css";
+@import "../features/project-page/proof-steps.css";
+@import "../features/open-problems/golden-spiral.css";
+@import "../features/references/references.css";
+@import "../features/hero/hero.css";
+@import "../features/hero/path-graph.css";
+@import "../features/hero/hero-links.css";
+@import "../features/method/agent-canvas.css";
 
-  --olive: #606c38;
-  --forest: #283618;
-  --cream: #fefae0;
-  --amber: #dda15e;
-  --burnt: #bc6c25;
-
-  --bg-hero: #fefae0;
-  --bg-projects: #fbf6e8;
-  --bg-journey: #f3f7f1;
-  --bg-about: #f8f5ec;
-  --bg-contact: #283618;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    /* --background: #0a0a0a; */
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--cream);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-/* html {
-  scroll-behavior: smooth;
-} */
-
-.mapboxgl-ctrl-group {
-  border-radius: 0.75rem;
-  overflow: hidden;
-}
-
-.mapboxgl-ctrl button {
-  background-color: var(--cream);
-}
-
-.mapboxgl-ctrl button:hover {
-  background-color: var(--forest);
-  color: var(--cream);
-}
-
-@keyframes scrollHint {
-  0% {
-    transform: translateY(0);
-    opacity: 0.4;
-  }
-  50% {
-    transform: translateY(6px);
-    opacity: 0.8;
-  }
-  100% {
-    transform: translateY(0);
-    opacity: 0.4;
-  }
-}
-
-.scroll-cue {
-  font-size: 1.25rem;
-  color: var(--forest);
-  opacity: 0.5;
-  animation: scrollHint 2.5s ease-in-out infinite;
-  user-select: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .scroll-cue {
-    animation: none;
-  }
-}
-
-.serif {
-  font-family: "Times New Roman", Times, serif;
-}
+/* Scan all of src explicitly; automatic detection skipped new folders. */
+@source "../";

@@ -1,0 +1,159 @@
+/*
+ * Notebook ink: highlighter marks on key results and handwritten margin
+ * notes. InkReveal adds .ink-wait to marks below the screen and removes it
+ * when they scroll in, which plays the swipe / draw-on once.
+ */
+.ink-mark {
+  /* Drop the browser's default solid yellow <mark>; only the stroke shows. */
+  background-color: transparent;
+  color: inherit;
+  background-image: linear-gradient(
+    100deg,
+    transparent 0.2em,
+    var(--marker) 0.2em,
+    var(--marker) calc(100% - 0.2em),
+    transparent calc(100% - 0.2em)
+  );
+  background-size: 100% 0.62em;
+  background-position: 0 88%;
+  background-repeat: no-repeat;
+  padding: 0 0.15em;
+  margin: 0 -0.15em;
+  border-radius: 0.2em;
+  transition: background-size 900ms cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+.ink-mark.ink-wait {
+  background-size: 0% 0.62em;
+}
+
+.margin-note {
+  font-family: var(--font-hand), cursive;
+  font-size: var(--text-hand-lg);
+  line-height: 1.05;
+  color: var(--pen);
+  transform: rotate(-3deg);
+  /* Above wide figures, whose paper background would hide an arrow tip. */
+  z-index: 10;
+}
+
+/* Anything drawn in pen (note arrows, margin doodles) draws itself on. */
+.ink-draw path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 900ms ease 150ms;
+}
+
+.ink-draw.ink-wait path {
+  stroke-dashoffset: 1;
+}
+
+.ink-draw .note-text,
+.ink-draw text {
+  transition: opacity 400ms ease 300ms;
+}
+
+.ink-draw.ink-wait .note-text,
+.ink-draw.ink-wait text {
+  opacity: 0;
+}
+
+/* Short handwritten replies, like "copied!". */
+.hand-note {
+  font-family: var(--font-hand), cursive;
+}
+
+/* ((circled)): a red pen loop around a short phrase. */
+.ink-circle {
+  position: relative;
+  white-space: nowrap;
+  /* Room so the loop doesn't touch the neighbouring words. */
+  margin: 0 0.2em;
+}
+
+.ink-circle svg {
+  position: absolute;
+  left: -0.3em;
+  top: -0.28em;
+  width: calc(100% + 0.6em);
+  height: calc(100% + 0.56em);
+  overflow: visible;
+  pointer-events: none;
+  transform: rotate(-1.5deg);
+}
+
+.ink-circle ellipse {
+  fill: none;
+  stroke: var(--margin);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 800ms ease;
+}
+
+/* Only a short arc of the second loop shows: the pen overshooting. */
+.ink-circle .overshoot {
+  stroke-dasharray: 0.22 0.78;
+  stroke-dashoffset: 0.62;
+  transition: opacity 200ms ease 750ms;
+}
+
+.ink-circle.ink-wait ellipse {
+  stroke-dashoffset: 1;
+}
+
+.ink-circle.ink-wait .overshoot {
+  stroke-dashoffset: 0.62;
+  opacity: 0;
+}
+
+/* ~~struck~~: something replaced, crossed out in red pen. */
+.ink-strike {
+  position: relative;
+  text-decoration: none;
+  color: var(--graphite);
+}
+
+.ink-strike::after {
+  content: "";
+  position: absolute;
+  left: -0.12em;
+  right: -0.12em;
+  top: 55%;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--margin);
+  transform: rotate(-4deg) scaleX(1);
+  transform-origin: left center;
+  transition: transform 500ms ease 150ms;
+}
+
+.ink-strike.ink-wait::after {
+  transform: rotate(-4deg) scaleX(0);
+}
+
+/* __underlined__: a wavy pen line under the words. */
+.ink-underline {
+  position: relative;
+  white-space: nowrap;
+}
+
+.ink-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.32em;
+  height: 0.42em;
+  background: var(--pen);
+  --wave: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='8'><path d='M0 4 Q 5 0.5 10 4 T 20 4' fill='none' stroke='black' stroke-width='1.6'/></svg>");
+  -webkit-mask: var(--wave) repeat-x left center / 20px 100%;
+  mask: var(--wave) repeat-x left center / 20px 100%;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 700ms ease 100ms;
+}
+
+.ink-underline.ink-wait::after {
+  clip-path: inset(0 100% 0 0);
+}

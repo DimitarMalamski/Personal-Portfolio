@@ -1,0 +1,136 @@
+/*
+ * Design tokens (see docs/DESIGN_SYSTEM.md §2). Light is a school math notebook,
+ * dark is a classroom blackboard. Every text colour passes WCAG AA (>= 4.5:1)
+ * on --paper; the chart pair passes the dataviz palette validator per mode.
+ */
+:root {
+  --paper: #fbfbf8;
+  --ink: #1a2238;
+  --graphite: #5d6472;
+  --pen: #2a4bb0;
+  --margin: #c73a3a;
+  --rule: rgb(26 34 56 / 0.14);
+  --grid: rgb(42 75 176 / 0.1);
+  --chart-1: #c73a3a;
+  --chart-2: #2a4bb0;
+  --marker: rgb(250 204 21 / 0.5);
+  /* Paper objects keep these in both themes, like real paper. */
+  --paper-light: #fbfbf8;
+  --pen-light: #2a4bb0;
+  /* Screenshots inked in --pen on --paper (.plate-shot). */
+  --shot-filter: grayscale(1) contrast(1.2);
+  --shot-blend: screen;
+  --shot-veil: multiply;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #1f2725;
+    --ink: #ecefe9;
+    --graphite: #a9b3ad;
+    --pen: #8fb4ff;
+    --margin: #ff8a80;
+    --rule: rgb(236 239 233 / 0.16);
+    --grid: rgb(236 239 233 / 0.06);
+    --chart-1: #e0645c;
+    --chart-2: #5f8ae6;
+    --marker: rgb(250 204 21 / 0.28);
+    --shot-filter: grayscale(1) invert(1) contrast(1.2);
+    --shot-blend: multiply;
+    --shot-veil: screen;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --paper: #1f2725;
+  --ink: #ecefe9;
+  --graphite: #a9b3ad;
+  --pen: #8fb4ff;
+  --margin: #ff8a80;
+  --rule: rgb(236 239 233 / 0.16);
+  --grid: rgb(236 239 233 / 0.06);
+  --chart-1: #e0645c;
+  --chart-2: #5f8ae6;
+  --marker: rgb(250 204 21 / 0.28);
+  --shot-filter: grayscale(1) invert(1) contrast(1.2);
+  --shot-blend: multiply;
+  --shot-veil: screen;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-graphite: var(--graphite);
+  --color-pen: var(--pen);
+  --color-margin: var(--margin);
+  --color-rule: var(--rule);
+  --font-serif: var(--font-stix), "Times New Roman", serif;
+  /* The type scale (§2 Typography): 13 · 15 · 19 · 23 · 30 · 46 · 60 px. */
+  --text-note: 0.8125rem;
+  --text-small: 0.9375rem;
+  --text-body: 1.1875rem;
+  --text-large: 1.4375rem;
+  --text-title: 1.875rem;
+  --text-display: 2.875rem;
+  --text-hero: 3.75rem;
+  /* The hand (Caveat) runs small, so it has its own steps. */
+  --text-hand-sm: 1.125rem;
+  --text-hand: 1.3rem;
+  --text-hand-lg: 1.45rem;
+  --text-hand-xl: 1.6rem;
+  /* The reading measure: about 66 characters of body text. */
+  --container-measure: 38rem;
+}
+
+/* A link in running text: a pencil underline that inks on hover. */
+@utility text-link {
+  text-decoration-line: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 4px;
+
+  &:hover {
+    color: var(--ink);
+    text-decoration-color: var(--ink);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-stix), "Times New Roman", serif;
+  font-size: 1.1875rem; /* 19px body, the scale's base step */
+  line-height: 1.6;
+  font-variant-numeric: oldstyle-nums proportional-nums;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--pen) 22%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--margin);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Labels in small caps, as LaTeX's \textsc, instead of tracked ALL CAPS. */
+.smallcaps {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.04em;
+}

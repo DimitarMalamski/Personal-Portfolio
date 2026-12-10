@@ -1,64 +1,56 @@
-# Personal Portfolio
+# Personal Portfolio: "Drawn by math"
 
-My personal developer portfolio showcasing selected full-stack projects, engineering philosophy, and professional experience.
+My portfolio, written like a math paper in a school notebook: the projects
+are theorems with proofs, the plans are open problems, and every figure is
+drawn by math (rose curves, a golden spiral, my path as a graph).
 
-🌐 Live: [Here](https://dimitarmalamski.com/)
+Live: [dimitarmalamski.com](https://dimitarmalamski.com/)
 
----
+## Stack
 
-## 🎯 Purpose
+- Next.js 16 (App Router) and React 19, with the React Compiler
+- TypeScript, Tailwind CSS 4
+- Playwright (with axe for accessibility), Vitest, Lighthouse CI, Knip and
+  Prettier for checks
+- GitHub Actions for CI, Vercel for hosting
 
-This portfolio serves as a curated showcase of my strongest engineering projects, focusing on full-stack development, clean architecture, and DevOps practices.
+## Running locally
 
-Rather than listing all academic work, the goal is to highlight production-oriented systems and real-world problem solving.
-
----
-
-## 🛠 Tech Stack
-
-- Next.js / React
-- TypeScript
-- Tailwind CSS
-- Framer Motion
-- Deployed on Vercel
-
----
-
-## ✨ Features
-
-- Responsive, performance-optimized design
-- Accessible keyboard navigation
-- Animated project carousel
-- Light theme with custom design system
-- Clean, minimal aesthetic
-
----
-
-## 🧠 Engineering Focus
-
-The portfolio emphasizes:
-
-- Performance optimization
-- Accessibility (ARIA, keyboard support)
-- Maintainable component architecture
-- Clean code structure
-
----
-
-## 🚀 Running Locally
+Node 22 (see `.nvmrc`).
 
 ```bash
 npm install
-npm run dev
+npm run dev          # http://localhost:3000
+npm run check        # lint, types, unit tests, build and browser checks
+npm run lighthouse   # speed and quality budget (after a build)
+npm run shots -- /   # screenshots for review, saved to .shots/
 ```
 
-Open http://localhost:3000
+## How the code is organised
 
----
+```
+src/
+  app/          routes: pages, metadata, OG image, sitemap
+  features/     one folder per part of the site, with its components and CSS
+                (hero, definition, theorems, open-problems, references,
+                project-page, system)
+  components/   shared building blocks
+  styles/       shared CSS; app/globals.css imports every CSS file in order
+  data/         the content: profile, projects, path, builds
+  lib/          pure logic with no UI
+  config/       the site address, the repo and the palette for images, in one place
+  hooks/        shared React hooks
+tests/          browser checks and visual baselines
+docs/           design system, facts, specs, decisions
+```
 
-## 👤 Author
+How the code fits together is in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+The rules for changing the site are in [`docs/`](docs/README.md): the design
+system (also shown live at `/system`), the facts, the writing style, the
+checks and the workflow.
 
-Dimitar Svetoslavov Malamski  
-Software Engineering Student, Eindhoven, Netherlands  
-GitHub: [Here](https://github.com/DimitarMalamski)  
-LinkedIn: [Here](https://www.linkedin.com/in/dimitar-malamski-a00253238/)
+## Author
+
+Dimitar Svetoslavov Malamski, Software Engineering student in Eindhoven, the
+Netherlands. [GitHub](https://github.com/DimitarMalamski) ·
+[LinkedIn](https://www.linkedin.com/in/dimitar-malamski-a00253238/)
