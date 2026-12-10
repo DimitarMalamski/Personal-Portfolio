@@ -64,7 +64,7 @@ function CitationList({ lead, items }: { lead: string; items: Citation[] }) {
           <CitePreview
             href={item.href}
             cited={item.cited}
-            className="cite underline decoration-rule underline-offset-4 hover:text-ink hover:decoration-ink"
+            className="cite text-link"
           >
             {item.label}
           </CitePreview>{" "}

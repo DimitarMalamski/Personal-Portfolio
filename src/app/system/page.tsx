@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import { NotebookColumn } from "@/components/Paper";
-import { link } from "@/features/system/Part";
 import ColourPart from "@/features/system/parts/ColourPart";
 import TypePart from "@/features/system/parts/TypePart";
 import StatementsPart from "@/features/system/parts/StatementsPart";
@@ -12,6 +11,7 @@ import FiguresPart from "@/features/system/parts/FiguresPart";
 import PaperObjectsPart from "@/features/system/parts/PaperObjectsPart";
 import ReferencesPart from "@/features/system/parts/ReferencesPart";
 import MotionAndAccessPart from "@/features/system/parts/MotionAndAccessPart";
+import { repoFile } from "@/config/site";
 
 /*
  * The living style guide: every token and building block of the design
@@ -38,7 +38,7 @@ export default function SystemPage() {
           <NotebookColumn className="pb-16 pt-28 sm:pb-24">
             <p className="text-[0.9375rem] text-graphite">
               Appendix to{" "}
-              <Link href="/" className={link}>
+              <Link href="/" className="text-link">
                 the main paper
               </Link>
             </p>
@@ -51,14 +51,11 @@ export default function SystemPage() {
             <p className="mt-6 max-w-[38rem]">
               The design system behind this site, shown with the real
               components. The written rules live in{" "}
-              <a
-                href="https://github.com/DimitarMalamski/Personal-Portfolio/blob/main/docs/DESIGN_SYSTEM.md"
-                className={link}
-              >
+              <a href={repoFile("docs/DESIGN_SYSTEM.md")} className="text-link">
                 the design system document
               </a>
               ; how the site is made, by AI agents, is in{" "}
-              <Link href="/how-its-made" className={link}>
+              <Link href="/how-its-made" className="text-link">
                 Appendix A
               </Link>
               .

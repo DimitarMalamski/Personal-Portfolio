@@ -5,12 +5,8 @@ import GoldenSpiral, {
 import MarginDoodle from "@/components/MarginDoodle";
 import MarginNote from "@/components/MarginNote";
 import { PaperSection, Statement } from "@/components/Paper";
-import {
-  decimalYear,
-  fontysTerms,
-  numberedOpenProblems,
-  termState,
-} from "@/data/profile";
+import { fontysTerms, numberedOpenProblems } from "@/data/profile";
+import { decimalYear, termState } from "@/lib/dates";
 import { projects } from "@/data/projects";
 
 /*

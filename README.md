@@ -38,6 +38,7 @@ src/
   styles/       shared CSS; app/globals.css imports every CSS file in order
   data/         the content: profile, projects, path, builds
   lib/          pure logic with no UI
+  config/       the site address, the repo and the palette for images, in one place
   hooks/        shared React hooks
 tests/          browser checks and visual baselines
 docs/           design system, facts, specs, decisions

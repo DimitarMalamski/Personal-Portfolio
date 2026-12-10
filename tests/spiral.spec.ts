@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
-import { decimalYear, fontysTerms, termState } from "../src/data/profile";
+import { fontysTerms } from "../src/data/profile";
+import { decimalYear, termState } from "../src/lib/dates";
 
 /*
  * §3's golden spiral (spec 0006): eight squares, the current semester

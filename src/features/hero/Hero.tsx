@@ -2,7 +2,8 @@ import BigName from "@/features/hero/BigName";
 import FrontMatter from "@/features/hero/FrontMatter";
 import PathGraph from "@/features/hero/PathGraph";
 import { pathEvents, pathYears } from "@/data/path";
-import { decimalYear, frontMatter, profile, references } from "@/data/profile";
+import { frontMatter, profile, references } from "@/data/profile";
+import { decimalYear } from "@/lib/dates";
 
 /*
  * The first screen (spec 0008): the name, set huge across the column on a

@@ -3,6 +3,8 @@ import Navbar from "@/components/Navbar";
 import { Caveat, STIX_Two_Text } from "next/font/google";
 import InkReveal from "@/components/InkReveal";
 import "./globals.css";
+import { SITE_URL } from "@/config/site";
+import { dark, light } from "@/config/palette";
 
 // The main typeface: a serif with a LaTeX feel (see docs/DESIGN_SYSTEM.md §2).
 const stix = STIX_Two_Text({
@@ -33,7 +35,7 @@ export const metadata: Metadata = {
   openGraph: {
     title,
     description,
-    url: "https://dimitarmalamski.com",
+    url: SITE_URL,
     siteName: "Dimitar Malamski",
     locale: "en_US",
     type: "website",
@@ -43,13 +45,13 @@ export const metadata: Metadata = {
     title,
     description,
   },
-  metadataBase: new URL("https://dimitarmalamski.com"),
+  metadataBase: new URL(SITE_URL),
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fbfbf8" },
-    { media: "(prefers-color-scheme: dark)", color: "#1f2725" },
+    { media: "(prefers-color-scheme: light)", color: light.paper },
+    { media: "(prefers-color-scheme: dark)", color: dark.paper },
   ],
 };
 

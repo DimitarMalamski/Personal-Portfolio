@@ -14,6 +14,9 @@
   --chart-1: #c73a3a;
   --chart-2: #2a4bb0;
   --marker: rgb(250 204 21 / 0.5);
+  /* Paper objects keep these in both themes, like real paper. */
+  --paper-light: #fbfbf8;
+  --pen-light: #2a4bb0;
   /* Screenshots inked in --pen on --paper (.plate-shot). */
   --shot-filter: grayscale(1) contrast(1.2);
   --shot-blend: screen;
@@ -65,6 +68,18 @@
   --color-margin: var(--margin);
   --color-rule: var(--rule);
   --font-serif: var(--font-stix), "Times New Roman", serif;
+}
+
+/* A link in running text: a pencil underline that inks on hover. */
+@utility text-link {
+  text-decoration-line: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 4px;
+
+  &:hover {
+    color: var(--ink);
+    text-decoration-color: var(--ink);
+  }
 }
 
 html {

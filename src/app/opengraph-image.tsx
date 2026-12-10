@@ -1,6 +1,8 @@
 import { ImageResponse } from "next/og";
 import { profile } from "@/data/profile";
 import { heroPathD } from "@/lib/heroPath";
+import { SITE_HOST } from "@/config/site";
+import { light } from "@/config/palette";
 
 /*
  * The picture shown when the site is shared (LinkedIn, WhatsApp, Slack…):
@@ -13,11 +15,13 @@ export const alt = `${profile.name}: ${profile.tagline}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const INK = "#1a2238";
-const GRAPHITE = "#5d6472";
-const PEN = "#2a4bb0";
-const PAPER = "#fbfbf8";
-const MARGIN = "#c73a3a";
+const {
+  ink: INK,
+  graphite: GRAPHITE,
+  pen: PEN,
+  paper: PAPER,
+  margin: MARGIN,
+} = light;
 
 type Font = {
   name: string;
@@ -66,7 +70,7 @@ export default async function OpenGraphImage() {
       stroke-linecap="round" stroke-linejoin="round"/>
   </svg>`;
 
-  const text = `${profile.name}${profile.tagline}${profile.role}dimitarmalamski.com`;
+  const text = `${profile.name}${profile.tagline}${profile.role}${SITE_HOST}`;
   const fonts = await loadFonts(text);
 
   return new ImageResponse(
@@ -117,7 +121,7 @@ export default async function OpenGraphImage() {
           {profile.role}
         </div>
         <div style={{ marginTop: 56, fontSize: 26, color: PEN }}>
-          dimitarmalamski.com
+          {SITE_HOST}
         </div>
       </div>
     </div>,
