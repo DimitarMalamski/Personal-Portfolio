@@ -1,0 +1,98 @@
+{
+  "trial": "T01-2",
+  "session": "61890646-5ea0-4d7a-bffa-7218d531b2c2",
+  "started": "2026-12-10T15:06:40.299Z",
+  "ended": "2026-12-14T11:09:07.377Z",
+  "seconds": {
+    "wall": 331347.1,
+    "waitingForDimitar": 328885.3,
+    "pausedByUsageLimit": 0,
+    "working": 2461.8
+  },
+  "pricesFrom": "2026-12-10",
+  "total": {
+    "calls": 187,
+    "tokens": {
+      "input": 396,
+      "output": 143392,
+      "thinking": 51387,
+      "cacheWrite5m": 664341,
+      "cacheWrite1h": 127247,
+      "cacheRead": 17875693
+    },
+    "cost": 10.6646,
+    "models": ["claude-opus-5-5", "claude-sonnet-5-5"]
+  },
+  "agents": {
+    "orchestrator": {
+      "runs": 1,
+      "calls": 27,
+      "tokens": {
+        "input": 68,
+        "output": 17567,
+        "thinking": 1861,
+        "cacheWrite5m": 0,
+        "cacheWrite1h": 127247,
+        "cacheRead": 2986547
+      },
+      "cost": 1.9669,
+      "models": ["claude-opus-5-5"]
+    },
+    "builder": {
+      "runs": 1,
+      "calls": 78,
+      "tokens": {
+        "input": 162,
+        "output": 57499,
+        "thinking": 22834,
+        "cacheWrite5m": 343287,
+        "cacheWrite1h": 0,
+        "cacheRead": 10090624
+      },
+      "cost": 4.8852,
+      "models": ["claude-opus-5-5"]
+    },
+    "fact-checker": {
+      "runs": 1,
+      "calls": 4,
+      "tokens": {
+        "input": 8,
+        "output": 2953,
+        "thinking": 952,
+        "cacheWrite5m": 33829,
+        "cacheWrite1h": 0,
+        "cacheRead": 55368
+      },
+      "cost": 0.1197,
+      "models": ["claude-sonnet-5-5"]
+    },
+    "design-director": {
+      "runs": 1,
+      "calls": 16,
+      "tokens": {
+        "input": 32,
+        "output": 25041,
+        "thinking": 12914,
+        "cacheWrite5m": 85709,
+        "cacheWrite1h": 0,
+        "cacheRead": 796878
+      },
+      "cost": 1.0889,
+      "models": ["claude-opus-5-5"]
+    },
+    "visual-critic": {
+      "runs": 1,
+      "calls": 62,
+      "tokens": {
+        "input": 126,
+        "output": 40332,
+        "thinking": 12826,
+        "cacheWrite5m": 201516,
+        "cacheWrite1h": 0,
+        "cacheRead": 3946276
+      },
+      "cost": 2.604,
+      "models": ["claude-opus-5-5"]
+    }
+  }
+}

@@ -1,0 +1,904 @@
+diff --git a/docs/ARCHITECTURE.md b/docs/ARCHITECTURE.md
+index 06cf8b1..2bcedcf 100644
+--- a/docs/ARCHITECTURE.md
++++ b/docs/ARCHITECTURE.md
+@@ -88,7 +88,7 @@ Components run **on the server at build time** unless they start with
+ |---|---|
+ | Scroll position | `PathGraphPin`, `ScrollFrame`, `PlateStrip`, `useScrollProgress`, `useActiveSection` |
+ | Pointer and keyboard | `AgentCanvas`, `BuildDiagram`, `GoldenSpiral`, `ProofChart`, `ProofStepsControl`, `CitePreview`, `Navbar` |
+-| Browser features | `CopyButton` (clipboard), `PaperPlane` (opens the email app), `ThemeToggle` + `useTheme` (saved choice), `InkReveal` (seeing what is on screen), `InkShot` (image loading), `NameFit` (measuring text), `TokenSwatches` (reading live CSS) |
++| Browser features | `CopyButton` and `SectionLink` (clipboard, through `useCopy`), `PaperPlane` (opens the email app), `ThemeToggle` + `useTheme` (saved choice), `InkReveal` (seeing what is on screen), `InkShot` (image loading), `NameFit` (measuring text), `TokenSwatches` (reading live CSS) |
+ | Local tool | `DrawPad` |
+ 
+ Anything that can be worked out in advance is, on the server: for example
+@@ -137,7 +137,7 @@ flags on `<html>`:
+ 
+ Browser checks: no errors and no sideways scrolling on every page, axe
+ accessibility in both themes, the behaviour of the hero, the project
+-pages, §3's spiral and §4's references, and visual
++pages, §3's spiral, §4's references and the section links, and visual
+ screenshots of key pages on a laptop and a phone. Details in
+ [CHECKS.md](CHECKS.md).
+ 
+diff --git a/docs/DESIGN_SYSTEM.md b/docs/DESIGN_SYSTEM.md
+index 75b0ca2..c80b180 100644
+--- a/docs/DESIGN_SYSTEM.md
++++ b/docs/DESIGN_SYSTEM.md
+@@ -68,7 +68,7 @@ white.
+ | Role | Face | Use |
+ |---|---|---|
+ | Everything typeset | **STIX Two Text** (`--font-stix`) | Body, headings, labels, figures. Regular, italic, bold. |
+-| The owner's hand | **Caveat** (`--font-hand`) | Only margin notes, hand notes beside a figure or control ("click to send it ↑", "copy"), paper objects and short handwritten replies ("copied!"). Never for content that must be read. |
++| The owner's hand | **Caveat** (`--font-hand`) | Only margin notes, hand notes beside a figure or control ("click to send it ↑", "copy", "copy link"), paper objects and short handwritten replies ("copied!"). Never for content that must be read. |
+ 
+ - No sans-serif and no monospace faces.
+ - **Scale** (Bringhurst's classical scale, px): 13 · 15 · **19 (body)** · 23 ·
+@@ -179,7 +179,7 @@ here in the same branch.
+ | Component | Use |
+ |---|---|
+ | `NotebookColumn` | The page column with the red margin line. Every body section sits in one. Its sizes are CSS variables on `.notebook` (globals.css), which `.bleed` reads. |
+-| `PaperSection` | A numbered section (§1–§4) with its title hanging in the margin. `bleed` makes it the size container for a full-bleed figure. |
++| `PaperSection` | A numbered section (§1–§4) with its title hanging in the margin. `bleed` makes it the size container for a full-bleed figure. Its number ("§2") is a `SectionLink` (`components/SectionLink.tsx`, spec 0010): a link to `#<id>` that looks like plain text at rest. Hover (only with a mouse, `@media (hover: hover)`) or keyboard focus shows the pencil underline and "copy link" in the hand above it (`--pen`). A click copies the section's full address (`SITE_URL` + `/#<id>`), puts `#<id>` in the address bar without scrolling, and answers "copied!" in `--margin` for 1.8s ("couldn’t copy" if it fails), announced to screen readers. The heading's name stays "§2 Theorems"; the link is described as "Copy a link to this section." Without JavaScript it is a plain link to the section. Prints as plain "§2". `SectionLink` renders the heading too, so its status region can sit outside it. |
+ | `StatementLabel` | "Definition 1.1.", "Theorem 2.3." in small caps, hanging in the margin on large screens. |
+ | `Statement` | A labelled statement: label + body. In §3 each problem or conjecture is followed by a one-line status: "Status" in small caps, then 15px `--graphite` text, upright. |
+ 
+@@ -335,7 +335,7 @@ readers; `hand` makes it a 20px copy icon drawn in pen and the word
+ "copy" in Caveat, `--graphite`, `--pen` on hover, that itself turns into
+ "copied!" in `--margin` for 1.8s; its accessible name is `label`. The
+ `hand` one needs JavaScript, so without it it keeps its place but is not
+-shown), `Footer`, `InkReveal` (plays ink marks once as they scroll in).
++shown; its copy logic is the `useCopy` hook, shared with `SectionLink`), `Footer`, `InkReveal` (plays ink marks once as they scroll in).
+ 
+ **§4 References** (spec 0007):
+ 
+diff --git a/docs/specs/0010-section-links.md b/docs/specs/0010-section-links.md
+new file mode 100644
+index 0000000..10a6093
+--- /dev/null
++++ b/docs/specs/0010-section-links.md
+@@ -0,0 +1,293 @@
++# 0010. Copy a link to a section from its number
++
++- **Status:** approved by Dimitar (December 14, 2026), with one change:
++  no underline at rest; the pencil underline shows only on hover or
++  keyboard focus (decision 2). The other four decisions as recommended.
++- **Pages:** `/` (the headings of §1–§4, through `PaperSection`), `/system`
++  (an example in N.3), `docs/DESIGN_SYSTEM.md` (§5.1, §5.7, §2 Typography),
++  `docs/ARCHITECTURE.md` (browser features list).
++- **Inspiration:** none. In a paper you cite a section by its number
++  ("see §2"), so the number itself becomes the handle.
++
++## Goal
++
++A reader who wants to send someone straight to the projects (or any other
++section) clicks the section's number, "§2", and has the link to that
++section on the clipboard.
++
++## Design
++
++### 1. The handle is the section number
++
++No new glyph. The "§N" that already starts each heading (`PaperSection`,
++`src/components/Paper.tsx`) becomes a link to its section. A paper cites
++a section by its number, so the mark already means "this section". A
++chain icon or "#" would add a mark that means nothing in a notebook.
++
++- The "§N" span becomes `<a href="#<id>">§N</a>`. It keeps its place:
++  it hangs in the margin left of the red line from `md`, and runs inline
++  before the title below `md`. Size and colour stay as they are
++  (`--graphite`, same size as the title).
++- **At rest it looks exactly as it does now: no underline** (Dimitar's
++  decision 2). The site's pencil underline (the `text-link` look: a
++  `--rule` underline 4px below the number, with the number turning
++  `--ink`) appears only on hover (`@media (hover: hover)`) or
++  `:focus-visible`. On touch screens the number stays plain; a tap still
++  copies. Dimitar accepted that phone readers will mostly not discover it.
++- The title words ("Theorems") are not part of the link. The heading
++  reads and looks as it does now.
++- `href` is the relative `#<id>`, never an absolute address. Without
++  JavaScript it works on any host (local, preview, live), and print
++  (`print.css` writes out `http` addresses) does not add a URL after the
++  number.
++
++### 2. Hover and focus: a hand note
++
++On hover (only with `@media (hover: hover)`) or `:focus-visible`, a hand
++note **"copy link"** appears **above** the number: Caveat, `text-hand`
++(21px), `--pen`, right-aligned to the number's right edge in the margin
++from `md`, left-aligned to it on phones. It fades in over 200ms. It is the
++`hand-note` class, the same voice as the Email row's "copy" in §4.
++
++It goes above the number, not under it, because the section's top padding
++(`py-16` / `sm:py-24`) is always empty. Under the number it would run into
++the statement labels and doodles that hang in the margin under the heading
++(for example "Definition 1.1" and the Venn doodle in §1). The note is
++positioned absolutely, so nothing moves. It is hidden from screen readers
++(see §4).
++
++If "copy link" at `text-hand` does not fit in the margin at 768px, use
++`text-hand-sm` (18px) there. The builder checks this.
++
++### 3. Click: copy, keep the place, answer
++
++With JavaScript, a plain click (no Ctrl, Cmd, Shift or Alt, and not the
++middle button):
++
++1. Copies `${SITE_URL}/#<id>` (from `src/config/site.ts`), for example
++   `https://dimitarmalamski.com/#projects`. It always copies the live
++   address, even on a preview deploy, because that is the address worth
++   sharing.
++2. Sets the address bar to `/#<id>` with `history.replaceState`: no
++   scroll, no new history entry. What the reader sees in the address bar
++   matches what was copied, and if copying fails the link is still there.
++3. Answers in the hand: the note above the number becomes **"copied!"** in
++   `--margin` for 1.8s, then fades out (200ms). It shows on touch too,
++   where "copy link" never appears. If copying fails it says **"couldn't
++   copy"** in `--margin` for the same time. These are the same words,
++   colour and timing as `CopyButton`'s `hand` version.
++4. Announces the result through a `role="status"` region (see §4).
++
++A click with Ctrl, Cmd, Shift, Alt or the middle button is left to the
++browser (open in a new tab, and so on), like the paper plane in §4. Right
++click, "Copy link address" works natively because it is a real link.
++
++### 4. Reuse, and the one new piece
++
++- **Reused:** `PaperSection` (unchanged API: the link is built from its
++  `id` and `number`), the `text-link` utility, the `hand-note` class, the
++  `--graphite` / `--pen` / `--margin` / `--rule` tokens, `text-hand`, the
++  global focus ring, `SITE_URL`, and `CopyButton`'s copy logic and words.
++- **Why `CopyButton` itself does not fit:** it is a `<button>`, and its
++  `hand` version is hidden without JavaScript. This must be a **link**
++  that still works without JavaScript (it jumps to the section and puts
++  `#id` in the address bar). A button cannot do that.
++- **Shared logic:** move the copy logic out of
++  `features/references/CopyButton.tsx` into a shared hook
++  (`src/hooks/useCopy.ts`, suggested name). It holds the clipboard write,
++  the hidden-textarea fallback and the `idle` / `copied` / `failed` state
++  that resets after a given time. `CopyButton` and the new link both use
++  it. This is needed because `components/` may not import from
++  `features/` (ARCHITECTURE.md). `CopyButton` must behave exactly as
++  before.
++- **New: `SectionLink`** (`src/components/SectionLink.tsx`, a client
++  component; its CSS in `src/styles/section-link.css`, added to
++  `globals.css` in cascade order). Props: the section `id`, its label
++  ("§2"), the title ("Theorems"), and the page path (`/` by default, so
++  the `/system` example can point at `/system`). States: rest (plain "§N",
++  no underline), hover/focus (pencil underline, "copy link" above), copied ("copied!",
++  `--margin`), failed ("couldn't copy", `--margin`), no JavaScript (plain
++  link, no note).
++- **Screen readers:** the heading's accessible name must stay exactly
++  "§2 Theorems", and the section region keeps its name. So the link gets
++  **no `aria-label`**: its name is its text, "§2", read as "section 2" in
++  the heading's context. What it does goes in a description
++  (`aria-describedby`, a visually hidden "Copy a link to this section.").
++  The `role="status"` region sits **outside** the `<h2>` and outside the
++  link, as a sibling right after the heading. Text inside the heading would
++  change its name, and a link's contents are not announced as a live
++  region.
++- **Docs, in the same branch:** the builder adds `SectionLink` to
++  DESIGN_SYSTEM.md (proposed text below), shows it on `/system`, and adds
++  it to ARCHITECTURE.md's "Browser features" list (clipboard, next to
++  `CopyButton`).
++
++### 5. Ids stay as they are
++
++`#definition`, `#projects`, `#open-problems`, `#references`. §2 keeps
++`projects`, not `theorems`. The hero's "See the projects", every project
++page's "← All projects", the navbar, `useActiveSection`, the tests and any
++link already shared all use it. `#projects` also says more to a recruiter
++in a pasted URL than `#theorems` would. No ids are renamed or added.
++
++### 6. Scope
++
++- **In:** the four numbered sections on `/` (all through `PaperSection`).
++- **Out: the hero (`#top`).** It has no § heading, and the link to the
++  top of the page is the site's address itself.
++- **Out: `/system`'s parts (`Part.tsx`, N.1–N.9).** The request is about
++  the home page, and `/system` is a `noindex` appendix for engineers, not
++  where a recruiter shares from. Applying `SectionLink` there later is a
++  one-line change in `Part.tsx` if Dimitar wants it. `/system` only gets
++  the example below.
++- **Out:** project pages (`/proofs/<slug>`) and `/how-its-made`. They have
++  no § sections.
++- **Out:** the navbar and the active-section marker. They do not change.
++
++### 7. Proposed design system text
++
++For DESIGN_SYSTEM.md §5.1, appended to the `PaperSection` row:
++
++> Its number ("§2") is a `SectionLink` (`components/SectionLink.tsx`,
++> spec 0010): a link to `#<id>` that looks like plain text at rest. Hover
++> or focus shows the pencil underline and "copy link" in the hand above it
++> (`--pen`). A click copies the
++> section's full address (`SITE_URL` + `/#<id>`), puts `#<id>` in the
++> address bar without scrolling, and answers "copied!" in `--margin` for
++> 1.8s, announced to screen readers. The heading's name stays "§2 Theorems";
++> the link is described as "Copy a link to this section." Without
++> JavaScript it is a plain link to the section. Prints as plain "§2".
++
++For §2 Typography, the list of hand uses: add "copy link" next to "copy".
++
++For `/system`, in N.3 Statements: one sentence ("Section numbers are
++links: click one to copy a link to its section.") and an example heading
++"§N Example section" whose `SectionLink` points at `#statements` with path
++`/system`. It copies `https://dimitarmalamski.com/system#statements`.
++
++## States
++
++- **Laptop (1280px):** each "§N" hangs in the margin column left of the
++  red line, exactly as now (no underline). On hover it turns `--ink`, the
++  `--rule` pencil underline appears, and "copy link" (`--pen`, hand)
++  appears above it, right-aligned, inside the 104px margin column and clear of the red line. After a click, "copied!"
++  in `--margin` replaces it for 1.8s. Nothing else on the page moves, the
++  page does not scroll, and the address bar shows `/#<id>`.
++- **Phone (375px):** "§N" runs inline before the title, not underlined
++  (no hover on touch). A tap
++  copies and shows "copied!" above the number, inside the section's top
++  padding, without covering the previous section's content and without
++  sideways scroll. No "copy link" note (no hover). Tap target is at least
++  24 × 24px (the number at 30px is larger than that).
++- **Light and dark:** tokens only (`--graphite`, `--ink`, `--pen`,
++  `--margin`, `--rule`). On the blackboard, the chalk `--rule` underline
++  (hover and focus only) is faint but visible.
++- **Reduced motion:** the note appears and disappears at once (no fade).
++  Nothing scrolls, smoothly or otherwise, on click (`replaceState`).
++- **Without JavaScript:** a plain link. A click jumps to the section (CSS
++  smooth scroll unless reduced motion) and the address bar shows `/#<id>`,
++  ready to copy. "Copy link address" works from the context menu. The hand
++  note is never shown (`html:not([data-js])`), because "copy link" would
++  promise something that does not happen. No status region text.
++- **Keyboard and screen reader:** four new tab stops on `/`, one per
++  heading, each before its section's content. Enter copies, with the same
++  note and announcement. Focus ring: the global 2px `--margin` outline, 3px
++  offset, around "§N". "copy link" also appears on `:focus-visible`.
++  Screen readers: the heading is still "§2 Theorems, heading level 2"; the
++  link reads "§2, link, Copy a link to this section."; after activation
++  the status says "Link to §2 Theorems copied." (or the failure text).
++- **Print:** "§N" prints as plain text in `--graphite`: no underline, no
++  note, no status text, and no URL written after it (the `href` is
++  relative).
++
++## Text
++
++No facts: nothing here needs a FACTS.md entry. The section titles are the
++existing ones in the code. All new text is interface wording, for the fact
++checker to confirm it states no fact and for a CONTENT_STYLE.md check
++(plain words, sentence case, no arrows):
++
++| Text | Where | New? |
++|---|---|---|
++| "copy link" | Hand note above the number (hover, focus) | new |
++| "copied!" | Hand reply after a copy | existing (`CopyButton`) |
++| "couldn’t copy" | Hand reply if copying fails | existing (`CopyButton`, curly apostrophe) |
++| "Copy a link to this section." | Hidden description of the link | new |
++| "Link to §N <Title> copied." | Status announcement, e.g. "Link to §2 Theorems copied." | new |
++| "Couldn't copy the link. It is in the address bar." | Status announcement on failure | new |
++| "Section numbers are links: click one to copy a link to its section." | `/system`, N.3 | new |
++| "Example section" | `/system`, the example heading's title | new |
++
++## Acceptance criteria
++
++**Visual critic (1280px and 375px, light and dark):**
++
++1. At rest the four headings look exactly as before: no underline under
++   "§1"–"§4", no new icon or glyph.
++2. Hover (laptop) or keyboard focus shows the pencil underline under the
++   number and "copy link" in the hand, in pen, above it. At 1280px it stays inside the margin column and does
++   not touch the red line, the title, statement labels or doodles.
++3. After a click or tap, "copied!" in red pen sits above the number for
++   about 2s. Nothing shifts and the page does not scroll.
++4. At 375px: tapping "§3" shows "copied!" above it, within the section's
++   top padding. No sideways scroll.
++5. The focus ring is visible around each "§N".
++6. Reduced motion: the notes appear and disappear without fading.
++7. Print preview: plain "§1"–"§4", no underline, no notes, no URLs after
++   them.
++8. `/system` N.3 shows the example. It behaves the same and copies the
++   `/system#statements` address.
++
++**Automatic checks (`npm run check` must pass):**
++
++- New Playwright tests (e.g. `tests/section-links.spec.ts`):
++  - `/` has exactly four section-number links with `href` `#definition`,
++    `#projects`, `#open-problems`, `#references`.
++  - Each heading still has the accessible name "§N Title" (`getByRole
++    ("heading", { name: "§2 Theorems" })`).
++  - With clipboard permission (Chromium), clicking "§2" puts
++    `https://dimitarmalamski.com/#projects` on the clipboard. The status
++    region says "Link to §2 Theorems copied.", `location.hash` is
++    `#projects`, and `scrollY` is unchanged.
++  - Without JavaScript the links exist and navigate to `#<id>`, and the
++    hand note is not visible.
++  - In print emulation the hand notes are hidden.
++- Existing `references.spec.ts` tests still pass: `CopyButton`'s "copy",
++  "copied!" and "Cite this page" behave as before after the hook moves.
++- axe (`a11y.spec.ts`) passes in both themes: link names, no nested
++  interactive elements, and headings unchanged.
++- Visual baselines: `/` at rest should not change (no underline at rest);
++  if its baseline changes, find out why. `/system` is updated on purpose
++  (the new example). Note this in the PR.
++- `npm run knip` shows no unused exports from the hook move.
++
++## Decisions for Dimitar
++
++**Decided December 14, 2026:** 1 the § number; 2 **no, underline only on
++hover and keyboard focus**; 3 keep `#projects`; 4 copy everywhere; 5 not
++now.
++
++1. **The handle: the "§N" itself, or a separate mark?** The § number can
++   be the link (recommended: no new mark, and it is how papers cite
++   sections). The alternative is a small chain icon drawn in pen after
++   the title, shown on hover. That means a new glyph on every heading, and
++   on phones it is either always visible or never found. *Recommendation:
++   the § number.*
++2. **Show the pencil underline under "§N" all the time?** Without it,
++   nobody on a phone will know the number does anything. With it, four
++   faint underlines appear in the margin. *Recommendation: yes, always.
++   It is the site's normal link sign and it is very quiet.* (If you say
++   no, it appears only on hover and focus, and phone readers will mostly
++   not find it.)
++3. **Keep `#projects` for §2, or rename it to `#theorems` to match the
++   heading?** *Recommendation: keep `#projects`.* Renaming breaks the
++   hero link, the project pages' back links and any link already shared,
++   and "projects" says more to a recruiter in a pasted URL.
++4. **On phones, open the system share sheet instead of copying?**
++   (`navigator.share`: send it straight to a chat or email.)
++   *Recommendation: no, copy everywhere.* It is the smaller change and it
++   behaves the same on every device. The share sheet could be a later spec
++   if you want it.
++5. **`/system`'s parts (N.1–N.9) too?** *Recommendation: not now.* The
++   request is the home page, and `/system` only shows an example. It is a
++   one-line follow-up in `Part.tsx` if you want it.
+diff --git a/docs/specs/README.md b/docs/specs/README.md
+index 61bad5c..bad60cc 100644
+--- a/docs/specs/README.md
++++ b/docs/specs/README.md
+@@ -15,6 +15,7 @@ is approved when Dimitar says so; the date goes in its status line.
+ | [0007](0007-references-rows-and-paper-plane.md) | §4 References: four rows with drawn icons and a copy icon; a paper plane on the right opens the email | approved |
+ | [0008](0008-hero-big-name-and-path-graph.md) | The first screen: the name huge across the width, then his path as a scroll-drawn graph (Figure 0) | approved |
+ | [0009](0009-method-page-agent-canvas.md) | Appendix A, Method: the five agents as an interactive canvas (stage 1), at /how-its-made | approved |
++| [0010](0010-section-links.md) | Each section number on the home page ("§2") is a link: click it to copy a link to that section | approved |
+ 
+ ## Template
+ 
+diff --git a/src/app/globals.css b/src/app/globals.css
+index e2cf82f..2358817 100644
+--- a/src/app/globals.css
++++ b/src/app/globals.css
+@@ -13,6 +13,7 @@
+ @import "../styles/wide-figures.css";
+ @import "../features/theorems/scroll-frame.css";
+ @import "../styles/cite-preview.css";
++@import "../styles/section-link.css";
+ @import "../styles/graph-paper.css";
+ @import "../styles/print.css";
+ @import "../features/project-page/build-diagram.css";
+diff --git a/src/components/Paper.tsx b/src/components/Paper.tsx
+index cf5af8b..557938d 100644
+--- a/src/components/Paper.tsx
++++ b/src/components/Paper.tsx
+@@ -3,6 +3,8 @@
+  * statements (Definition, Theorem, Problem, …) in LaTeX style.
+  */
+ 
++import SectionLink from "@/components/SectionLink";
++
+ /**
+  * The page column with the notebook's red margin line on its left (on wide
+  * screens). Stacked columns join into one continuous line. From `lg` the
+@@ -56,16 +58,14 @@ export function PaperSection({
+       className={`scroll-mt-16 px-6 ${bleed ? "@container" : ""} ${className}`}
+     >
+       <NotebookColumn className="py-16 sm:py-24">
+-        <h2
+-          id={`${id}-title`}
++        {/* The number is a link that copies the section's address. */}
++        <SectionLink
++          id={id}
++          label={`§${number}`}
++          title={title}
++          headingId={`${id}-title`}
+           className="relative mb-8 text-title leading-tight sm:text-display"
+-        >
+-          {/* On wide screens the number hangs left of the margin line. */}
+-          <span className="mr-3 text-graphite md:absolute md:right-full md:mr-14 lg:mr-12">
+-            §{number}
+-          </span>
+-          {title}
+-        </h2>
++        />
+         <div className={`space-y-7 ${wide ? "" : "max-w-measure"}`}>
+           {children}
+         </div>
+diff --git a/src/components/SectionLink.tsx b/src/components/SectionLink.tsx
+new file mode 100644
+index 0000000..1c8bb53
+--- /dev/null
++++ b/src/components/SectionLink.tsx
+@@ -0,0 +1,106 @@
++"use client";
++
++import { useId, useState, useSyncExternalStore } from "react";
++import { SITE_URL } from "@/config/site";
++import { useCopy } from "@/hooks/useCopy";
++
++const subscribe = () => () => {};
++
++/**
++ * A section heading whose number ("§2") is a link to the section (spec
++ * 0010). Without JavaScript it is a plain link to `#<id>`. With it, a plain
++ * click copies the section's full address, puts `#<id>` in the address bar
++ * without scrolling, and answers "copied!" in the hand above the number;
++ * hover or keyboard focus shows "copy link" there. The heading's name stays
++ * "§2 Theorems": the note is hidden from screen readers, and the result is
++ * announced by a status region outside the heading.
++ */
++export default function SectionLink({
++  id,
++  label,
++  title,
++  path = "/",
++  as: Tag = "h2",
++  headingId,
++  className = "",
++}: {
++  /** The section's id: the link goes to `#<id>`. */
++  id: string;
++  /** The section's number as shown, "§2". */
++  label: string;
++  title: string;
++  /** The page the section is on, for the copied address. */
++  path?: string;
++  /** `p` for an example that must not be a heading (/system). */
++  as?: "h2" | "p";
++  headingId?: string;
++  className?: string;
++}) {
++  const { state, copy } = useCopy(1800);
++  // The last reply stays in place while it fades out.
++  const [reply, setReply] = useState("");
++  // The note and the description only exist once JavaScript runs: without
++  // it the link only jumps to the section.
++  const live = useSyncExternalStore(
++    subscribe,
++    () => true,
++    () => false,
++  );
++  const describedBy = useId();
++
++  const onClick = async (e: React.MouseEvent<HTMLAnchorElement>) => {
++    // Ctrl, Cmd, Shift, Alt or another button: the browser's own (new tab…).
++    if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) {
++      return;
++    }
++    e.preventDefault();
++    // The address bar shows the link too, so it is there if copying fails.
++    window.history.replaceState(null, "", `#${id}`);
++    const ok = await copy(`${SITE_URL}${path}#${id}`);
++    setReply(ok ? "copied!" : "couldn’t copy");
++  };
++
++  const status =
++    state === "copied"
++      ? `Link to ${label} ${title} copied.`
++      : state === "failed"
++        ? "Couldn’t copy the link. It is in the address bar."
++        : "";
++
++  return (
++    <>
++      <Tag id={headingId} className={className}>
++        {/* On wide screens the number hangs left of the margin line. On
++            phones it is an inline-block: a label of its own, not a word in
++            running text, so axe's link-in-text-block does not apply (no
++            underline at rest, spec 0010). Keep it. */}
++        <a
++          href={`#${id}`}
++          className="section-link relative mr-3 inline-block md:absolute md:right-full md:mr-14 lg:mr-12"
++          data-state={state}
++          aria-describedby={live ? describedBy : undefined}
++          onClick={onClick}
++        >
++          {label}
++          {live && (
++            <span aria-hidden className="section-link-note hand-note">
++              <span className="section-link-cue">copy link</span>
++              <span className="section-link-reply">{reply}</span>
++            </span>
++          )}
++        </a>
++        {title}
++      </Tag>
++      {live && (
++        <span id={describedBy} hidden>
++          Copy a link to this section.
++        </span>
++      )}
++      {/* Outside the heading and the link: text in the heading would change
++          its name, and a link's contents are not announced. */}
++      <span role="status" className="sr-only">
++        {status}
++      </span>
++    </>
++  );
++}
+diff --git a/src/features/references/CopyButton.tsx b/src/features/references/CopyButton.tsx
+index ecf2d6f..547e04b 100644
+--- a/src/features/references/CopyButton.tsx
++++ b/src/features/references/CopyButton.tsx
+@@ -1,27 +1,6 @@
+ "use client";
+ 
+-import { useState } from "react";
+-
+-type State = "idle" | "copied" | "failed";
+-
+-async function copyText(text: string) {
+-  try {
+-    await navigator.clipboard.writeText(text);
+-    return true;
+-  } catch {
+-    // Older or locked-down browsers: copy through a hidden text field.
+-    const field = document.createElement("textarea");
+-    field.value = text;
+-    field.setAttribute("readonly", "");
+-    field.style.position = "fixed";
+-    field.style.opacity = "0";
+-    document.body.appendChild(field);
+-    field.select();
+-    const ok = document.execCommand("copy");
+-    field.remove();
+-    return ok;
+-  }
+-}
++import { useCopy } from "@/hooks/useCopy";
+ 
+ /** Two overlapping sheets, drawn in pen like the reference icons. */
+ function CopyIcon() {
+@@ -62,13 +41,8 @@ export default function CopyButton({
+   className?: string;
+   hand?: boolean;
+ }) {
+-  const [state, setState] = useState<State>("idle");
+-
+-  const copy = async () => {
+-    const ok = await copyText(text);
+-    setState(ok ? "copied" : "failed");
+-    setTimeout(() => setState("idle"), hand ? 1800 : 2200);
+-  };
++  const { state, copy: copyNow } = useCopy(hand ? 1800 : 2200);
++  const copy = () => copyNow(text);
+ 
+   const reply =
+     state === "copied" ? "copied!" : state === "failed" ? "couldn’t copy" : "";
+diff --git a/src/features/system/parts/StatementsPart.tsx b/src/features/system/parts/StatementsPart.tsx
+index ace8371..1893099 100644
+--- a/src/features/system/parts/StatementsPart.tsx
++++ b/src/features/system/parts/StatementsPart.tsx
+@@ -2,6 +2,7 @@ import BigName from "@/features/hero/BigName";
+ import CitePreview from "@/components/CitePreview";
+ import FrontMatter from "@/features/hero/FrontMatter";
+ import { Statement } from "@/components/Paper";
++import SectionLink from "@/components/SectionLink";
+ import { NAME_K } from "../examples";
+ import Part from "../Part";
+ 
+@@ -63,6 +64,20 @@ export default function StatementsPart() {
+         (example). Point at the reference, or focus it with the Tab key, to see
+         the cited statement on a slip.
+       </p>
++      <p className="text-small text-graphite">
++        Section numbers are links: click one to copy a link to its section.
++      </p>
++      {/* Room above the heading for the hand note over its number. */}
++      <div className="pt-8">
++        <SectionLink
++          id="statements"
++          label="§N"
++          title="Example section"
++          path="/system"
++          as="p"
++          className="relative text-title leading-tight sm:text-display"
++        />
++      </div>
+       <p id="big-name">
+         <i>The title.</i> The first screen starts with the name, set so large it
+         fills the column, on a red rule; its letters rise from below the rule as
+diff --git a/src/hooks/useCopy.ts b/src/hooks/useCopy.ts
+new file mode 100644
+index 0000000..fa0ad03
+--- /dev/null
++++ b/src/hooks/useCopy.ts
+@@ -0,0 +1,46 @@
++"use client";
++
++import { useEffect, useRef, useState } from "react";
++
++type CopyState = "idle" | "copied" | "failed";
++
++async function copyText(text: string) {
++  try {
++    await navigator.clipboard.writeText(text);
++    return true;
++  } catch {
++    // Older or locked-down browsers: copy through a hidden text field.
++    const field = document.createElement("textarea");
++    field.value = text;
++    field.setAttribute("readonly", "");
++    field.style.position = "fixed";
++    field.style.opacity = "0";
++    document.body.appendChild(field);
++    field.select();
++    const ok = document.execCommand("copy");
++    field.remove();
++    return ok;
++  }
++}
++
++/**
++ * Copies text to the clipboard and remembers how it went: `copied` or
++ * `failed`, back to `idle` after `resetAfter` milliseconds. Shared by
++ * `CopyButton` and `SectionLink`.
++ */
++export function useCopy(resetAfter: number) {
++  const [state, setState] = useState<CopyState>("idle");
++  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
++
++  useEffect(() => () => clearTimeout(timer.current), []);
++
++  const copy = async (text: string) => {
++    const ok = await copyText(text);
++    setState(ok ? "copied" : "failed");
++    clearTimeout(timer.current);
++    timer.current = setTimeout(() => setState("idle"), resetAfter);
++    return ok;
++  };
++
++  return { state, copy };
++}
+diff --git a/src/styles/section-link.css b/src/styles/section-link.css
+new file mode 100644
+index 0000000..20e56ea
+--- /dev/null
++++ b/src/styles/section-link.css
+@@ -0,0 +1,109 @@
++/*
++ * SectionLink (spec 0010): a section's number ("§2") is a link to it. At
++ * rest it looks like plain text; hover (only where there is a mouse) or
++ * keyboard focus shows the pencil underline and "copy link" in the hand
++ * above it; a click answers "copied!" there in red pen for 1.8s.
++ */
++.section-link {
++  color: var(--graphite);
++  text-decoration-line: none;
++  text-underline-offset: 4px;
++  /* One line under the whole "§2": skipping ink would leave it under the
++     digit only, as the § tail reaches below the baseline. */
++  text-decoration-skip-ink: none;
++  transition: color 200ms ease;
++}
++
++.section-link:focus-visible {
++  color: var(--ink);
++  text-decoration-line: underline;
++  text-decoration-color: var(--rule);
++}
++
++@media (hover: hover) {
++  .section-link:hover {
++    color: var(--ink);
++    text-decoration-line: underline;
++    text-decoration-color: var(--rule);
++  }
++}
++
++/* Above the number, in the section's empty top padding: under it, the
++   note would run into the statement labels and doodles in the margin.
++   Out of the flow, so nothing moves. Left-aligned to the number on
++   phones, right-aligned to it in the margin from tablets up. */
++.section-link-note {
++  position: absolute;
++  bottom: 100%;
++  left: 0;
++  display: grid;
++  justify-items: start;
++  /* Clear of the focus ring (2px, 3px out), descenders included: Caveat's
++     "p" and "y" hang about 5px below the box. */
++  margin-bottom: 0.875rem;
++  font-size: var(--text-hand);
++  line-height: 1;
++  white-space: nowrap;
++  pointer-events: none;
++}
++
++@media (min-width: 768px) {
++  .section-link-note {
++    left: auto;
++    right: 0;
++    justify-items: end;
++  }
++}
++
++.section-link-note > span {
++  grid-area: 1 / 1;
++  opacity: 0;
++  transition: opacity 200ms ease;
++}
++
++.section-link-cue {
++  color: var(--pen);
++}
++
++.section-link-reply {
++  color: var(--margin);
++}
++
++.section-link[data-state="idle"]:focus-visible .section-link-cue {
++  opacity: 1;
++}
++
++@media (hover: hover) {
++  .section-link[data-state="idle"]:hover .section-link-cue {
++    opacity: 1;
++  }
++}
++
++.section-link:not([data-state="idle"]) .section-link-reply {
++  opacity: 1;
++}
++
++/* "copy link" would promise something that does not happen without
++   JavaScript. */
++html:not([data-js]) .section-link-note {
++  display: none;
++}
++
++@media (prefers-reduced-motion: reduce) {
++  .section-link,
++  .section-link-note > span {
++    transition: none;
++  }
++}
++
++@media print {
++  /* Plain "§2", even if it has focus or the pointer when printed. */
++  .section-link {
++    color: var(--graphite) !important;
++    text-decoration-line: none !important;
++  }
++
++  .section-link-note {
++    display: none !important;
++  }
++}
+diff --git a/tests/section-links.spec.ts b/tests/section-links.spec.ts
+new file mode 100644
+index 0000000..0c76e02
+--- /dev/null
++++ b/tests/section-links.spec.ts
+@@ -0,0 +1,124 @@
++import { expect, test } from "@playwright/test";
++import { SITE_URL } from "../src/config/site";
++
++/*
++ * Section links (spec 0010): each section's number on the home page is a
++ * link to it. A click copies the section's full address, keeps the place
++ * and says so; without JavaScript it is a plain link; in print, plain text.
++ */
++
++const SECTIONS = [
++  { id: "definition", label: "§1", title: "Definition" },
++  { id: "projects", label: "§2", title: "Theorems" },
++  { id: "open-problems", label: "§3", title: "Open problems" },
++  { id: "references", label: "§4", title: "References" },
++];
++
++test("each section number is a link to its section", async ({ page }) => {
++  await page.goto("/");
++  const links = page.locator("main .section-link");
++  await expect(links).toHaveCount(SECTIONS.length);
++
++  for (const [i, s] of SECTIONS.entries()) {
++    await expect(links.nth(i)).toHaveAttribute("href", `#${s.id}`);
++    await expect(links.nth(i)).toHaveAccessibleName(s.label);
++    await expect(links.nth(i)).toHaveAccessibleDescription(
++      "Copy a link to this section.",
++    );
++    // The heading and its section keep their names.
++    await expect(
++      page.getByRole("heading", { name: `${s.label} ${s.title}`, exact: true }),
++    ).toHaveCount(1);
++    await expect(
++      page.getByRole("region", { name: `${s.label} ${s.title}`, exact: true }),
++    ).toHaveAttribute("id", s.id);
++  }
++});
++
++test("clicking §2 copies its address without scrolling", async ({
++  page,
++  context,
++}) => {
++  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
++  await page.goto("/");
++  const link = page.getByRole("link", { name: "§2", exact: true });
++  await link.scrollIntoViewIfNeeded();
++  const before = await page.evaluate(() => window.scrollY);
++
++  await link.click();
++  const status = page.locator("#projects [role=status]");
++  await expect(status).toHaveText("Link to §2 Theorems copied.");
++  await expect(link.locator(".section-link-reply")).toHaveText("copied!");
++  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
++    `${SITE_URL}/#projects`,
++  );
++  expect(await page.evaluate(() => location.hash)).toBe("#projects");
++  expect(await page.evaluate(() => window.scrollY)).toBe(before);
++
++  // The answer goes again after a moment.
++  await expect(status).toHaveText("", { timeout: 4000 });
++  await expect(link).toHaveAttribute("data-state", "idle");
++});
++
++test("a click with a modifier is left to the browser", async ({ page }) => {
++  await page.goto("/");
++  await page.evaluate(() =>
++    window.addEventListener("click", (e) => {
++      (window as unknown as { prevented: boolean }).prevented =
++        e.defaultPrevented;
++      e.preventDefault();
++    }),
++  );
++  const link = page.getByRole("link", { name: "§3", exact: true });
++  await link.scrollIntoViewIfNeeded();
++  await link.click({ modifiers: ["Shift"] });
++  expect(
++    await page.evaluate(
++      () => (window as unknown as { prevented: boolean }).prevented,
++    ),
++  ).toBe(false);
++  await expect(link).toHaveAttribute("data-state", "idle");
++});
++
++test("without JavaScript the numbers are plain links", async ({ browser }) => {
++  const context = await browser.newContext({ javaScriptEnabled: false });
++  const page = await context.newPage();
++  await page.goto("/");
++  const links = page.locator("main .section-link");
++  await expect(links).toHaveCount(SECTIONS.length);
++  await expect(page.locator(".section-link-note")).toHaveCount(0);
++
++  await links.nth(2).click();
++  await expect(page).toHaveURL(/#open-problems$/);
++  await context.close();
++});
++
++test("in print the numbers are plain, with no notes", async ({ page }) => {
++  await page.goto("/");
++  const link = page.getByRole("link", { name: "§1", exact: true });
++  // A keyboard focus would show the note on screen.
++  await link.focus();
++  await page.emulateMedia({ media: "print" });
++  await expect(link.locator(".section-link-note")).toBeHidden();
++  expect(
++    await link.evaluate((a) => getComputedStyle(a).textDecorationLine),
++  ).toBe("none");
++});
++
++test("the /system example copies its own address", async ({
++  page,
++  context,
++}) => {
++  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
++  await page.goto("/system");
++  const link = page.getByRole("link", { name: "§N", exact: true });
++  await expect(link).toHaveAttribute("href", "#statements");
++  await link.scrollIntoViewIfNeeded();
++  await link.click();
++  await expect(page.locator("#statements [role=status]")).toHaveText(
++    "Link to §N Example section copied.",
++  );
++  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
++    `${SITE_URL}/system#statements`,
++  );
++});
