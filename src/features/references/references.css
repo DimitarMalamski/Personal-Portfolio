@@ -1,0 +1,338 @@
+/*
+ * §4 References (spec 0007): rows with drawn icons (ReferenceRows) and a
+ * paper plane (PaperPlane). Each row is one stretched link: the title's
+ * ::after covers the row, the copy button sits above it.
+ */
+.ref-rows {
+  border-top: 1px solid var(--rule);
+}
+
+.ref-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.25rem 1.75rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 0.875rem;
+  padding: 1rem 0.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.ref-num {
+  color: var(--graphite);
+}
+
+.ref-icon {
+  width: 1.75rem;
+  height: 1.75rem;
+  fill: none;
+  stroke: var(--pen);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 200ms ease;
+}
+
+/* Not positioned: the link's ::after reaches out to the whole row. */
+.ref-text {
+  display: block;
+}
+
+.ref-link {
+  display: block;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.ref-row[data-quick] .ref-link {
+  font-size: var(--text-large); /* 23px: the quickest way stands out a little */
+}
+
+/* The stretched link: the whole row is the click target. */
+.ref-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.ref-link:focus-visible {
+  outline: none;
+}
+
+.ref-row:has(.ref-link:focus-visible) {
+  outline: 2px solid var(--margin);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.ref-sub {
+  display: block;
+  font-size: var(--text-small);
+  line-height: 1.45;
+  color: var(--graphite);
+  overflow-wrap: anywhere;
+}
+
+/* Where it goes wraps as a whole onto the next line when it must. */
+.ref-where {
+  display: inline-block;
+}
+
+/* Phones: tighter columns, and the line under the title runs on under
+   the arrow, so the address keeps most of the width. */
+@media (max-width: 639px) {
+  .ref-row {
+    grid-template-columns: 2rem 1.5rem minmax(0, 1fr) auto;
+    gap: 0 0.625rem;
+    padding-inline: 0;
+  }
+
+  .ref-num,
+  .ref-icon {
+    grid-row: 1 / span 2;
+  }
+
+  .ref-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .ref-text {
+    display: contents;
+  }
+
+  .ref-link {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .ref-sub {
+    grid-column: 3 / 5;
+    grid-row: 2;
+  }
+
+  .ref-ul {
+    grid-column: 3 / 5;
+    grid-row: 3;
+  }
+
+  .ref-end {
+    grid-column: 4;
+    grid-row: 1;
+  }
+}
+
+/* The pen underline under the title and its line, drawn on hover/focus. */
+.ref-ul {
+  display: block;
+  width: 100%;
+  height: 0.625rem;
+  margin: 0.125rem 0 -0.5rem;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.ref-ul path {
+  fill: none;
+  stroke: var(--pen);
+  stroke-width: 2;
+  stroke-linecap: round;
+  /* In the path's own units (it is about 401 long); pathLength does not
+     hold up under preserveAspectRatio="none". */
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  transition: stroke-dashoffset 600ms ease;
+}
+
+.ref-end {
+  display: flex;
+  align-items: center;
+  gap: 1.125rem;
+}
+
+.ref-go {
+  font-size: var(--text-large);
+  line-height: 1;
+  color: var(--pen);
+  transition: transform 200ms ease;
+}
+
+.ref-row:is(:hover, :has(.ref-link:focus-visible)):not(:has(.copy-hand:hover))
+  .ref-ul
+  path {
+  stroke-dashoffset: 0;
+}
+
+.ref-row:is(:hover, :has(.ref-link:focus-visible)):not(:has(.copy-hand:hover))
+  .ref-icon {
+  stroke: var(--margin);
+}
+
+.ref-row:is(:hover, :has(.ref-link:focus-visible)):not(:has(.copy-hand:hover))
+  .ref-go {
+  transform: translateX(6px);
+}
+
+/* The Email row's copy: an icon and "copy" in the owner's hand. It needs
+   JavaScript, so without it (no data-js from the boot script) it keeps its
+   place but is not shown. */
+.copy-hand {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+}
+
+html:not([data-js]) .copy-hand {
+  visibility: hidden;
+}
+
+.copy-hand button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.125rem;
+  color: var(--graphite);
+  cursor: pointer;
+  transition: color 200ms ease;
+}
+
+.copy-hand button:hover,
+.copy-hand button:focus-visible {
+  color: var(--pen);
+}
+
+.copy-hand button[data-state="copied"],
+.copy-hand button[data-state="failed"] {
+  color: var(--margin);
+}
+
+.copy-hand .hand-note {
+  font-size: var(--text-hand);
+  line-height: 1;
+  /* Room for "copied!" so the row does not shift. */
+  min-width: 3.25rem;
+  text-align: left;
+}
+
+/* The paper plane: a link to the email, drawn in pen. */
+.paper-plane {
+  position: relative;
+  width: 100%;
+}
+
+.plane-link {
+  display: block;
+  color: var(--pen);
+  border-radius: 2px;
+}
+
+.plane-ink {
+  position: relative;
+  display: block;
+  padding-bottom: 1.75rem;
+}
+
+.plane-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  stroke: var(--pen);
+  stroke-width: 2.4;
+  transform-origin: 60% 40%;
+  transition:
+    transform 1s cubic-bezier(0.5, -0.3, 0.6, 1),
+    opacity 1s ease;
+}
+
+/* The dashed loop from its tail fades in once the plane is drawn. */
+.plane-ink .plane-loop {
+  stroke: var(--graphite);
+  stroke-width: 1.6;
+  stroke-dasharray: 4 8;
+  stroke-dashoffset: 0;
+  transition: opacity 400ms ease 700ms;
+}
+
+.plane-ink.ink-wait .plane-loop {
+  opacity: 0;
+}
+
+.plane-cue {
+  position: absolute;
+  left: 62%;
+  bottom: 0;
+  font-family: var(--font-hand), cursive;
+  font-size: var(--text-hand-lg);
+  line-height: 1.1;
+  white-space: nowrap;
+  color: var(--pen);
+}
+
+.plane-msg {
+  min-height: 1.75rem;
+  margin-top: 0.25rem;
+  font-size: var(--text-hand-lg);
+  line-height: 1.1;
+  color: var(--margin);
+}
+
+.plane-msg:not(:empty) {
+  animation: plane-fade 400ms ease 500ms both;
+}
+
+.paper-plane[data-flight="flying"] .plane-svg {
+  transform: translate(120%, -110%) rotate(-18deg) scale(0.4);
+  opacity: 0;
+}
+
+/* Back in place at once, fading in: it does not fly back. */
+.paper-plane[data-flight="back"] .plane-svg {
+  transition: none;
+  animation: plane-fade 500ms ease both;
+}
+
+@keyframes plane-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ref-ul path,
+  .ref-icon,
+  .ref-go,
+  .plane-svg {
+    transition: none !important;
+  }
+
+  .ref-row:hover .ref-go,
+  .ref-row:has(.ref-link:focus-visible) .ref-go {
+    transform: none !important;
+  }
+
+  .plane-msg,
+  .paper-plane .plane-svg {
+    animation: none !important;
+  }
+}
+
+@media print {
+  .paper-plane,
+  .ref-go,
+  .ref-ul,
+  .copy-hand {
+    display: none !important;
+  }
+
+  /* The row's link becomes a plain link again, its address written out. */
+  .ref-link::after {
+    position: static;
+  }
+
+  .ref-row {
+    break-inside: avoid;
+  }
+}

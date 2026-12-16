@@ -1,0 +1,83 @@
+/*
+ * The first screen (spec 0008). The name (BigName) fills its column: its
+ * size is the column's width (a size container) over the name's width in
+ * em, `--name-k`, measured for STIX Two Text at weight 500 (NameFit
+ * corrects it for the font that is showing). It sits on a 1.5px red rule;
+ * with html[data-motion] each letter rises from below the rule, clipped by
+ * it (700ms, 35ms apart, transform only).
+ */
+.big-name-box {
+  container-type: inline-size;
+}
+
+.big-name {
+  --name-k: 7.758;
+  margin: 0;
+  /* Letters below the rule are hidden; above it nothing is cut off. */
+  clip-path: inset(-0.5em 0 0 0);
+  padding-bottom: 0.02em;
+  border-bottom: 1.5px solid var(--margin);
+  font-size: calc(100cqw / var(--name-k));
+  font-weight: 500;
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.big-name-letters {
+  display: inline-block;
+}
+
+.big-name-letter {
+  display: inline-block;
+}
+
+.big-name-letter:last-child {
+  letter-spacing: 0;
+}
+
+html[data-motion] .big-name-letter {
+  animation: name-rise 700ms cubic-bezier(0.2, 0.9, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 35ms);
+}
+
+@keyframes name-rise {
+  from {
+    transform: translateY(110%);
+  }
+}
+
+/*
+ * The squared paper behind the hero fades out towards its end; with
+ * html[data-motion] it first appears from the top down, once (800ms).
+ */
+@property --paper-reveal {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.hero-paper {
+  --paper-reveal: 1000rem;
+  mask-image:
+    linear-gradient(
+      black var(--paper-reveal),
+      transparent calc(var(--paper-reveal) + 12rem)
+    ),
+    linear-gradient(black calc(100% - 50svh), transparent);
+  mask-composite: intersect;
+}
+
+html[data-motion] .hero-paper {
+  animation: paper-reveal 800ms ease-out;
+}
+
+@keyframes paper-reveal {
+  from {
+    --paper-reveal: -12rem;
+  }
+  to {
+    --paper-reveal: 100svh;
+  }
+}

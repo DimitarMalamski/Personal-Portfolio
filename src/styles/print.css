@@ -1,0 +1,139 @@
+/*
+ * Printing (or "Save as PDF") gives a clean paper: light colours whatever
+ * the screen theme, no navigation or animation controls, link addresses
+ * written out, and no theorem split across two pages.
+ */
+@media print {
+  :root,
+  :root[data-theme="dark"],
+  :root:not([data-theme="light"]) {
+    --paper: #ffffff;
+    --ink: #1a2238;
+    --graphite: #5d6472;
+    --pen: #2a4bb0;
+    --margin: #c73a3a;
+    --rule: rgb(26 34 56 / 0.2);
+    --grid: transparent;
+    --chart-1: #c73a3a;
+    --chart-2: #2a4bb0;
+    --shot-filter: grayscale(1) contrast(1.2);
+    --shot-blend: screen;
+    --shot-veil: multiply;
+    color-scheme: light;
+  }
+
+  @page {
+    margin: 16mm 18mm;
+  }
+
+  body {
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+
+  nav,
+  .margin-note,
+  #references button,
+  a[href="#main"],
+  #top .hero-actions {
+    display: none !important;
+  }
+
+  #top {
+    min-height: auto !important;
+    padding: 0 0 1rem !important;
+  }
+
+  .notebook-col {
+    padding-top: 1.25rem !important;
+    padding-bottom: 1.25rem !important;
+  }
+
+  /* The paper is narrower than a laptop: use the left-to-right graph anyway,
+     shrunk to the page instead of scrolling. */
+  .scroll-frame,
+  .graph-scroll {
+    display: block !important;
+    overflow: visible !important;
+  }
+
+  .scroll-fade,
+  .scroll-controls,
+  .cite-slip {
+    display: none !important;
+  }
+
+  /* The plate strip wraps into a grid of plates, two per row, no ruler. */
+  .bleed {
+    width: auto !important;
+    margin-left: 0 !important;
+  }
+
+  .bleed-pad {
+    padding: 0 !important;
+  }
+
+  .plate-ruler,
+  .plate-count {
+    display: none !important;
+  }
+
+  .plate-scroll {
+    overflow: visible !important;
+  }
+
+  .plate-strip ol {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    width: auto !important;
+  }
+
+  .plate-strip .plate {
+    width: auto !important;
+    max-width: none !important;
+  }
+
+  .plate-strip li {
+    break-inside: avoid;
+  }
+
+  .plate-shot {
+    inset: 0 0 auto !important;
+    width: auto !important;
+    height: 64% !important;
+    aspect-ratio: auto !important;
+    border: 0 !important;
+    opacity: 1 !important;
+    mask-image: linear-gradient(var(--ink) 70%, transparent);
+  }
+
+  .plate[data-shot] .plate-rose {
+    display: none;
+  }
+
+  .open-problem,
+  figure,
+  #references ol {
+    break-inside: avoid;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  main a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    color: var(--graphite);
+    word-break: break-all;
+  }
+
+  /* Cross-references ("From Axiom A.3") stay short, like in a paper. */
+  main a[href^="/proofs/"]:not(.cite)::after,
+  main a[href$=".pdf"]::after {
+    content: " (dimitarmalamski.com" attr(href) ")";
+    font-size: 0.85em;
+    color: var(--graphite);
+  }
+}

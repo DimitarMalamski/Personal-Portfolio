@@ -1,0 +1,14 @@
+# Generated or binary
+.next/
+node_modules/
+package-lock.json
+public/
+tests/__screenshots__/
+playwright-report/
+test-results/
+.lighthouseci/
+.shots/
+.claude/worktrees/
+
+# Prose is written by hand: keep its line breaks and tables as they are
+*.md
