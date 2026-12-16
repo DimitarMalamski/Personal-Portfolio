@@ -14,7 +14,7 @@ for Dimitar to approve).
 |---|---|
 | Name: Dimitar Malamski | confirmed |
 | Based in Eindhoven, the Netherlands; originally from Bulgaria | confirmed |
-| Tagline: "I build software where art meets math." | confirmed |
+| Tagline: "Software that works, with a bit of style." (chosen by Dimitar, December 16, 2026; replaces "I build software where art meets math.") | confirmed |
 | As a kid he wanted to be an artist and took drawing lessons for a few years; he also loved math and wanted to combine the two, which led him to computers | confirmed |
 | Personal side: gym (mornings), fashion, mathematics, music | confirmed |
 | Languages: Bulgarian (native), English (fluent, IELTS), Dutch (A1 done, starting A2 in December 2026), Russian (A2) | confirmed |
@@ -32,7 +32,7 @@ for Dimitar to approve).
 | SoftUni is finished. After the first diploma (April 2024) he took about a two-year break; an extra course in summer 2026, after his second year at Fontys, completed the second diploma (October 2026). On the site: "2021 – 2024, then 2026". | confirmed |
 | Fontys University of Applied Sciences, Bachelor of ICT, Eindhoven, since September 2024; graduation expected June 2028 | confirmed |
 | Plans a master's, possibly at TU Delft (embedded systems or computer science). Not certain, so present it as a plan, not a fact. | confirmed |
-| Self-studies calculus to prepare for the TU Delft bridging programme | confirmed |
+| Self-studies calculus to prepare for the TU Delft bridging programme. On the site, TU Delft is named only in §3; elsewhere it says "to prepare for a master's" (Dimitar, December 16, 2026). | confirmed |
 
 ### Fontys semesters (confirmed by Dimitar, December 2026)
 
