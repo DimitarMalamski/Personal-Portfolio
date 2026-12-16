@@ -22,7 +22,7 @@ const caveat = Caveat({
 
 const title = "Dimitar Malamski, software engineering student";
 const description =
-  "Software engineering student in Eindhoven who builds software where art meets math. Currently a Software Engineering Intern at Keenfinity.";
+  "Software engineering student in Eindhoven: software that works, with a bit of style. Currently a Software Engineering Intern at Keenfinity.";
 
 export const metadata: Metadata = {
   title: {

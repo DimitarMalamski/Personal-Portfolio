@@ -5,7 +5,7 @@
 
 export const profile = {
   name: "Dimitar Malamski",
-  tagline: "I build software where art meets math.",
+  tagline: "Software that works, with a bit of style.",
   role: "Software engineering student · Eindhoven",
   email: "mitemalamata@gmail.com",
   cv: "/Dimitar_Malamski_CV.pdf",
@@ -19,7 +19,7 @@ export const now = [
   { label: "Learning", text: "Dutch (A1, starting A2)" },
   {
     label: "Self-studying",
-    text: "Calculus, for the TU Delft bridging programme",
+    text: "Calculus, to prepare for a master’s",
   },
 ];
 
@@ -216,8 +216,6 @@ export const skills = {
   "Machine learning": ["PyTorch", "scikit-learn", "pandas"],
   "Cloud and delivery": ["Azure", "Docker", "CI/CD"],
 };
-
-export const personal = ["Gym (mornings)", "Fashion", "Mathematics", "Music"];
 
 /** §4: one row each, in this order ([1]–[4]). */
 export const references = [

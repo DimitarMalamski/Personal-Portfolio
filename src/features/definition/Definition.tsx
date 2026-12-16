@@ -2,7 +2,7 @@ import Image from "next/image";
 import MarginDoodle from "@/components/MarginDoodle";
 import { Circled } from "@/components/Marked";
 import { PaperSection, Statement } from "@/components/Paper";
-import { now, personal, profile, skills } from "@/data/profile";
+import { now, profile, skills } from "@/data/profile";
 
 export default function Definition() {
   return (
@@ -18,9 +18,8 @@ export default function Definition() {
           <div className="relative flex flex-col-reverse gap-8 sm:flex-row sm:items-start">
             <MarginDoodle kind="venn" />
             <Statement kind="Definition" number="1.1">
-              <i>{profile.name}</i> is a software engineering student in
-              Eindhoven: drawing lessons as a kid, a mathematics high school,
-              and computers as the place where the two meet.
+              I&apos;m <i>Dimitar</i>, a software engineering student at Fontys
+              in Eindhoven, and right now an intern at Keenfinity.
             </Statement>
             {/* A polaroid taped into the notebook. */}
             <figure className="polaroid mt-2 shrink-0 self-start">
@@ -47,8 +46,9 @@ export default function Definition() {
           </Statement>
 
           <Statement kind="Remark" number="1.3" name="outside code">
-            {personal.join(", ")}. Fashion is where the Runway project came
-            from. From Bulgaria, now living in Eindhoven.
+            When I&apos;m not coding, I&apos;m at the gym (usually in the
+            morning), into fashion, music or some maths. Fashion is actually how
+            Runway started. I&apos;m from Bulgaria and live in Eindhoven now.
           </Statement>
         </div>
 
