@@ -79,7 +79,8 @@ describe("one source for colours and the address", () => {
     const darkBlock = base.slice(base.indexOf(':root[data-theme="dark"]'));
     for (const [name, hex] of Object.entries(light))
       expect(value(lightBlock, name), name).toBe(hex);
-    expect(value(darkBlock, "paper")).toBe(dark.paper);
+    for (const [name, hex] of Object.entries(dark))
+      expect(value(darkBlock, name), name).toBe(hex);
     expect(value(lightBlock, "paper-light")).toBe(light.paper);
     expect(value(lightBlock, "pen-light")).toBe(light.pen);
   });

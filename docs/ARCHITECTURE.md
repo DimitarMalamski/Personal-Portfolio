@@ -49,7 +49,7 @@ src/
     project-page/  method/  system/
   components/   blocks shared by several parts (Paper, Proof, MarginNote, Navbar…)
   hooks/        shared React hooks (scroll progress, theme, reduced motion)
-  lib/          pure logic with no UI (Fourier series, the hero path, dates)
+  lib/          pure logic with no UI (dates)
   data/         the content, typed (from docs/FACTS.md)
   config/       the site address, the repo, the palette for images
   styles/       shared CSS: tokens, ink, layout, print
@@ -75,9 +75,8 @@ Imports only point **down** this list:
 | `/proofs/[slug]` | One page per project (8 today), from `data/projects.ts` and `data/builds.ts` | at build time, one per project (`generateStaticParams`) |
 | `/how-its-made` | Appendix A: the agents as an interactive canvas | at build time; reads `.claude/agents/*.md` |
 | `/system` | Appendix N: the living style guide (not indexed) | at build time |
-| `/opengraph-image`, `/apple-icon`, `/icon.svg` | Share image and icons, drawn from the same data and palette | at build time |
+| `/opengraph-image`, `/apple-icon`, `/icon.svg` | Share image (the hero's first screen, dark) and icons, drawn from the same data and palette | at build time |
 | `/sitemap.xml`, `/robots.txt` | For search engines | at build time |
-| `/draw`, `/draw/save` | A local tool to record the hero drawing; writes `src/data/drawing.ts` | **development only**; 404 / refused on the live site |
 
 ### Server and browser
 
@@ -89,7 +88,6 @@ Components run **on the server at build time** unless they start with
 | Scroll position | `PathGraphPin`, `ScrollFrame`, `PlateStrip`, `useScrollProgress`, `useActiveSection` |
 | Pointer and keyboard | `AgentCanvas`, `BuildDiagram`, `GoldenSpiral`, `ProofChart`, `ProofStepsControl`, `CitePreview`, `Navbar` |
 | Browser features | `CopyButton` (clipboard), `PaperPlane` (opens the email app), `ThemeToggle` + `useTheme` (saved choice), `InkReveal` (seeing what is on screen), `InkShot` (image loading), `NameFit` (measuring text), `TokenSwatches` (reading live CSS) |
-| Local tool | `DrawPad` |
 
 Anything that can be worked out in advance is, on the server: for example
 which semester is "now" on the golden spiral, or where each label on the
