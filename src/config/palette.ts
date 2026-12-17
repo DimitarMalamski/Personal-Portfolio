@@ -16,4 +16,7 @@ export const light = {
 
 export const dark = {
   paper: "#1f2725",
+  ink: "#ecefe9",
+  graphite: "#a9b3ad",
+  margin: "#ff8a80",
 } as const;

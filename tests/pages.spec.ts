@@ -71,8 +71,3 @@ for (const theme of THEMES) {
     await expect(table).not.toContainText("below AA");
   });
 }
-
-test("the drawing tool is not on the live site", async ({ page }) => {
-  const response = await page.goto("/draw");
-  expect(response?.status()).toBe(404);
-});

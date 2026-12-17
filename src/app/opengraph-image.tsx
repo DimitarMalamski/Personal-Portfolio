@@ -1,27 +1,23 @@
 import { ImageResponse } from "next/og";
 import { profile } from "@/data/profile";
-import { heroPathD } from "@/lib/heroPath";
 import { SITE_HOST } from "@/config/site";
-import { light } from "@/config/palette";
+import { dark } from "@/config/palette";
 
 /*
  * The picture shown when the site is shared (LinkedIn, WhatsApp, Slack…):
- * the hero drawing on squared notebook paper, the red margin line, and the
- * name in STIX. It is generated at build time, so a new drawing from /draw
- * shows up here automatically.
+ * the hero's first screen in dark mode. The big name in STIX on its red
+ * rule, the tagline in italics below, on squared notebook paper, and the
+ * address at the foot. Apps keep an old copy for a while; LinkedIn's Post
+ * Inspector fetches a new one.
  */
 
 export const alt = `${profile.name}: ${profile.tagline}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const {
-  ink: INK,
-  graphite: GRAPHITE,
-  pen: PEN,
-  paper: PAPER,
-  margin: MARGIN,
-} = light;
+const { ink: INK, graphite: GRAPHITE, paper: PAPER, margin: MARGIN } = dark;
+/** The squared paper's lines, as --grid in styles/base.css (dark). */
+const GRID = "rgba(236, 239, 233, 0.06)";
 
 type Font = {
   name: string;
@@ -59,18 +55,7 @@ async function loadFonts(text: string): Promise<Font[]> {
 }
 
 export default async function OpenGraphImage() {
-  const drawing = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1.25 -1.25 2.5 2.5">
-    <defs>
-      <pattern id="grid" width="0.125" height="0.125" patternUnits="userSpaceOnUse">
-        <path d="M0.125 0H0V0.125" fill="none" stroke="${PEN}" stroke-opacity="0.12" stroke-width="0.006"/>
-      </pattern>
-    </defs>
-    <rect x="-1.25" y="-1.25" width="2.5" height="2.5" fill="url(#grid)"/>
-    <path d="${heroPathD()}" fill="none" stroke="${PEN}" stroke-width="0.022"
-      stroke-linecap="round" stroke-linejoin="round"/>
-  </svg>`;
-
-  const text = `${profile.name}${profile.tagline}${profile.role}${SITE_HOST}`;
+  const text = `${profile.name}${profile.tagline}${SITE_HOST}`;
   const fonts = await loadFonts(text);
 
   return new ImageResponse(
@@ -79,50 +64,49 @@ export default async function OpenGraphImage() {
         width: "100%",
         height: "100%",
         display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+        padding: "0 110px",
         background: PAPER,
+        backgroundImage: `linear-gradient(${GRID} 1px, transparent 1px), linear-gradient(90deg, ${GRID} 1px, transparent 1px)`,
+        backgroundSize: "30px 30px",
         fontFamily: fonts.length ? "STIX" : undefined,
       }}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element -- rendered to PNG by next/og */}
-      <img
-        src={`data:image/svg+xml;base64,${Buffer.from(drawing).toString("base64")}`}
-        width={560}
-        height={630}
-        alt=""
-        style={{ objectFit: "cover" }}
-      />
-      <div
-        style={{ width: 3, height: "100%", background: MARGIN, opacity: 0.55 }}
-      />
       <div
         style={{
           display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
-          padding: "0 64px",
-          flex: 1,
+          fontSize: 124,
+          whiteSpace: "nowrap",
+          lineHeight: 0.95,
+          letterSpacing: "-0.02em",
+          color: INK,
+          paddingBottom: 10,
+          borderBottom: `3px solid ${MARGIN}`,
         }}
       >
-        <div style={{ fontSize: 76, color: INK, lineHeight: 1.05 }}>
-          {profile.name}
-        </div>
-        <div
-          style={{
-            marginTop: 28,
-            fontSize: 38,
-            fontStyle: "italic",
-            color: INK,
-            lineHeight: 1.25,
-          }}
-        >
-          {profile.tagline}
-        </div>
-        <div style={{ marginTop: 24, fontSize: 28, color: GRAPHITE }}>
-          {profile.role}
-        </div>
-        <div style={{ marginTop: 56, fontSize: 26, color: PEN }}>
-          {SITE_HOST}
-        </div>
+        {profile.name}
+      </div>
+      <div
+        style={{
+          marginTop: 34,
+          fontSize: 50,
+          fontStyle: "italic",
+          color: GRAPHITE,
+        }}
+      >
+        {profile.tagline}
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          left: 110,
+          bottom: 56,
+          fontSize: 28,
+          color: GRAPHITE,
+        }}
+      >
+        {SITE_HOST}
       </div>
     </div>,
     { ...size, fonts },

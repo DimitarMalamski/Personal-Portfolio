@@ -51,33 +51,34 @@ html[data-motion] .big-name-letter {
 /*
  * The squared paper behind the hero fades out towards its end; with
  * html[data-motion] it first appears from the top down, once (800ms).
+ *
+ * The reveal is a paper-coloured cover that slides down and then fades,
+ * moved with `transform` so the compositor runs it. Animating the mask
+ * itself made the browser repaint the whole tall hero on every frame, the
+ * largest part of the home page's blocking time (Lighthouse).
  */
-@property --paper-reveal {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 0px;
-}
-
 .hero-paper {
-  --paper-reveal: 1000rem;
-  mask-image:
-    linear-gradient(
-      black var(--paper-reveal),
-      transparent calc(var(--paper-reveal) + 12rem)
-    ),
-    linear-gradient(black calc(100% - 50svh), transparent);
-  mask-composite: intersect;
+  overflow: hidden;
+  mask-image: linear-gradient(black calc(100% - 50svh), transparent);
 }
 
-html[data-motion] .hero-paper {
-  animation: paper-reveal 800ms ease-out;
+html[data-motion] .hero-paper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent, var(--paper) 12rem);
+  animation: paper-reveal 800ms ease-out both;
 }
 
 @keyframes paper-reveal {
   from {
-    --paper-reveal: -12rem;
+    transform: translateY(-12rem);
+  }
+  99.9% {
+    opacity: 1;
   }
   to {
-    --paper-reveal: 100svh;
+    transform: translateY(100svh);
+    opacity: 0;
   }
 }

@@ -162,7 +162,6 @@ Content lives in data files, never inside components:
 | `src/data/profile.ts` | Name, tagline, "Now" note, axioms, Fontys semesters, open problems, skills, personal side, references |
 | `src/data/projects.ts` | Every project: theorem line, proof, summary, links, chart, where it came from |
 | `src/data/path.ts` | Figure 0's events (the path graph in the hero), built from the other data files where they hold the fact |
-| `src/data/drawing.ts` | Dimitar's drawing (recorded on `/draw`, dev only), now only for the link-preview image |
 
 Adding a project means adding an entry to `projects.ts`; the home page,
 graph, proof page, sitemap and numbering follow automatically. Every fact
@@ -322,10 +321,11 @@ The first screen, like a book's title page set very large:
 
 The squared paper (`.graph-paper`) lies behind the whole hero and fades out
 towards its end; with `html[data-motion]` it first appears from the top
-down, once (a mask, 800ms). Below `lg` the hero is a centred column up to
+down, once (a paper-coloured cover slides down, 800ms). Below `lg` the hero is a centred column up to
 50rem; from `lg` it runs from the content's left edge to the right gutter,
-like the sections. The old Fourier drawing is no longer on the page;
-`lib/heroPath.ts` and `data/drawing.ts` still make the link-preview image.
+like the sections. The link-preview image (`app/opengraph-image.tsx`)
+repeats the first screen in dark mode: the name on its red rule, the
+tagline and the address.
 
 ### 5.7 Interface pieces
 

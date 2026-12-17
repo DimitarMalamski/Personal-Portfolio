@@ -13,10 +13,10 @@ dark mode.
 | Format | Prettier (`.prettierrc.json`) | The code is not formatted. Run `npm run format`. Markdown is left as written. |
 | Types | TypeScript | The code has a type error. |
 | Unused code | Knip | A file, export or package is no longer used. |
-| Maths | Vitest (`tests/unit/`) | A pure function gives a wrong result: the Fourier series, the path graph's layout, dates and semester states. |
+| Maths | Vitest (`tests/unit/`) | A pure function gives a wrong result: the path graph's layout, dates and semester states. |
 | Build | Next.js | The site does not build. |
 | Accessibility | axe (`tests/a11y.spec.ts`) | Any page breaks WCAG 2.2 AA: contrast, labels, headings, keyboard names. |
-| Pages | Playwright (`tests/pages.spec.ts`) | A page has an error, scrolls sideways, hides content without JavaScript or with reduced motion, shows a colour below AA on `/system`, or exposes the `/draw` tool. |
+| Pages | Playwright (`tests/pages.spec.ts`) | A page has an error, scrolls sideways, hides content without JavaScript or with reduced motion, shows a colour below AA on `/system`. |
 | Looks | Playwright (`tests/visual.spec.ts`) | The home page, a proof page or `/system` looks different from its approved picture (the baseline). |
 | Speed and quality | Lighthouse (`lighthouserc.json`) | Performance is under 90, accessibility or SEO under 100, best practices under 95, the main content takes over 2.5 s to show, or the layout jumps. |
 
