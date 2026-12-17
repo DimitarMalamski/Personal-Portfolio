@@ -226,9 +226,12 @@ html[data-motion] .pg-pin {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .big-name-letter,
-  .hero-paper {
+  .big-name-letter {
     animation: none !important;
+  }
+
+  .hero-paper::after {
+    display: none !important;
   }
 
   .pg-pin {
@@ -238,9 +241,12 @@ html[data-motion] .pg-pin {
 }
 
 @media print {
-  .big-name-letter,
-  .hero-paper {
+  .big-name-letter {
     animation: none !important;
+  }
+
+  .hero-paper::after {
+    display: none !important;
   }
 
   .pg-pin {
